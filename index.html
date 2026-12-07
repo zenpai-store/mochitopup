@@ -811,9 +811,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       <div id="acctInfo" style="width:100%;font-size:12px;opacity:0.85;margin-top:6px;"></div>
     </header>
 <div id="resetModal" class="modal-backdrop hidden"><div class="modal-card" style="max-width:360px;"><h3 style="margin:0 0 6px;">ลืมรหัสผ่าน</h3>
-<div id="rsStep1"><div style="font-size:12.5px;margin-bottom:8px;">ใส่อีเมลที่สมัครไว้ เราจะส่งรหัส 6 หลักไปให้ในอีเมล</div>
+<div id="rsStep1"><div style="font-size:12.5px;margin-bottom:8px;">ใส่อีเมลที่สมัครไว้ เราจะส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้ในอีเมล</div>
 <input id="rsEmail" type="email" class="field-input" placeholder="อีเมล" autocomplete="email">
-<button id="rsSend" type="button" class="btn-primary" style="width:100%;margin-top:8px;">ส่งรหัสไปอีเมล</button></div>
+<button id="rsSend" type="button" class="btn-primary" style="width:100%;margin-top:8px;">ส่งลิงก์ไปอีเมล</button></div>
 <div id="rsStep2" class="hidden"><div style="font-size:13px;margin-bottom:8px;">ส่งลิงก์ไปที่อีเมลแล้วค่ะ 📧<br>เปิดอีเมล (ดูในสแปมด้วย) แล้วกดลิงก์ จะกลับมาที่ร้านเพื่อตั้งรหัสผ่านใหม่</div></div>
 <div id="rsStep3" class="hidden"><div style="font-size:13px;margin-bottom:8px;">ตั้งรหัสผ่านใหม่ของคุณ</div>
 <input id="rsPass" type="password" class="field-input" placeholder="รหัสผ่านใหม่ (6 ตัวขึ้นไป)" autocomplete="new-password">
@@ -2086,7 +2086,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         try {
           must(await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }));
           rs('rsStep1').classList.add('hidden'); rs('rsStep2').classList.remove('hidden');
-          showToast('ส่งรหัสไปอีเมลแล้วค่ะ');
+          showToast('ส่งลิงก์ไปอีเมลแล้วค่ะ');
         } catch (e) { fail(e); }
       });
       rs('rsDone').addEventListener('click', async () => {
