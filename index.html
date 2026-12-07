@@ -816,8 +816,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <input id="new_price" class="field-input" placeholder="ราคา (บาท)" style="margin-top:6px;" inputmode="numeric">
 <input id="new_grp" class="field-input" placeholder="หมวด เช่น เพชร / แพ็กเกจเติบโต (ไม่บังคับ)" style="margin-top:6px;">
 <input id="new_icon" class="field-input" placeholder="อีโมจิ (ไม่บังคับ)" style="margin-top:6px;">
+<label style="display:block;margin-top:6px;font-size:12.5px;">รูปสินค้าชิ้นนี้ (ไม่บังคับ)<input id="new_img" type="file" accept="image/*" class="field-input"></label>
 <input id="new_desc" class="field-input" placeholder="คำอธิบาย (ไม่บังคับ)" style="margin-top:6px;">
-<select id="new_cat" class="field-select" style="margin:6px 0;"><option value="game">เติมเกม</option><option value="app">แอปพรีเมียม</option></select><button class="btn-primary">เพิ่ม</button></form>
+<select id="new_cat" class="field-select" style="margin:6px 0;"><option value="game">เติมเกม</option><option value="app">แอปพรีเมียม</option><option value="discord">ดิสคอร์ด</option><option value="line">สติ๊กเกอร์ไลน์</option></select><button class="btn-primary">เพิ่ม</button></form>
 <strong>📦 แพ็กเกจทั้งหมด</strong><div id="admPackages"></div>
 </div>
 
@@ -901,6 +902,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           <button type="button" data-cat="all" class="cat-pill active">ทั้งหมด</button>
           <button type="button" data-cat="game" class="cat-pill">เติมเกม</button>
           <button type="button" data-cat="app" class="cat-pill">แอปพรีเมียม</button>
+          <button type="button" data-cat="discord" class="cat-pill">ดิสคอร์ด</button>
+          <button type="button" data-cat="line" class="cat-pill">สติ๊กเกอร์ไลน์</button>
         </div>
       </div>
       <div id="catalogGrid" class="catalog-grid"></div>
@@ -1292,6 +1295,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const rb = /roblox/i.test(g.name || '');
       document.getElementById('modalUidLabel').textContent = rb ? '2. กรอก Username Roblox (ชื่อผู้ใช้ ไม่ใช่ชื่อที่แสดง)' : '2. กรอกเลข UID / OpenID / บัญชีรับของ';
       if (rb) document.getElementById('modalUidInput').placeholder = 'พิมพ์ Username Roblox ให้ตรงเป๊ะ';
+      const w = idWord(g.name);
+      if (w === 'Discord Username' || w === 'LINE ID') { document.getElementById('modalUidLabel').textContent = '2. กรอก ' + w; document.getElementById('modalUidInput').placeholder = 'พิมพ์ ' + w + ' ให้ถูกต้อง'; }
       document.getElementById('modalSlipInput').value = '';
       if (window.__payReset) window.__payReset();
 
@@ -1310,7 +1315,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       grid.innerHTML = g.packages.map((p, i) => {
         const grp = p.grp || '';
         const url = (g.groupIcons || {})[grp];
-        const ico = url ? `<img src="${esc(url)}" alt="">` : fallback;
+        const own = p.icon && /^(https?:|data:)/.test(p.icon) ? p.icon : '';
+        const ico = own ? `<img src="${esc(own)}" alt="">` : url ? `<img src="${esc(url)}" alt="">` : fallback;
         let head = '';
         if (grp !== last && grp) head = `<div class="pkg-head">${esc(grp)} <small>${g.packages.filter((x) => (x.grp || '') === grp).length} รายการ</small></div>`;
         last = grp;
@@ -1334,7 +1340,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
 
     // จัดแพ็กเกจจากฐานข้อมูลเป็นการ์ดเกม โดยใช้หน้าตาเดิม
-    const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : 'UID');
+    const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : /discord|ดิสคอร์ด/i.test(game || '') ? 'Discord Username' : /ไลน์|\bline\b/i.test(game || '') ? 'LINE ID' : 'UID');
     async function loadGames() {
       const rows = must(await db.from('packages').select('*').eq('active', true).order('id'));
       const key = (n) => n.toLowerCase().replace(/[^a-z]/g, '');
@@ -1344,7 +1350,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const raw = rows.filter((r) => r.game === name);
         const order = [...new Set(raw.map((r) => r.grp || ''))];
         const packs = raw.map((r, i) => ({ r, i })).sort((a, b) => order.indexOf(a.r.grp || '') - order.indexOf(b.r.grp || '') || a.r.price - b.r.price || a.i - b.i).map((x) => x.r);
-        const pick = (k) => (packs.find((r) => r[k]) || {})[k];
+        const pick = (k) => (packs.find((r) => r[k] && !/^(https?:|data:)/.test(r[k])) || {})[k];
         return { ...look, id: name, name, cover: (config.covers || {})[name] || '', pkgIcon: (config.pkgIcons || {})[name] || '', groupIcons: (config.groupIcons || {})[name] || {}, cat: pick('cat') || look.cat, icon: pick('icon') || look.icon, desc: pick('description') || look.desc, packages: packs };
       });
       games.sort((a, b) => orderOf(a.name) - orderOf(b.name));
@@ -1731,8 +1737,11 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const v = (id) => $(id).value.trim();
         const price = Number(v('new_price'));
         if (!v('new_game') || !v('new_label') || !Number.isInteger(price) || price < 1) return showToast('กรอกชื่อเกม แพ็กเกจ และราคาเป็นจำนวนเต็มค่ะ', true);
-        must(await db.from('packages').insert({ game: v('new_game'), label: v('new_label'), price, cat: $('new_cat').value, icon: v('new_icon') || null, description: v('new_desc') || null, ...(v('new_grp') ? { grp: v('new_grp') } : {}) }));
-        $('new_label').value = $('new_price').value = '';
+        let iconUrl = v('new_icon') || null;
+        const imgFile = $('new_img').files[0];
+        if (imgFile) iconUrl = await uploadShopImage(imgFile);
+        must(await db.from('packages').insert({ game: v('new_game'), label: v('new_label'), price, cat: $('new_cat').value, icon: iconUrl, description: v('new_desc') || null, ...(v('new_grp') ? { grp: v('new_grp') } : {}) }));
+        $('new_label').value = $('new_price').value = ''; $('new_img').value = '';
         await loadAdminPackages();
         showToast('เพิ่มแพ็กเกจแล้วค่ะ ♡');
       });
