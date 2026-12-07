@@ -741,6 +741,19 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
 .pkg-grid{grid-template-columns:1fr!important;max-height:42vh;overflow-y:auto}.pkg-option{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;font-size:14px}.pkg-ico{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}.pkg-ico img{width:100%;height:100%;object-fit:contain}.pkg-name{flex:1}.pkg-price{font-weight:800}.game-thumb:has(img){background:transparent;border-color:transparent}.game-thumb img{object-fit:contain}
 .pkg-head{font-weight:800;font-size:14px;margin:10px 2px 2px;display:flex;justify-content:space-between;color:var(--accent-dark)}.pkg-head small{font-weight:600;opacity:.7}.pkg-grid details summary{cursor:pointer;margin:8px 0}
 body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;--card-bg:rgba(24,18,30,0.96) !important;--soft-bg:#2b2233 !important;--input-bg:#1b1522 !important;--chip-bg:#2f2538 !important;--chip-text:#ffffff !important;--border-col:#b9322a !important}body.dark-kuromi .panel-card,body.dark-kuromi .info-box,body.dark-kuromi .game-card,body.dark-kuromi .hero-banner~*{background-image:none !important}body.dark-kuromi .brand-title,body.dark-kuromi h3,body.dark-kuromi h4,body.dark-kuromi strong,body.dark-kuromi .game-title,body.dark-kuromi .price-start,body.dark-kuromi .welcome-title{color:#ffffff !important}body.dark-kuromi #topBarStoreName,body.dark-kuromi .brand-mini{color:#ffffff !important}.main-tabs{grid-template-columns:repeat(3,1fr) !important}.main-tabs .tab-btn{padding-left:6px !important;padding-right:6px !important;font-size:13px !important}body.dark-kuromi .btn-soft,body.dark-kuromi .tab-btn:not(.active),body.dark-kuromi .cat-pill:not(.active){color:#ffffff !important}</style>
+<style id="stkCss">
+.stk-card{background:var(--soft-bg);border:2px solid var(--border-col);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.stk-img{width:100%;aspect-ratio:1/1;border-radius:14px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px}
+.stk-img img{width:100%;height:100%;object-fit:contain}
+.stk-name{font-weight:800;font-size:14px;line-height:1.25}
+.stk-by{font-size:12px;color:var(--text-muted)}
+.stk-price{font-size:19px;font-weight:900;color:#e5384f}
+.stk-price s{font-size:12px;font-weight:600;color:var(--text-muted);margin-left:6px}
+.stk-save{font-size:12.5px;color:#1faa59;font-weight:700;margin-top:2px}
+.stk-tag{display:inline-block;border:1.5px solid var(--border-col);border-radius:999px;padding:3px 10px;font-size:12px;margin:6px 6px 0 0}
+.stk-hero{width:100%;aspect-ratio:1/1;max-height:300px;border-radius:18px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:60px}
+.stk-hero img{width:100%;height:100%;object-fit:contain}
+</style>
 </head>
 <body>
 <style id="holdStyle">html{background:#222}body{visibility:hidden}</style><script>try{var __h=JSON.parse(localStorage.getItem("zp_hold")||"null");if(__h){var __s=document.createElement("style");__s.textContent="html{background-color:"+__h.c+";background-image:"+(__h.i&&__h.i!=="none"?__h.i:"none")+";background-size:cover;background-position:center}";document.head.appendChild(__s);}}catch(e){}window.__show=function(){var s=document.getElementById("holdStyle");if(s)s.remove();};setTimeout(window.__show,3500);</script>
@@ -1001,7 +1014,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
       <div id="payStep1">
       <div style="margin-top:12px;">
-        <strong style="font-size:12.5px;">1. เลือกแพ็กเกจที่ต้องการ</strong>
+        <strong id="pkgHeadTxt" style="font-size:12.5px;">1. เลือกแพ็กเกจที่ต้องการ</strong>
         <div id="pkgOptionsGrid" class="pkg-grid"></div>
       </div>
 
@@ -1225,12 +1238,33 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     const must = ({ data, error }) => { if (error) throw error; return data; };
     const fail = (e) => showToast('ไม่สำเร็จ: ' + e.message, true);
 
+
+    const stkMeta = (p) => { const a = String(p.description || '').split('|').map((x) => x.trim()); return { by: a[0] || '', orig: Number(a[1]) || 0, cnt: Number(a[2]) || 0 }; };
+    const stkImg = (p) => (p.icon && /^(https?:|data:)/.test(p.icon) ? p.icon : '');
     function renderGames() {
       const q = document.getElementById('searchGameInput').value.trim().toLowerCase();
       const grid = document.getElementById('catalogGrid');
       if (config.shopOpen === false && !isAdminPage) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;">🔒 ร้านยังไม่เปิดในตอนนี้ค่ะ<br><small>กลับมาใหม่ในเวลาเปิดร้านนะคะ ♡</small></div>'; return; }
+      grid.style.gridTemplateColumns = activeCat === 'line' ? 'repeat(2,minmax(0,1fr))' : '';
+      if (activeCat === 'line') {
+        const items = [];
+        games.filter((g) => g.cat === 'line').forEach((g) => g.packages.forEach((p, i) => { if (!q || p.label.toLowerCase().includes(q) || String(p.description || '').toLowerCase().includes(q)) items.push({ g, p, i }); }));
+        if (!items.length) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1; text-align:center;">ยังไม่มีสติ๊กเกอร์ในตอนนี้ค่ะ</div>'; return; }
+        grid.innerHTML = items.map(({ g, p, i }) => {
+          const m = stkMeta(p), im = stkImg(p);
+          const closed = (config.closedGames || []).includes(g.name);
+          return `<button type="button" class="stk-card" data-gid="${esc(g.id)}" data-pi="${i}"${closed ? ' style="opacity:.55"' : ''}>
+            <div class="stk-img">${im ? `<img src="${esc(im)}" alt="${esc(p.label)}" loading="lazy">` : '🎀'}</div>
+            <div class="stk-name">${esc(p.label)}</div>
+            ${m.by ? `<div class="stk-by">${esc(m.by)}</div>` : ''}
+            <div class="stk-price">฿${p.price}${m.orig > p.price ? `<s>฿${m.orig}</s>` : ''}</div>
+          </button>`;
+        }).join('');
+        grid.querySelectorAll('.stk-card').forEach((b) => b.addEventListener('click', () => openOrderModal(b.dataset.gid, Number(b.dataset.pi))));
+        return;
+      }
       const list = games.filter((g) => {
-        const matchCat = activeCat === 'all' || g.cat === activeCat;
+        const matchCat = g.cat !== 'line' && (activeCat === 'all' || g.cat === activeCat);
         const matchText = !q || g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
         return matchCat && matchText;
       });
@@ -1275,14 +1309,14 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       });
     }
 
-    function openOrderModal(gameId) {
+    function openOrderModal(gameId, pkgIdx) {
       const g = games.find((item) => item.id === gameId);
       if (!g) return;
       if (config.shopOpen === false && !isAdminPage) { showToast('ร้านยังไม่เปิดค่ะ'); return; }
       if (isGuest && !isAdminPage) { showToast('กรุณาเข้าสู่ระบบก่อนเติมเกมนะคะ'); window.__openAuth && window.__openAuth('login'); return; }
       if ((config.closedGames || []).includes(g.name)) { showToast('เกมนี้ปิดรับเติมชั่วคราวนะคะ'); return; }
       selectedGame = g;
-      selectedPkgIdx = 0;
+      selectedPkgIdx = Number(pkgIdx) || 0;
 
       document.getElementById('modalGameThumb').innerHTML = g.cover
         ? `<img src="${esc(g.cover)}" alt="${esc(g.name)}" />`
@@ -1296,6 +1330,11 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       if (rb) document.getElementById('modalUidInput').placeholder = 'พิมพ์ Username Roblox ให้ตรงเป๊ะ';
       const w = idWord(g.name);
       if (w === 'Discord Username' || w === 'LINE ID') { document.getElementById('modalUidLabel').textContent = '2. กรอก ' + w; document.getElementById('modalUidInput').placeholder = 'พิมพ์ ' + w + ' ให้ถูกต้อง'; }
+      if (g.cat === 'line') {
+        document.getElementById('modalGameThumb').textContent = '🎀';
+        document.getElementById('modalUidLabel').textContent = '2. กรอก ID LINE หรือเบอร์มือถือที่ผูกกับ LINE ของผู้รับ';
+        document.getElementById('modalUidInput').placeholder = 'เช่น aimupstore หรือ 0812345678';
+      }
       document.getElementById('modalSlipInput').value = '';
       if (window.__payReset) window.__payReset();
 
@@ -1310,6 +1349,22 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const g = selectedGame, fallback = g.pkgIcon
         ? `<img src="${esc(g.pkgIcon)}" alt="">`
         : `<span>${g.cover ? '💎' : esc(g.icon || '💎')}</span>`;
+      const head = document.getElementById('pkgHeadTxt');
+      if (head) head.style.display = g.cat === 'line' ? 'none' : '';
+      if (g.cat === 'line') {
+        const p = g.packages[selectedPkgIdx] || g.packages[0] || { label: '', price: 0 };
+        const m = stkMeta(p), im = stkImg(p);
+        grid.className = '';
+        grid.innerHTML = `<div class="stk-hero">${im ? `<img src="${esc(im)}" alt="">` : '🎀'}</div>
+          <div class="stk-name" style="font-size:18px;margin-top:10px;">${esc(p.label)}</div>
+          ${m.by ? `<div class="stk-by">โดย ${esc(m.by)}</div>` : ''}
+          <div>${m.cnt ? `<span class="stk-tag">${m.cnt} สติ๊กเกอร์</span>` : ''}<span class="stk-tag">ส่งเป็นของขวัญใน LINE</span></div>
+          <div class="stk-price" style="font-size:30px;margin-top:8px;">฿${p.price}${m.orig > p.price ? `<s>฿${m.orig} บน LINE STORE</s>` : ''}</div>
+          ${m.orig > p.price ? `<div class="stk-save">ประหยัด ฿${m.orig - p.price} เมื่อเทียบกับซื้อบน LINE STORE</div>` : ''}`;
+        document.getElementById('modalTotalPrice').textContent = `฿${p.price}`;
+        return;
+      }
+      grid.className = 'pkg-grid';
       let last = null;
       grid.innerHTML = g.packages.map((p, i) => {
         const grp = p.grp || '';
@@ -1348,9 +1403,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           { cat: 'game', icon: '🎮', desc: '', uidPlaceholder: 'กรอก UID หรือบัญชีรับของ' };
         const raw = rows.filter((r) => r.game === name);
         const order = [...new Set(raw.map((r) => r.grp || ''))];
-        const packs = raw.map((r, i) => ({ r, i })).sort((a, b) => order.indexOf(a.r.grp || '') - order.indexOf(b.r.grp || '') || a.r.price - b.r.price || a.i - b.i).map((x) => x.r);
+        const isLine = raw.some((r) => r.cat === 'line');
+        const packs = isLine ? raw.slice().reverse() : raw.map((r, i) => ({ r, i })).sort((a, b) => order.indexOf(a.r.grp || '') - order.indexOf(b.r.grp || '') || a.r.price - b.r.price || a.i - b.i).map((x) => x.r);
         const pick = (k) => (packs.find((r) => r[k] && !/^(https?:|data:)/.test(r[k])) || {})[k];
-        return { ...look, id: name, name, cover: (config.covers || {})[name] || '', pkgIcon: (config.pkgIcons || {})[name] || '', groupIcons: (config.groupIcons || {})[name] || {}, cat: pick('cat') || look.cat, icon: pick('icon') || look.icon, desc: pick('description') || look.desc, packages: packs };
+        return { ...look, id: name, name, cover: (config.covers || {})[name] || '', pkgIcon: (config.pkgIcons || {})[name] || '', groupIcons: (config.groupIcons || {})[name] || {}, cat: pick('cat') || look.cat, icon: pick('icon') || look.icon, desc: isLine ? 'ส่งสติ๊กเกอร์ LINE เป็นของขวัญ' : (pick('description') || look.desc), packages: packs };
       });
       games.sort((a, b) => orderOf(a.name) - orderOf(b.name));
       renderGames();
@@ -1732,6 +1788,11 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       });
       bindLook();
       $('set_coverGame').addEventListener('change', fillGroupSelect);
+      $('new_cat').addEventListener('change', () => {
+        const ln = $('new_cat').value === 'line';
+        $('new_desc').placeholder = ln ? 'ผู้สร้าง | ราคาเดิมบน LINE STORE | จำนวนสติ๊กเกอร์ เช่น underthesunshine | 31 | 40' : 'คำอธิบาย (ไม่บังคับ)';
+        if (ln && !$('new_game').value) $('new_game').value = 'สติ๊กเกอร์ไลน์';
+      });
       busy($('addPackageForm'), 'submit', async () => {
         const v = (id) => $(id).value.trim();
         const price = Number(v('new_price'));
