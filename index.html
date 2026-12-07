@@ -751,6 +751,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 .stk-price s{font-size:12px;font-weight:600;color:var(--text-muted);margin-left:6px}
 .stk-save{font-size:12.5px;color:#1faa59;font-weight:700;margin-top:2px}
 .stk-tag{display:inline-block;border:1.5px solid var(--border-col);border-radius:999px;padding:3px 10px;font-size:12px;margin:6px 6px 0 0}
+.stk-intro{border:2px solid var(--border-col);border-radius:20px;padding:14px;background:var(--soft-bg)}
+.stk-intro-t{font-size:20px;font-weight:900;margin-bottom:4px}
+.stk-step{display:flex;align-items:center;gap:12px;border:2px solid var(--border-col);border-radius:16px;padding:10px 14px;background:var(--soft-bg);font-weight:700}
+.stk-step span{width:30px;height:30px;border-radius:50%;border:2px solid #2fbf71;display:flex;align-items:center;justify-content:center;flex:none}
+.stk-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:2px solid var(--border-col);border-radius:16px;padding:4px;background:var(--soft-bg)}
+.stk-sub{border:2px solid transparent;background:transparent;border-radius:12px;padding:9px 2px;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.stk-sub.on{border-color:#2fbf71}
 .stk-hero{width:100%;aspect-ratio:1/1;max-height:300px;border-radius:18px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:60px}
 .stk-hero img{width:100%;height:100%;object-fit:contain}
 </style>
@@ -1239,6 +1246,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     const fail = (e) => showToast('ไม่สำเร็จ: ' + e.message, true);
 
 
+    let stkSub = 'สติ๊กเกอร์';
     const stkMeta = (p) => { const a = String(p.description || '').split('|').map((x) => x.trim()); return { by: a[0] || '', orig: Number(a[1]) || 0, cnt: Number(a[2]) || 0 }; };
     const stkImg = (p) => (p.icon && /^(https?:|data:)/.test(p.icon) ? p.icon : '');
     function renderGames() {
@@ -1247,10 +1255,14 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       if (config.shopOpen === false && !isAdminPage) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;">🔒 ร้านยังไม่เปิดในตอนนี้ค่ะ<br><small>กลับมาใหม่ในเวลาเปิดร้านนะคะ ♡</small></div>'; return; }
       grid.style.gridTemplateColumns = activeCat === 'line' ? 'repeat(2,minmax(0,1fr))' : '';
       if (activeCat === 'line') {
+        const SUBS = ['สติ๊กเกอร์', 'อิโมจิ', 'ธีม', 'เมโลดี้'];
         const items = [];
-        games.filter((g) => g.cat === 'line').forEach((g) => g.packages.forEach((p, i) => { if (!q || p.label.toLowerCase().includes(q) || String(p.description || '').toLowerCase().includes(q)) items.push({ g, p, i }); }));
-        if (!items.length) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1; text-align:center;">ยังไม่มีสติ๊กเกอร์ในตอนนี้ค่ะ</div>'; return; }
-        grid.innerHTML = items.map(({ g, p, i }) => {
+        games.filter((g) => g.cat === 'line').forEach((g) => g.packages.forEach((p, i) => { if ((p.grp || 'สติ๊กเกอร์') === stkSub && (!q || p.label.toLowerCase().includes(q) || String(p.description || '').toLowerCase().includes(q))) items.push({ g, p, i }); }));
+        const stepsHtml = [['1', 'เลือกสติ๊กเกอร์'], ['2', 'ใส่ ID LINE ของผู้รับ'], ['3', 'ชำระเงิน แล้วรับในแอป LINE']].map((s) => `<div class="stk-step"><span>${s[0]}</span>${s[1]}</div>`).join('');
+        const head = `<div style="grid-column:1/-1" class="stk-intro"><div class="stk-intro-t">ส่งสติ๊กเกอร์ LINE เป็นของขวัญ</div><div class="stk-by">สติ๊กเกอร์ อิโมจิ ธีม และเมโลดี้ ส่งเข้า ID LINE หรือเบอร์มือถือของผู้รับ</div></div>
+          <div style="grid-column:1/-1;display:grid;gap:8px">${stepsHtml}</div>
+          <div style="grid-column:1/-1" class="stk-subs">${SUBS.map((s) => `<button type="button" class="stk-sub ${s === stkSub ? 'on' : ''}" data-sub="${s}">${s}</button>`).join('')}</div>`;
+        const body = items.length ? items.map(({ g, p, i }) => {
           const m = stkMeta(p), im = stkImg(p);
           const closed = (config.closedGames || []).includes(g.name);
           return `<button type="button" class="stk-card" data-gid="${esc(g.id)}" data-pi="${i}"${closed ? ' style="opacity:.55"' : ''}>
@@ -1259,7 +1271,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
             ${m.by ? `<div class="stk-by">${esc(m.by)}</div>` : ''}
             <div class="stk-price">฿${p.price}${m.orig > p.price ? `<s>฿${m.orig}</s>` : ''}</div>
           </button>`;
-        }).join('');
+        }).join('') : '<div class="info-box" style="grid-column:1/-1; text-align:center;">ยังไม่มีสินค้าหมวดนี้ในตอนนี้ค่ะ</div>';
+        grid.innerHTML = head + body;
+        grid.querySelectorAll('.stk-sub').forEach((b) => b.addEventListener('click', () => { stkSub = b.dataset.sub; renderGames(); }));
         grid.querySelectorAll('.stk-card').forEach((b) => b.addEventListener('click', () => openOrderModal(b.dataset.gid, Number(b.dataset.pi))));
         return;
       }
@@ -1792,6 +1806,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const ln = $('new_cat').value === 'line';
         $('new_desc').placeholder = ln ? 'ผู้สร้าง | ราคาเดิมบน LINE STORE | จำนวนสติ๊กเกอร์ เช่น underthesunshine | 31 | 40' : 'คำอธิบาย (ไม่บังคับ)';
         if (ln && !$('new_game').value) $('new_game').value = 'สติ๊กเกอร์ไลน์';
+        $('new_grp').placeholder = ln ? 'ประเภท: สติ๊กเกอร์ / อิโมจิ / ธีม / เมโลดี้ (ไม่ใส่ = สติ๊กเกอร์)' : 'หมวด เช่น เพชร / แพ็กเกจเติบโต (ไม่บังคับ)';
       });
       busy($('addPackageForm'), 'submit', async () => {
         const v = (id) => $(id).value.trim();
