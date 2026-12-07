@@ -743,6 +743,7 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
 </style>
 </head>
 <body>
+<style id="holdStyle">body{visibility:hidden}</style><script>window.__show=function(){var s=document.getElementById("holdStyle");if(s)s.remove();};setTimeout(window.__show,3500);</script>
   <!-- =====================================================================
        1. WELCOME SPLASH SCREEN (หน้าเปิดให้กด Welcome! ก่อนเข้าสู่ร้าน)
        ===================================================================== -->
@@ -1570,9 +1571,10 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
     }
     async function loadSettings() {
       const { data, error } = await db.from('settings').select('data').eq('id', 1);
-      if (error) { console.warn(error); return; }
+      if (error) { console.warn(error); window.__show && window.__show(); return; }
       config = { ...config, ...((data[0] || {}).data || {}) };
       applyStore();
+      window.__show && window.__show();
     }
     async function shrink(file) {
       const bmp = await createImageBitmap(file);
