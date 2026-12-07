@@ -761,7 +761,18 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 .stk-hero{width:100%;aspect-ratio:1/1;max-height:300px;border-radius:18px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:60px}
 .stk-hero img{width:100%;height:100%;object-fit:contain}
 </style>
-</head>
+<style id="doneCss">
+.done-card{text-align:center;border:2px solid #2fbf71;border-radius:20px;padding:16px;margin:10px 0;background:var(--soft-bg)}
+.done-logo{width:84px;height:84px;margin:0 auto;position:relative}
+.done-logo>div{width:84px;height:84px;border-radius:22px;overflow:hidden;background:var(--chip-bg);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid #2fbf71}
+.done-logo img{width:100%;height:100%;object-fit:cover}
+.done-logo b{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:#2fbf71;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.done-t{font-size:22px;font-weight:900;color:#1faa59;margin-top:12px}
+.done-s{font-size:13.5px;margin-top:2px}
+.done-stars{display:flex;justify-content:center;gap:4px;margin:12px 0 6px}
+.done-stars button{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;filter:grayscale(1) opacity(.45);padding:2px}
+.done-stars button.on{filter:none}
+</style></head>
 <body>
 <style id="holdStyle">html{background:#222}body{visibility:hidden}</style><script>try{var __h=JSON.parse(localStorage.getItem("zp_hold")||"null");if(__h){var __s=document.createElement("style");__s.textContent="html{background-color:"+__h.c+";background-image:"+(__h.i&&__h.i!=="none"?__h.i:"none")+";background-size:cover;background-position:center}";document.head.appendChild(__s);}}catch(e){}window.__show=function(){var s=document.getElementById("holdStyle");if(s)s.remove();};setTimeout(window.__show,3500);</script>
   <!-- =====================================================================
@@ -872,6 +883,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
       <select id="statusSelect" class="field-select hidden" style="margin-top:10px;"><option>รอตรวจสลิป</option><option>กำลังเติม</option><option>สำเร็จ</option><option>มีปัญหา</option></select>
 
+<div id="doneCard" class="hidden"></div>
       <!-- สรุปรายละเอียดบิลเกม -->
       <div class="summary-grid">
         <div><small style="opacity:0.75;">เกม / สินค้า</small><br><strong id="sumGameTitle">-</strong></div>
@@ -884,8 +896,6 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       <div style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;">
         <button id="copyBillBtn" type="button" class="btn-primary">📋 คัดลอกสรุปบิล</button>
         <button id="downloadBillPngBtn" type="button" class="btn-soft">🖼️ ดาวน์โหลดการ์ด .png</button>
-        <button id="sendLineBtn" type="button" class="btn-soft">💬 ส่งไป LINE</button>
-        <button id="sendFbBtn" type="button" class="btn-soft">📘 ส่งไป Facebook</button>
       </div>
 
       <!-- แชทในบิลเกม + ช่องอัปโหลดสลิป -->
@@ -1483,6 +1493,39 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         `${idWord(o.game)} / บัญชี: ${o.uid}`, `ยอดชำระ: ฿${o.total}`, `สถานะ: ${o.status}`].join('\n');
     }
 
+    let rvStars = 5;
+    async function renderDoneCard(o) {
+      const box = $('doneCard');
+      if (!box) return;
+      if (o.status !== 'สำเร็จ') { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      const g = games.find((x) => x.name === o.game);
+      const cover = (config.covers || {})[o.game];
+      const own = (g && g.packages.find((p) => p.label === o.label && p.icon && /^(https?:|data:)/.test(p.icon)) || {}).icon;
+      const logo = cover || own;
+      let head = `<div class="done-logo"><div>${logo ? `<img src="${esc(logo)}" alt="">` : esc((g && g.icon) || '🎮')}</div><b>✓</b></div>
+        <div class="done-t">เติมสำเร็จ</div><div class="done-s">${esc(o.label)} เข้าบัญชีเกมแล้ว</div>`;
+      if (isAdminPage) { box.innerHTML = `<div class="done-card">${head}</div>`; box.classList.remove('hidden'); return; }
+      let done = false;
+      try { const r = must(await db.from('reviews').select('id').eq('order_id', o.id)); done = r.length > 0; } catch (e) {}
+      if (done) {
+        box.innerHTML = `<div class="done-card">${head}<div style="margin-top:12px;font-weight:700;">⭐ ขอบคุณที่รีวิวนะคะ ♡</div></div>`;
+      } else {
+        box.innerHTML = `<div class="done-card">${head}
+          <div style="margin-top:14px;font-weight:800;">รีวิวร้านของเรา</div>
+          <div class="done-stars">${[1,2,3,4,5].map((n) => `<button type="button" data-n="${n}" class="${n <= rvStars ? 'on' : ''}">⭐</button>`).join('')}</div>
+          <textarea id="doneRvText" class="field-input" maxlength="200" rows="2" placeholder="เขียนรีวิวสั้นๆ (ไม่บังคับ)"></textarea>
+          <button type="button" id="doneRvSend" class="btn-primary" style="width:100%;margin-top:8px;">ส่งรีวิว</button></div>`;
+        box.querySelectorAll('.done-stars button').forEach((b) => b.addEventListener('click', () => { rvStars = Number(b.dataset.n); box.querySelectorAll('.done-stars button').forEach((x) => x.classList.toggle('on', Number(x.dataset.n) <= rvStars)); }));
+        $('doneRvSend').addEventListener('click', async () => {
+          try {
+            must(await db.from('reviews').insert({ order_id: o.id, stars: rvStars, body: $('doneRvText').value.trim() }));
+            showToast('ขอบคุณสำหรับรีวิวค่ะ ♡'); await loadReviews().catch(() => {}); await renderDoneCard(o);
+          } catch (e) { fail(e); }
+        });
+      }
+      box.classList.remove('hidden');
+    }
+
     async function refreshRoom() {
       if (!currentSlipOrder) return;
       const o = orders.find((x) => x.id === currentSlipOrder.id) || currentSlipOrder;
@@ -1494,6 +1537,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       $('sumUid').textContent = o.uid;
       $('sumAccount').textContent = accountText();
       if (document.activeElement !== $('statusSelect')) $('statusSelect').value = o.status;
+      await renderDoneCard(o);
       const msgs = must(await db.from('messages').select('*').eq('order_id', o.id).order('id'));
       const k = o.id + ':' + msgs.length;
       if (k === shownKey) return;
@@ -1897,6 +1941,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       busy($('statusSelect'), 'change', async () => {
         must(await db.from('orders').update({ status: $('statusSelect').value }).eq('id', currentSlipOrder.id));
         await loadOrders();
+        if ($('statusSelect').value === 'สำเร็จ') { const oo = orders.find((x) => x.id === currentSlipOrder.id); if (oo) copyString(formatBillText(oo), 'คัดลอกสรุปบิลอัตโนมัติแล้วค่ะ ♡'); }
         await refreshRoom();
       });
       on('copyBillBtn', 'click', () => currentSlipOrder && copyString(formatBillText(currentSlipOrder), 'คัดลอกสรุปบิลแล้วค่ะ ♡'));
@@ -1936,12 +1981,6 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         showToast(`ดาวน์โหลดการ์ด bill-${currentSlipOrder.id}.png แล้วค่ะ ♡`);
       });
 
-      on('sendLineBtn', 'click', () => currentSlipOrder && window.open(`https://line.me/R/msg/text/?${encodeURIComponent(formatBillText(currentSlipOrder))}`, '_blank', 'noopener'));
-      on('sendFbBtn', 'click', () => {
-        if (!currentSlipOrder) return;
-        copyString(formatBillText(currentSlipOrder), 'คัดลอกแล้ว วางใน Messenger ได้เลยค่ะ');
-        window.open('https://www.messenger.com/', '_blank', 'noopener');
-      });
       on('copyBankBtn', 'click', () => config.bankNo && copyString(config.bankNo, 'คัดลอกแล้วค่ะ'));
       on('copyWalletBtn', 'click', () => config.walletNo && copyString(config.walletNo, 'คัดลอกแล้วค่ะ'));
     }
@@ -1999,7 +2038,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       });
       $('payBackBtn').addEventListener('click', () => { $('payStep').classList.add('hidden'); $('payStep1').classList.remove('hidden'); });
       $('mpCopyBtn').addEventListener('click', () => { try { navigator.clipboard.writeText(config.walletNo || ''); showToast('คัดลอกเบอร์วอลเล็ตแล้ว'); } catch (e) {} });
-      document.querySelector('[data-tab="reviews"]').addEventListener('click', () => loadReviews().catch(() => {}));
+      document.querySelector('[data-tab="reviews"]').addEventListener('click', () => loadOrders().then(() => loadReviews()).catch(() => {}));
       window.__payReset = () => { $('payStep').classList.add('hidden'); $('payStep1').classList.remove('hidden'); };
     }
 
