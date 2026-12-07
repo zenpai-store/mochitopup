@@ -814,9 +814,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <div id="rsStep1"><div style="font-size:12.5px;margin-bottom:8px;">ใส่อีเมลที่สมัครไว้ เราจะส่งรหัส 6 หลักไปให้ในอีเมล</div>
 <input id="rsEmail" type="email" class="field-input" placeholder="อีเมล" autocomplete="email">
 <button id="rsSend" type="button" class="btn-primary" style="width:100%;margin-top:8px;">ส่งรหัสไปอีเมล</button></div>
-<div id="rsStep2" class="hidden"><div style="font-size:12.5px;margin-bottom:8px;">ส่งรหัสไปแล้ว เช็กอีเมล (ดูในสแปมด้วย) แล้วกรอกรหัสกับรหัสผ่านใหม่</div>
-<input id="rsCode" type="text" inputmode="numeric" maxlength="8" class="field-input" placeholder="รหัส 6 หลักจากอีเมล" autocomplete="one-time-code">
-<input id="rsPass" type="password" class="field-input" placeholder="รหัสผ่านใหม่ (6 ตัวขึ้นไป)" style="margin-top:6px;" autocomplete="new-password">
+<div id="rsStep2" class="hidden"><div style="font-size:13px;margin-bottom:8px;">ส่งลิงก์ไปที่อีเมลแล้วค่ะ 📧<br>เปิดอีเมล (ดูในสแปมด้วย) แล้วกดลิงก์ จะกลับมาที่ร้านเพื่อตั้งรหัสผ่านใหม่</div></div>
+<div id="rsStep3" class="hidden"><div style="font-size:13px;margin-bottom:8px;">ตั้งรหัสผ่านใหม่ของคุณ</div>
+<input id="rsPass" type="password" class="field-input" placeholder="รหัสผ่านใหม่ (6 ตัวขึ้นไป)" autocomplete="new-password">
 <button id="rsDone" type="button" class="btn-primary" style="width:100%;margin-top:8px;">ตั้งรหัสผ่านใหม่</button></div>
 <button id="rsClose" type="button" class="btn-soft" style="width:100%;margin-top:8px;">ปิด</button></div></div>
 <div id="authModal" class="modal-backdrop hidden"><div class="modal-card" style="max-width:360px;"><h3 id="authTitle" style="margin:0 0 10px;">เข้าสู่ระบบ</h3><input id="authName" type="text" maxlength="30" class="field-input hidden" placeholder="ชื่อที่จะแสดง (เช่น น้องมินท์)" style="margin-bottom:8px;"><input id="authEmail" type="email" class="field-input" placeholder="อีเมล" autocomplete="email"><input id="authPass" type="password" class="field-input" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" autocomplete="current-password" style="margin-top:8px;"><button id="authSubmit" type="button" class="btn-primary" style="width:100%;margin-top:12px;">เข้าสู่ระบบ</button><div style="display:flex;gap:8px;margin-top:8px;"><button id="authSwitch" type="button" class="btn-soft" style="flex:1;">ยังไม่มีบัญชี? สมัครสมาชิก</button><div style="margin-top:8px;"><a id="authForgot" href="#" style="font-size:12.5px;">ลืมรหัสผ่าน?</a></div><button id="authClose" type="button" class="btn-soft">ปิด</button></div></div></div>
@@ -2084,19 +2084,18 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const email = rs('rsEmail').value.trim();
         if (!email) return showToast('ใส่อีเมลก่อนนะคะ', true);
         try {
-          must(await db.auth.resetPasswordForEmail(email));
+          must(await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }));
           rs('rsStep1').classList.add('hidden'); rs('rsStep2').classList.remove('hidden');
           showToast('ส่งรหัสไปอีเมลแล้วค่ะ');
         } catch (e) { fail(e); }
       });
       rs('rsDone').addEventListener('click', async () => {
-        const email = rs('rsEmail').value.trim(), token = rs('rsCode').value.trim(), pw = rs('rsPass').value;
-        if (!token || pw.length < 6) return showToast('กรอกรหัสจากอีเมล และรหัสผ่านใหม่ 6 ตัวขึ้นไปค่ะ', true);
+        const pw = rs('rsPass').value;
+        if (pw.length < 6) return showToast('รหัสผ่านใหม่ต้อง 6 ตัวขึ้นไปค่ะ', true);
         try {
-          must(await db.auth.verifyOtp({ email, token, type: 'recovery' }));
           must(await db.auth.updateUser({ password: pw }));
-          showToast('เปลี่ยนรหัสผ่านแล้วค่ะ ♡'); setTimeout(() => location.reload(), 800);
-        } catch (e) { showToast(/expired|invalid/i.test(String(e.message)) ? 'รหัสไม่ถูกต้องหรือหมดอายุค่ะ ขอรหัสใหม่ได้' : 'ไม่สำเร็จ: ' + e.message, true); }
+          showToast('เปลี่ยนรหัสผ่านแล้วค่ะ ♡'); history.replaceState(null, '', location.pathname); setTimeout(() => location.reload(), 800);
+        } catch (e) { fail(e); }
       });
       $('authSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
       $('authClose').addEventListener('click', () => $('authModal').classList.add('hidden'));
@@ -2156,6 +2155,11 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     applyStore();
     bindUi();
     db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: isAdminPage ? 'mochi-admin' : 'mochi-customer' } });
+    if (db.auth.onAuthStateChange) db.auth.onAuthStateChange((ev) => {
+      if (ev !== 'PASSWORD_RECOVERY') return;
+      const show = () => { ['rsStep1', 'rsStep2'].forEach((i) => $(i).classList.add('hidden')); $('rsStep3').classList.remove('hidden'); $('resetModal').classList.remove('hidden'); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+    });
     startData().catch(fail);
   </script>
 </body>
