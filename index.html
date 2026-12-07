@@ -807,7 +807,7 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
 <label style="display:block;margin-top:6px;">รูป QR รับเงิน<input id="set_qr" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <button class="btn-primary" style="margin-top:10px;">บันทึกข้อมูลร้าน</button></form>
 <form id="lookForm" class="info-box" style="margin-top:14px;"><strong>🎨 แต่งร้าน</strong><label style="display:block;margin-top:6px;">ฟอนต์<select id="set_font" class="field-select"><option value="">แบบเดิม</option><option>Mali</option><option>Itim</option><option>Prompt</option><option>Kanit</option><option>Sarabun</option><option>Chakra Petch</option></select></label><label style="display:block;margin-top:6px;">รูปพื้นหลังเว็บ<input id="set_bg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">รูปแบนเนอร์ด้านบน<input id="set_banner" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">รูปพื้นหลังหน้าต้อนรับ<input id="set_welcomeBg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">เกมที่จะใส่รูป<select id="set_coverGame" class="field-select"></select></label><label style="display:block;margin-top:6px;">รูปเกม<input id="set_cover" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">หมวดของแพ็กเกจ (ใส่ไอคอนแยกตามหมวด เช่น เพชร / พาส)<select id="set_pkgGroup" class="field-select"></select></label><label style="display:block;margin-top:6px;">ไอคอนแพ็กเกจของเกมที่เลือก (เช่น รูปเพชร ใส่แล้วขึ้นหน้าแพ็กทุกแถว)<input id="set_pkgIcon" type="file" accept="image/png,image/webp,image/jpeg" class="field-input"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีในกรอบ<input id="set_cardColor" type="color" value="#ffffff" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีขอบกรอบ<input id="set_lineColor" type="color" value="#f9a8d4" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีปุ่ม<input id="set_btnColor" type="color" value="#ec4899" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีตัวหนังสือ<input id="set_textColor" type="color" value="#4a2538" style="width:64px;height:36px;"></label><label style="display:block;margin-top:6px;">รูปในกรอบ<input id="set_card" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">สติ๊กเกอร์ที่เด้งตอนกด (เลือกได้สูงสุด 4 รูป)<input id="set_stickers" type="file" multiple accept="image/png,image/webp,image/jpeg" class="field-input"></label><label style="display:block;margin-top:6px;">หรือใช้อีโมจิเอง (พิมพ์ต่อกันได้เลย)<input id="set_popEmojis" class="field-input" placeholder="เช่น 🔥💀⚡"></label><button class="btn-primary" style="margin-top:10px;">บันทึกการแต่งร้าน</button> <button type="button" id="resetBgBtn" class="btn-soft">ใช้พื้นหลังเดิม</button> <button type="button" id="resetCoverBtn" class="btn-soft">ลบรูปเกมที่เลือก</button> <button type="button" id="resetColorBtn" class="btn-soft">ใช้สีกรอบเดิม</button> <button type="button" id="resetStickerBtn" class="btn-soft">ใช้สติ๊กเกอร์เดิม</button></form>
-<div id="statusBox" class="info-box" style="margin-top:14px;"><strong>🟢 เปิด-ปิดรับเติมแต่ละเกม</strong><div id="statusList"></div></div><form id="addPackageForm" class="info-box" style="margin-top:14px;"><strong>➕ เพิ่มเกม / แพ็กเกจ</strong>
+<div id="statusBox" class="info-box" style="margin-top:14px;"><label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🏪 สถานะร้าน</strong><span><input type="checkbox" id="shopOpenChk"> <b id="shopOpenTxt">ร้านเปิด</b></span></label><strong>🟢 เปิด-ปิดรับเติมแต่ละเกม</strong><div id="statusList"></div></div><form id="addPackageForm" class="info-box" style="margin-top:14px;"><strong>➕ เพิ่มเกม / แพ็กเกจ</strong>
 <input id="new_game" class="field-input" placeholder="ชื่อเกม (ชื่อเดิม = เพิ่มแพ็กในเกมนั้น)" style="margin-top:6px;">
 <input id="new_label" class="field-input" placeholder="ชื่อแพ็กเกจ" style="margin-top:6px;">
 <input id="new_price" class="field-input" placeholder="ราคา (บาท)" style="margin-top:6px;" inputmode="numeric">
@@ -820,8 +820,8 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
 
     <!-- แท็บหลัก 4 เมนู -->
     <nav class="main-tabs">
-      <button type="button" data-tab="shop" class="tab-btn active">🎮 เติมเกม & สินค้า</button>
-      <button type="button" data-tab="payment" class="tab-btn">💳 ช่องทางโอนเงิน</button>
+      <button type="button" data-tab="shop" class="tab-btn active">🎮 เติมเกม</button>
+      
       <button type="button" data-tab="reviews" class="tab-btn">💌 รีวิวลูกค้า</button>
       <button type="button" data-tab="orders" class="tab-btn">
         🧾 ออเดอร์ (<span id="orderCountBadge">0</span>)
@@ -957,8 +957,11 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
          TAB 3: รีวิวลูกค้า
          =================================================================== -->
     <section id="tab-reviews" class="panel-card hidden">
-      <h3 style="margin:0 0 12px; font-size:17px;">💌 รีวิวจากลูกค้า</h3>
-      <div class="info-box" style="text-align:center;">ระบบรีวิวกำลังจะเปิดเร็วๆ นี้ค่ะ ♡</div>
+      <h3 style="margin:0 0 12px; font-size:17px;">💌 รีวิวจากลูกค้าจริง (Verified Orders)</h3>
+      <div id="reviewSummary" style="margin-bottom:10px;"></div>
+      <div class="info-box" style="font-size:12.5px;">🔒 ลูกค้ารีวิวได้หลังร้านกดยืนยันว่า "สำเร็จ" ในออเดอร์นั้นๆ เพื่อป้องกันรีวิวปลอม</div>
+      <div id="reviewMine"></div>
+      <div id="reviewList"></div>
     </section>
 
     <!-- ===================================================================
@@ -991,6 +994,7 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
         <button id="closeOrderModalBtn" type="button" class="btn-soft">✕</button>
       </div>
 
+      <div id="payStep1">
       <div style="margin-top:12px;">
         <strong style="font-size:12.5px;">1. เลือกแพ็กเกจที่ต้องการ</strong>
         <div id="pkgOptionsGrid" class="pkg-grid"></div>
@@ -1003,21 +1007,47 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
         <input id="modalUidInput" type="text" class="field-input" placeholder="เช่น 1234567890" />
       </div>
 
-      <div style="margin-bottom:14px;">
-        <label for="modalSlipInput" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">
-          3. แนบรูปสลิปโอนเงิน (จำเป็น)
-        </label>
-        <input id="modalSlipInput" type="file" accept="image/*" class="field-input" />
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px dashed var(--border-col);">
-        <div>
-          <small style="opacity:0.75;">ยอดชำระ</small><br>
+      <div style="padding-top:10px; border-top:1px dashed var(--border-col);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <small style="opacity:0.75;">ยอดชำระ</small>
           <strong id="modalTotalPrice" style="font-size:20px; color:var(--accent-dark);">฿0</strong>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:7px;">
-          <button id="openSlipChatFromModalBtn" type="button" class="btn-primary">💬 แชทส่งสลิปเกมนี้</button>
+        <button id="payNowBtn" type="button" class="btn-primary" style="width:100%;">ชำระ ฿0</button>
+      </div>
+      </div>
+
+      <div id="payStep" class="hidden">
+        <div class="info-box" style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="mpGame">-</strong>
+            <button id="payBackBtn" type="button" class="btn-soft">แก้ไข</button>
+          </div>
+          <div id="mpUid" style="font-size:12.5px; margin-top:2px;"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:8px;">
+            <span id="mpLabel"></span><strong id="mpPrice" style="color:var(--accent-dark);"></strong>
+          </div>
         </div>
+
+        <strong style="font-size:12.5px;">โอนเงินตามยอด แล้วแนบสลิป</strong>
+        <div class="info-box" style="margin-top:6px;">
+          <div style="text-align:center;">
+            <img id="mpQr" src="" alt="QR Code" class="hidden" style="width:100%; max-width:190px; border-radius:14px; border:2px solid var(--border-col);" />
+          </div>
+          <div style="font-size:13px; margin-top:6px;">
+            <small style="opacity:0.75;">บัญชีธนาคาร</small><br>
+            <strong id="mpBank">-</strong> • <span id="mpHolder">-</span><br>
+            เลขที่บัญชี: <strong id="mpNo" style="color:var(--accent-dark);">-</strong>
+            <button id="mpCopyBtn" type="button" class="btn-soft" style="margin-left:6px;">คัดลอก</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label for="modalSlipInput" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">
+            แนบรูปสลิปโอนเงิน (จำเป็น)
+          </label>
+          <input id="modalSlipInput" type="file" accept="image/*" class="field-input" />
+        </div>
+        <button id="openSlipChatFromModalBtn" type="button" class="btn-primary" style="width:100%;">💬 ส่งสลิปและแชทกับร้าน</button>
       </div>
     </div>
   </div>
@@ -1193,6 +1223,7 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
     function renderGames() {
       const q = document.getElementById('searchGameInput').value.trim().toLowerCase();
       const grid = document.getElementById('catalogGrid');
+      if (config.shopOpen === false && !isAdminPage) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;">🔒 ร้านยังไม่เปิดในตอนนี้ค่ะ<br><small>กลับมาใหม่ในเวลาเปิดร้านนะคะ ♡</small></div>'; return; }
       const list = games.filter((g) => {
         const matchCat = activeCat === 'all' || g.cat === activeCat;
         const matchText = !q || g.name.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q);
@@ -1215,7 +1246,7 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
             <div>
               <div class="game-top">
                 <div class="game-thumb">${thumbHtml}</div>
-                <span class="status-ready">พร้อมเติม ♡</span>
+                ${(config.closedGames || []).includes(g.name) ? '<span class="status-ready" style="background:#fde2e2;color:#c0392b;">ไม่พร้อมเติม</span>' : '<span class="status-ready">พร้อมเติม ♡</span>'}
               </div>
               <h4 class="game-title">${esc(g.name)}</h4>
               <p class="game-desc">${esc(g.desc)}</p>
@@ -1241,6 +1272,8 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
     function openOrderModal(gameId) {
       const g = games.find((item) => item.id === gameId);
       if (!g) return;
+      if (config.shopOpen === false && !isAdminPage) { showToast('ร้านยังไม่เปิดค่ะ'); return; }
+      if ((config.closedGames || []).includes(g.name)) { showToast('เกมนี้ปิดรับเติมชั่วคราวนะคะ'); return; }
       selectedGame = g;
       selectedPkgIdx = 0;
 
@@ -1255,6 +1288,7 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
       document.getElementById('modalUidLabel').textContent = rb ? '2. กรอก Username Roblox (ชื่อผู้ใช้ ไม่ใช่ชื่อที่แสดง)' : '2. กรอกเลข UID / OpenID / บัญชีรับของ';
       if (rb) document.getElementById('modalUidInput').placeholder = 'พิมพ์ Username Roblox ให้ตรงเป๊ะ';
       document.getElementById('modalSlipInput').value = '';
+      if (window.__payReset) window.__payReset();
 
       renderPkgButtons();
       document.getElementById('orderModal').classList.remove('hidden');
@@ -1461,6 +1495,11 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
       ['bankName', 'bankHolder', 'bankNo', 'walletName', 'walletNo'].forEach((k) => {
         $('pay' + k[0].toUpperCase() + k.slice(1)).textContent = config[k] || 'ยังไม่ได้ใส่';
       });
+      $('mpBank').textContent = config.bankName || 'ยังไม่ได้ใส่';
+      $('mpHolder').textContent = config.bankHolder || '-';
+      $('mpNo').textContent = config.bankNo || '-';
+      $('mpQr').classList.toggle('hidden', !config.qrUrl);
+      if (config.qrUrl) $('mpQr').src = config.qrUrl;
       showImages();
       applyLook();
     }
@@ -1613,6 +1652,9 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
       $('set_coverGame').replaceChildren(new Option('— เลือกเกม —', ''), ...[...new Set(rows.map((r) => r.game))].map((n) => new Option(n)));
       $('set_coverGame').value = picked;
       fillGroupSelect();
+      $('shopOpenChk').checked = config.shopOpen !== false;
+      $('shopOpenTxt').textContent = $('shopOpenChk').checked ? 'ร้านเปิด' : 'ร้านปิด';
+      if (!$('shopOpenChk').dataset.b) { $('shopOpenChk').dataset.b = 1; $('shopOpenChk').addEventListener('change', async () => { try { await saveSettings({ shopOpen: $('shopOpenChk').checked }); $('shopOpenTxt').textContent = $('shopOpenChk').checked ? 'ร้านเปิด' : 'ร้านปิด'; renderGames(); showToast('บันทึกแล้ว'); } catch (e) { fail(e); } }); }
       const names = [...new Set(rows.map((r) => r.game))];
       $('statusList').innerHTML = names.map((n) => `<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;"><span>${esc(n)}</span><span><input type="checkbox" class="st-chk" data-g="${esc(n)}" ${(config.closedGames || []).includes(n) ? '' : 'checked'}> <small class="st-txt">${(config.closedGames || []).includes(n) ? 'ไม่พร้อมเติม' : 'พร้อมเติม'}</small></span></label>`).join('');
       $('statusList').querySelectorAll('.st-chk').forEach((c) => c.addEventListener('change', async () => {
@@ -1795,6 +1837,65 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
       on('copyWalletBtn', 'click', () => config.walletNo && copyString(config.walletNo, 'คัดลอกแล้วค่ะ'));
     }
 
+
+    // ===== รีวิวลูกค้า =====
+    let reviews = [];
+    async function loadReviews() {
+      reviews = must(await db.from('reviews').select('*').order('id', { ascending: false }));
+      renderReviews();
+    }
+    function renderReviews() {
+      const n = reviews.length;
+      $('reviewSummary').innerHTML = n ? `<span class="status-ready">⭐ ${(reviews.reduce((s, r) => s + r.stars, 0) / n).toFixed(1)} / 5.0 (${n} รีวิว)</span>` : '<div class="info-box" style="text-align:center;">ยังไม่มีรีวิว</div>';
+      const done = new Set(reviews.map((r) => r.order_id));
+      const mine = isAdminPage ? [] : orders.filter((o) => o.status === 'สำเร็จ' && !done.has(o.id));
+      $('reviewMine').innerHTML = mine.map((o) => `<div class="info-box" data-oid="${o.id}"><strong>⭐ รีวิวออเดอร์ #${o.id} ${esc(o.game)} - ${esc(o.label)}</strong>
+        <input class="field-input rv-name" maxlength="30" placeholder="ชื่อที่จะโชว์ เช่น น้องมินท์" style="margin-top:6px;">
+        <select class="field-select rv-stars" style="margin:6px 0;"><option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option><option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option><option value="1">⭐ 1</option></select>
+        <input class="field-input rv-text" maxlength="200" placeholder="เขียนรีวิวสั้นๆ">
+        <button type="button" class="btn-primary rv-send" style="margin-top:6px;">ส่งรีวิว</button></div>`).join('');
+      $('reviewMine').querySelectorAll('.rv-send').forEach((b) => b.addEventListener('click', async () => {
+        const box = b.closest('[data-oid]');
+        const name = box.querySelector('.rv-name').value.trim();
+        if (!name) return showToast('ใส่ชื่อที่จะโชว์ก่อนนะคะ', true);
+        try {
+          must(await db.from('reviews').insert({ order_id: Number(box.dataset.oid), name, stars: Number(box.querySelector('.rv-stars').value), body: box.querySelector('.rv-text').value.trim() }));
+          showToast('ขอบคุณสำหรับรีวิวค่ะ ♡'); await loadReviews();
+        } catch (e) { fail(e); }
+      }));
+      $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box"><strong>${esc(r.name)}</strong> ${'⭐'.repeat(r.stars)}
+        <div style="margin:6px 0;"><span class="status-ready">ยืนยันการเติมจริง • ${esc(r.game)} - ${esc(r.label)}</span></div>
+        <div>${esc(r.body || '')}</div>
+        <small style="opacity:0.7;">บิล #${r.order_id} • ${new Date(r.created_at).toLocaleDateString('th-TH')}</small>
+        ${isAdminPage ? `<button type="button" class="btn-soft rv-del" data-id="${r.id}" style="margin-left:8px;">ลบ</button>` : ''}</div>`).join('');
+      $('reviewList').querySelectorAll('.rv-del').forEach((b) => b.addEventListener('click', async () => {
+        if (!confirm('ลบรีวิวนี้?')) return;
+        try { must(await db.from('reviews').delete().eq('id', Number(b.dataset.id))); await loadReviews(); } catch (e) { fail(e); }
+      }));
+    }
+
+    // ===== ขั้นตอนชำระเงิน (กดชำระแล้วค่อยโชว์บัญชี/QR) =====
+    function bindPayStep() {
+      const setBtn = () => { $('payNowBtn').textContent = 'ชำระ ' + $('modalTotalPrice').textContent; };
+      new MutationObserver(setBtn).observe($('modalTotalPrice'), { childList: true, characterData: true, subtree: true });
+      setBtn();
+      $('payNowBtn').addEventListener('click', () => {
+        const uid = $('modalUidInput').value.trim();
+        const p = selectedGame && selectedGame.packages[selectedPkgIdx];
+        if (!p) return showToast('เลือกแพ็กเกจก่อนนะคะ', true);
+        if (!uid) return showToast(`กรอก ${idWord(selectedGame.name)} ก่อนนะคะ`, true);
+        $('mpGame').textContent = selectedGame.name;
+        $('mpUid').textContent = `${idWord(selectedGame.name)} ${uid}`;
+        $('mpLabel').textContent = p.label;
+        $('mpPrice').textContent = '฿' + p.price;
+        $('payStep1').classList.add('hidden');
+        $('payStep').classList.remove('hidden');
+      });
+      $('payBackBtn').addEventListener('click', () => { $('payStep').classList.add('hidden'); $('payStep1').classList.remove('hidden'); });
+      $('mpCopyBtn').addEventListener('click', () => { try { navigator.clipboard.writeText(config.bankNo || ''); showToast('คัดลอกเลขบัญชีแล้ว'); } catch (e) {} });
+      document.querySelector('[data-tab="reviews"]').addEventListener('click', () => loadReviews().catch(() => {}));
+      window.__payReset = () => { $('payStep').classList.add('hidden'); $('payStep1').classList.remove('hidden'); };
+    }
     async function startData() {
       let session = must(await db.auth.getSession()).session;
       if (isAdminPage && !session) {
@@ -1814,9 +1915,13 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
         switchTab('orders');
         await startAdminPanel();
         await loadGames();
+        bindPayStep();
+        loadReviews().catch(() => {});
       } else {
         loadJsQR();
         await loadGames();
+        bindPayStep();
+        loadReviews().catch(() => {});
       }
       await loadOrders();
       const poll = async () => {
