@@ -758,6 +758,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 .stk-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:2px solid var(--border-col);border-radius:16px;padding:4px;background:var(--soft-bg)}
 .stk-sub{border:2px solid transparent;background:transparent;border-radius:12px;padding:9px 2px;font:inherit;font-weight:700;color:inherit;cursor:pointer}
 .stk-sub.on{border-color:#2fbf71}
+.stk-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stk-th{border:2px solid var(--border-col);border-radius:12px;background:#f1f2f6;padding:2px;aspect-ratio:1/1;cursor:pointer;overflow:hidden}
+.stk-th img{width:100%;height:100%;object-fit:contain}
 .stk-hero{width:100%;aspect-ratio:1/1;max-height:300px;border-radius:18px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:60px}
 .stk-hero img{width:100%;height:100%;object-fit:contain}
 </style>
@@ -857,6 +860,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <input id="new_grp" class="field-input" placeholder="หมวด เช่น เพชร / แพ็กเกจเติบโต (ไม่บังคับ)" style="margin-top:6px;">
 <input id="new_icon" class="field-input" placeholder="อีโมจิ (ไม่บังคับ)" style="margin-top:6px;">
 <label style="display:block;margin-top:6px;font-size:12.5px;">รูปสินค้าชิ้นนี้ (ไม่บังคับ)<input id="new_img" type="file" accept="image/*" class="field-input"></label>
+<label style="display:block;margin-top:6px;font-size:12.5px;">รูปตัวอย่างสติ๊กเกอร์ (เลือกได้หลายรูป ใช้กับหมวดไลน์)<input id="new_prev" type="file" accept="image/*" multiple class="field-input"></label>
 <input id="new_desc" class="field-input" placeholder="คำอธิบาย (ไม่บังคับ)" style="margin-top:6px;">
 <select id="new_cat" class="field-select" style="margin:6px 0;"><option value="game">เติมเกม</option><option value="app">แอปพรีเมียม</option><option value="line">สติ๊กเกอร์ไลน์</option></select><button class="btn-primary">เพิ่ม</button></form>
 <strong>📦 แพ็กเกจทั้งหมด</strong><div id="admPackages"></div>
@@ -1266,7 +1270,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
 
     let stkSub = 'สติ๊กเกอร์';
-    const stkMeta = (p) => { const a = String(p.description || '').split('|').map((x) => x.trim()); return { by: a[0] || '', orig: Number(a[1]) || 0, cnt: Number(a[2]) || 0 }; };
+    const stkMeta = (p) => { const a = String(p.description || '').split('|').map((x) => x.trim()); return { by: a[0] || '', orig: Number(a[1]) || 0, cnt: Number(a[2]) || 0, prev: (a[3] || '').split(',').map((x) => x.trim()).filter((x) => /^https?:/.test(x)) }; };
     const stkImg = (p) => (p.icon && /^(https?:|data:)/.test(p.icon) ? p.icon : '');
     function renderGames() {
       const q = document.getElementById('searchGameInput').value.trim().toLowerCase();
@@ -1394,6 +1398,12 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           <div>${m.cnt ? `<span class="stk-tag">${m.cnt} สติ๊กเกอร์</span>` : ''}<span class="stk-tag">ส่งเป็นของขวัญใน LINE</span></div>
           <div class="stk-price" style="font-size:30px;margin-top:8px;">฿${p.price}${m.orig > p.price ? `<s>฿${m.orig} บน LINE STORE</s>` : ''}</div>
           ${m.orig > p.price ? `<div class="stk-save">ประหยัด ฿${m.orig - p.price} เมื่อเทียบกับซื้อบน LINE STORE</div>` : ''}`;
+        if (m.prev.length) {
+          const gal = document.createElement('div');
+          gal.innerHTML = `<div class="stk-by" style="margin:12px 0 6px;font-weight:700;">ตัวอย่างสติ๊กเกอร์ (แตะเพื่อขยาย)</div><div class="stk-gal">${m.prev.map((u) => `<button type="button" class="stk-th"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+          grid.insertBefore(gal, grid.children[1]);
+          grid.querySelectorAll('.stk-th').forEach((b) => b.addEventListener('click', () => { const hi = grid.querySelector('.stk-hero img') || (() => { const x = document.createElement('img'); grid.querySelector('.stk-hero').replaceChildren(x); return x; })(); hi.src = b.querySelector('img').src; }));
+        }
         document.getElementById('modalTotalPrice').textContent = `฿${p.price}`;
         return;
       }
@@ -1821,6 +1831,12 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           <strong>${esc(r.game)}</strong> ${r.grp ? esc('· ' + r.grp) : ''} ${r.active ? '' : '(ปิดขาย)'}
           <input class="field-input p-label" value="${esc(r.label)}" style="margin:6px 0;">
           <input class="field-input p-price" type="number" min="1" value="${r.price}" style="margin-bottom:6px;">
+          ${r.cat === 'line' ? (() => { const d = String(r.description || '').split('|').map((x) => x.trim()); const n = (d[3] || '').split(',').filter(Boolean).length; return `<div class="p-line" data-prev="${esc(d[3] || '')}">
+            <input class="field-input p-by" value="${esc(d[0] || '')}" placeholder="ผู้สร้าง" style="margin-bottom:6px;">
+            <input class="field-input p-orig" type="number" value="${d[1] || ''}" placeholder="ราคาเดิมบน LINE STORE" style="margin-bottom:6px;">
+            <input class="field-input p-cnt" type="number" value="${d[2] || ''}" placeholder="จำนวนสติ๊กเกอร์" style="margin-bottom:6px;">
+            <label style="display:block;font-size:12.5px;margin-bottom:6px;">รูปตัวอย่าง (ตอนนี้ ${n} รูป) เลือกเพิ่มได้หลายรูป<input class="field-input p-prev" type="file" accept="image/*" multiple></label>
+            <label style="display:block;font-size:12.5px;margin-bottom:6px;"><input class="p-clr" type="checkbox"> ลบรูปตัวอย่างเดิมก่อน</label></div>`; })() : ''}
           <button type="button" class="btn-primary" data-act="save">บันทึก</button>
           <button type="button" class="btn-soft" data-act="toggle" data-on="${r.active ? 1 : ''}">${r.active ? 'ปิดขาย' : 'เปิดขาย'}</button>
         </div>`;
@@ -1866,10 +1882,12 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const price = Number(v('new_price'));
         if (!v('new_game') || !v('new_label') || !Number.isInteger(price) || price < 1) return showToast('กรอกชื่อเกม แพ็กเกจ และราคาเป็นจำนวนเต็มค่ะ', true);
         let iconUrl = v('new_icon') || null;
+        let descr = v('new_desc') || null;
+        if ($('new_cat').value === 'line' && $('new_prev').files.length) { const urls = []; for (const f of $('new_prev').files) urls.push(await uploadShopImage(f)); const d = (descr || '').split('|').map((x) => x.trim()); descr = [d[0] || '', d[1] || 0, d[2] || 0, urls.join(',')].join(' | '); }
         const imgFile = $('new_img').files[0];
         if (imgFile) iconUrl = await uploadShopImage(imgFile);
-        must(await db.from('packages').insert({ game: v('new_game'), label: v('new_label'), price, cat: $('new_cat').value, icon: iconUrl, description: v('new_desc') || null, ...(v('new_grp') ? { grp: v('new_grp') } : {}) }));
-        $('new_label').value = $('new_price').value = ''; $('new_img').value = '';
+        must(await db.from('packages').insert({ game: v('new_game'), label: v('new_label'), price, cat: $('new_cat').value, icon: iconUrl, description: descr, ...(v('new_grp') ? { grp: v('new_grp') } : {}) }));
+        $('new_label').value = $('new_price').value = ''; $('new_img').value = ''; $('new_prev').value = '';
         await loadAdminPackages();
         showToast('เพิ่มแพ็กเกจแล้วค่ะ ♡');
       });
@@ -1880,6 +1898,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const change = act === 'toggle' ? { active: !e.target.dataset.on }
           : { label: box.querySelector('.p-label').value.trim(), price: Number(box.querySelector('.p-price').value) };
         try {
+          const ln = box.querySelector('.p-line');
+          if (act === 'save' && ln) {
+            let prev = box.querySelector('.p-clr').checked ? [] : (ln.dataset.prev || '').split(',').filter(Boolean);
+            for (const f of box.querySelector('.p-prev').files) prev.push(await uploadShopImage(f));
+            const v = (c) => box.querySelector(c).value.trim();
+            change.description = [v('.p-by'), v('.p-orig') || 0, v('.p-cnt') || 0, prev.join(',')].join(' | ');
+          }
           must(await db.from('packages').update(change).eq('id', Number(box.dataset.id)));
           await loadAdminPackages();
           showToast('บันทึกแล้วค่ะ ♡');
