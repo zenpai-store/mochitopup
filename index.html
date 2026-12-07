@@ -1840,8 +1840,26 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           <button type="button" class="btn-primary" data-act="save">บันทึก</button>
           <button type="button" class="btn-soft" data-act="toggle" data-on="${r.active ? 1 : ''}">${r.active ? 'ปิดขาย' : 'เปิดขาย'}</button>
         </div>`;
-      const on = rows.filter((r) => r.active), off = rows.filter((r) => !r.active);
-      $('admPackages').innerHTML = on.map(card).join('') + (off.length ? `<details><summary>แพ็กที่ปิดขาย (${off.length})</summary>${off.map(card).join('')}</details>` : '');
+      admRows = rows; admCard = card;
+      renderAdmPackages();
+    }
+    let admRows = [], admCard = null, admTab = 'game'; const admOpen = new Set();
+    function renderAdmPackages() {
+      const box = $('admPackages'), card = admCard;
+      const TABS = [['game', '🎮 เติมเกม'], ['app', '📱 แอปพรีเมียม'], ['line', '💬 สติ๊กเกอร์ไลน์']];
+      const inTab = (r) => (r.cat || 'game') === admTab;
+      const det = (key, title, inner) => `<details data-k="${esc(key)}" ${admOpen.has(key) ? 'open' : ''} style="margin:6px 0;"><summary style="font-weight:700;cursor:pointer;padding:8px 0;">${title}</summary>${inner}</details>`;
+      const on = admRows.filter((r) => r.active && inTab(r)), off = admRows.filter((r) => !r.active && inTab(r));
+      let body;
+      if (admTab === 'line') body = on.map((r) => det('p' + r.id, `${esc(r.label)} · ฿${r.price}`, card(r))).join('');
+      else {
+        const names = [...new Set(on.map((r) => r.game))];
+        body = names.map((n) => { const list = on.filter((r) => r.game === n); return det('g' + n, `${esc(n)} <small style="opacity:.7">(${list.length} รายการ)</small>`, list.map(card).join('')); }).join('');
+      }
+      if (!on.length) body = '<div class="info-box">ยังไม่มีรายการในหมวดนี้</div>';
+      box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px;">${TABS.map(([k, t]) => `<button type="button" class="btn-${k === admTab ? 'primary' : 'soft'}" data-admtab="${k}" style="padding:7px 12px;font-size:12.5px;">${t} (${admRows.filter((r) => r.active && (r.cat || 'game') === k).length})</button>`).join('')}</div>` + body + (off.length ? det('off' + admTab, `แพ็กที่ปิดขาย (${off.length})`, off.map(card).join('')) : '');
+      box.querySelectorAll('[data-admtab]').forEach((b) => b.addEventListener('click', () => { admTab = b.dataset.admtab; renderAdmPackages(); }));
+      box.querySelectorAll('details[data-k]').forEach((d) => d.addEventListener('toggle', () => { if (d.open) admOpen.add(d.dataset.k); else admOpen.delete(d.dataset.k); }));
     }
     async function startAdminPanel() {
       $('openSettingsBtn').classList.remove('hidden');
@@ -1888,6 +1906,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         if (imgFile) iconUrl = await uploadShopImage(imgFile);
         must(await db.from('packages').insert({ game: v('new_game'), label: v('new_label'), price, cat: $('new_cat').value, icon: iconUrl, description: descr, ...(v('new_grp') ? { grp: v('new_grp') } : {}) }));
         $('new_label').value = $('new_price').value = ''; $('new_img').value = ''; $('new_prev').value = '';
+        admTab = $('new_cat').value;
         await loadAdminPackages();
         showToast('เพิ่มแพ็กเกจแล้วค่ะ ♡');
       });
