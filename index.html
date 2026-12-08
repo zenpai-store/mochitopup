@@ -1604,7 +1604,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
     const addMessage = async (order_id, body, image_path) => must(await db.from('messages').insert({ order_id, body, image_path }));
 
-    const refCodes = () => (Array.isArray(config.refCodes) && config.refCodes.length ? config.refCodes : [{ code: 'MAYA', name: 'เมญ่า' }, { code: 'MARC', name: 'มาร์ค' }]);
+    const refCodes = () => (Array.isArray(config.refCodes) && config.refCodes.length ? config.refCodes : [{ code: 'MAYAWINTER26', name: 'เมญ่า' }, { code: 'MARCWINTER26', name: 'มาร์ค' }, { code: 'MAYA', name: 'เมญ่า' }, { code: 'MARC', name: 'มาร์ค' }]);
     const refLookup = () => {
       const v = ($('refInput') ? $('refInput').value : '').trim().toUpperCase();
       if (!v) return { ok: true, name: null };
@@ -1612,7 +1612,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       return f ? { ok: true, name: f.name } : { ok: false, name: null };
     };
     const refStats = () => {
-      const names = refCodes().map((r) => r.name);
+      const names = [...new Set(refCodes().map((r) => r.name))];
       const row = (label, list) => `<div style="display:flex;justify-content:space-between;gap:8px;margin:4px 0;"><span>${esc(label)}</span><b>${list.length} ออเดอร์ • สำเร็จ ฿${list.filter((o) => o.status === 'สำเร็จ').reduce((s, o) => s + Number(o.total || 0), 0)}</b></div>`;
       return `<div class="info-box"><strong>🏆 ยอดแยกตามผู้แนะนำ</strong>${names.map((n) => row(n, orders.filter((o) => o.ref === n))).join('')}${row('ไม่มีโค้ด', orders.filter((o) => !o.ref))}</div>`;
     };
