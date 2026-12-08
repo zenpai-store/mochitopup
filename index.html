@@ -1726,7 +1726,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         if ($('set_banner').files[0]) change.bannerUrl = await uploadShopImage($('set_banner').files[0]);
         if ($('set_pkgIcon').files[0]) {
           if (!game) return showToast('เลือกเกมก่อนใส่ไอคอนแพ็กเกจนะครับ', true);
-          const url = await uploadShopImage($('set_pkgIcon').files[0]), grp = $('set_pkgGroup').value;
+          const url = await uploadIconImage($('set_pkgIcon').files[0]), grp = $('set_pkgGroup').value;
           if (grp) change.groupIcons = { ...config.groupIcons, [game]: { ...((config.groupIcons || {})[game]), [grp]: url } };
           else change.pkgIcons = { ...config.pkgIcons, [game]: url };
         }
@@ -1789,6 +1789,46 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
       return uploadShopImage(new File([blob], 'sticker.png', { type: 'image/png' }));
     }
+    // ไอคอน: ย่อ + ลบพื้นหลังสีเรียบ (ขาว/สีเดียว) อัตโนมัติ แล้วอัปโหลดเป็น PNG โปร่งใส
+    async function uploadIconImage(file) {
+      try {
+        const bmp = await createImageBitmap(file);
+        const s = Math.min(1, 256 / Math.max(bmp.width, bmp.height));
+        const w = Math.max(1, Math.round(bmp.width * s)), h = Math.max(1, Math.round(bmp.height * s));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(bmp, 0, 0, w, h);
+        const img = ctx.getImageData(0, 0, w, h), d = img.data;
+        const px = (x, y) => (y * w + x) * 4;
+        const corners = [px(0, 0), px(w - 1, 0), px(0, h - 1), px(w - 1, h - 1)];
+        if (corners.some((i) => d[i + 3] < 250)) throw new Error('already transparent');
+        const bg = [0, 1, 2].map((k) => Math.round(corners.reduce((a, i) => a + d[i + k], 0) / 4));
+        const dist = (i) => Math.max(Math.abs(d[i] - bg[0]), Math.abs(d[i + 1] - bg[1]), Math.abs(d[i + 2] - bg[2]));
+        if (corners.some((i) => dist(i) > 40)) throw new Error('busy background');
+        const TOL = 46, seen = new Uint8Array(w * h), stack = [];
+        const push = (x, y) => { const p = y * w + x; if (!seen[p] && dist(p * 4) <= TOL) { seen[p] = 1; stack.push(p); } };
+        for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+        for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+        let n = 0;
+        while (stack.length) {
+          const p = stack.pop(); n++;
+          const x = p % w, y = (p - x) / w;
+          if (x > 0) push(x - 1, y); if (x < w - 1) push(x + 1, y); if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
+        }
+        if (n < w * h * 0.02 || n > w * h * 0.93) throw new Error('not applicable');
+        for (let p = 0; p < w * h; p++) if (seen[p]) d[p * 4 + 3] = 0;
+        // ขอบนุ่ม: พิกเซลติดกับส่วนที่ลบและสีใกล้พื้นหลัง
+        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+          const p = y * w + x; if (seen[p]) continue;
+          if (seen[p - 1] || seen[p + 1] || seen[p - w] || seen[p + w]) { const dd = dist(p * 4); if (dd < TOL * 1.8) d[p * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0.15, (dd - TOL * 0.6) / (TOL * 1.2)))); }
+        }
+        ctx.putImageData(img, 0, 0);
+        const blob = await new Promise((ok) => c.toBlob(ok, 'image/png'));
+        return uploadShopImage(new File([blob], 'icon.png', { type: 'image/png' }));
+      } catch (e) {
+        return uploadShopImage(file);
+      }
+    }
     async function uploadShopImage(file) {
       if (file.size > 1.5 * 1024 * 1024) file = await shrink(file);
       const path = crypto.randomUUID();
@@ -1840,7 +1880,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       renderStatusList();
       const card = (r) => `
         <div class="info-box" data-id="${r.id}">
-          <strong>${esc(r.game)}</strong> ${r.grp ? esc('· ' + r.grp) : ''} ${r.active ? '' : '(ปิดขาย)'}
+          <strong>${esc(r.label)}</strong> ${r.active ? '' : '(ปิดขาย)'}${r.cat === 'line' ? '' : ''}
           <input class="field-input p-label" value="${esc(r.label)}" style="margin:6px 0;">
           <input class="field-input p-price" type="number" min="1" value="${r.price}" style="margin-bottom:6px;">
           ${r.cat === 'line' ? (() => { const d = String(r.description || '').split('|').map((x) => x.trim()); const n = (d[3] || '').split(',').filter(Boolean).length; return `<div class="p-line" data-prev="${esc(d[3] || '')}">
@@ -1866,7 +1906,21 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       if (admTab === 'line') body = on.map((r) => det('p' + r.id, `${esc(r.label)} · ฿${r.price}`, card(r))).join('');
       else {
         const names = [...new Set(on.map((r) => r.game))];
-        body = names.map((n) => { const list = on.filter((r) => r.game === n); return det('g' + n, `${esc(n)} <small style="opacity:.7">(${list.length} รายการ)</small>`, list.map(card).join('')); }).join('');
+        const thumb = (u) => (u ? `<img src="${esc(u)}" alt="" style="width:38px;height:38px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.06);">` : '<span style="font-size:26px">💎</span>');
+        const iconRow = (game, grp, label) => {
+          const url = grp ? ((config.groupIcons || {})[game] || {})[grp] : (config.pkgIcons || {})[game];
+          return `<div style="display:flex;gap:10px;align-items:center;margin:4px 0 8px;">${thumb(url)}<label style="font-size:12.5px;flex:1;">${esc(label)}<input type="file" accept="image/*" class="field-input" data-gicon="1" data-game="${esc(game)}" data-grp="${esc(grp)}" style="margin-top:4px;"></label></div>`;
+        };
+        body = names.map((n) => {
+          const list = on.filter((r) => r.game === n);
+          const grps = [...new Set(list.map((r) => r.grp || ''))];
+          const inner = grps.map((g) => {
+            const sub = list.filter((r) => (r.grp || '') === g);
+            return `<div style="border:2px solid var(--border-col);border-radius:16px;padding:10px;margin:8px 0;"><div style="font-weight:800;font-size:15px;">📦 แพ็ก: ${esc(g || 'ทั่วไป')} <small style="opacity:.7">(${sub.length} รายการ)</small></div>${iconRow(n, g, 'เปลี่ยนรูปไอคอนของแพ็กนี้ (ลบพื้นหลังให้อัตโนมัติ)')}${sub.map(card).join('')}</div>`;
+          }).join('');
+          const gameIcon = grps.length > 1 || grps[0] ? `<div style="border:2px dashed var(--border-col);border-radius:16px;padding:10px;margin:8px 0;"><strong style="font-size:13px;">🖼️ ไอคอนกลางของเกม (ใช้กับแพ็กที่ยังไม่มีรูปของตัวเอง)</strong>${iconRow(n, '', 'เปลี่ยนรูปกลาง')}</div>` : '';
+          return det('g' + n, `${esc(n)} <small style="opacity:.7">(${list.length} รายการ)</small>`, gameIcon + inner);
+        }).join('');
       }
       if (!on.length) body = '<div class="info-box">ยังไม่มีรายการในหมวดนี้</div>';
       box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px;">${TABS.map(([k, t]) => `<button type="button" class="btn-${k === admTab ? 'primary' : 'soft'}" data-admtab="${k}" style="padding:7px 12px;font-size:12.5px;">${t} (${admRows.filter((r) => r.active && (r.cat || 'game') === k).length})</button>`).join('')}</div>` + body + (off.length ? det('off' + admTab, `แพ็กที่ปิดขาย (${off.length})`, off.map(card).join('')) : '');
@@ -1915,12 +1969,25 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         let descr = v('new_desc') || null;
         if ($('new_cat').value === 'line' && $('new_prev').files.length) { const urls = []; for (const f of $('new_prev').files) urls.push(await uploadShopImage(f)); const d = (descr || '').split('|').map((x) => x.trim()); descr = [d[0] || '', d[1] || 0, d[2] || 0, urls.join(',')].join(' | '); }
         const imgFile = $('new_img').files[0];
-        if (imgFile) iconUrl = await uploadShopImage(imgFile);
+        if (imgFile) iconUrl = await ($('new_cat').value === 'line' ? uploadShopImage(imgFile) : uploadIconImage(imgFile));
         must(await db.from('packages').insert({ game: v('new_game'), label: v('new_label'), price, cat: $('new_cat').value, icon: iconUrl, description: descr, ...(v('new_grp') ? { grp: v('new_grp') } : {}) }));
         $('new_label').value = $('new_price').value = ''; $('new_img').value = ''; $('new_prev').value = '';
         admTab = $('new_cat').value;
         await loadAdminPackages();
         showToast('เพิ่มแพ็กเกจแล้วครับ ♡');
+      });
+      $('admPackages').addEventListener('change', async (e) => {
+        const el = e.target;
+        if (!el.dataset || !el.dataset.gicon || !el.files[0]) return;
+        const game = el.dataset.game, grp = el.dataset.grp;
+        try {
+          showToast('กำลังอัปโหลด...');
+          const url = await uploadIconImage(el.files[0]);
+          if (grp) await saveSettings({ groupIcons: { ...config.groupIcons, [game]: { ...((config.groupIcons || {})[game]), [grp]: url } } });
+          else await saveSettings({ pkgIcons: { ...config.pkgIcons, [game]: url } });
+          renderAdmPackages(); await loadGames();
+          showToast('เปลี่ยนรูปไอคอนแล้วครับ ♡');
+        } catch (err) { fail(err); }
       });
       $('admPackages').addEventListener('click', async (e) => {
         const act = e.target.dataset.act;
