@@ -1604,7 +1604,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
     const addMessage = async (order_id, body, image_path) => must(await db.from('messages').insert({ order_id, body, image_path }));
 
-    const refCodes = () => (Array.isArray(config.refCodes) && config.refCodes.length ? config.refCodes : [{ code: 'MAYAWINTER26', name: 'เมญ่า' }, { code: 'MARCWINTER26', name: 'มาร์ค' }, { code: 'MAYA', name: 'เมญ่า' }, { code: 'MARC', name: 'มาร์ค' }]);
+    const refCodes = () => (Array.isArray(config.refCodes) && config.refCodes.length ? config.refCodes : [{ code: 'ZENPAIMAYA26', name: 'เมญ่า' }, { code: 'MAYAWINTER26', name: 'เมญ่า' }, { code: 'MARCWINTER26', name: 'มาร์ค' }, { code: 'MAYA', name: 'เมญ่า' }, { code: 'MARC', name: 'มาร์ค' }]);
     const refLookup = () => {
       const v = ($('refInput') ? $('refInput').value : '').trim().toUpperCase();
       if (!v) return { ok: true, name: null };
