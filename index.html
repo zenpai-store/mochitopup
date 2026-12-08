@@ -1368,6 +1368,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       document.getElementById('modalUidLabel').textContent = rb ? '2. กรอก Username Roblox (ชื่อผู้ใช้ ไม่ใช่ชื่อที่แสดง)' : '2. กรอกเลข UID / OpenID / บัญชีรับของ';
       if (rb) document.getElementById('modalUidInput').placeholder = 'พิมพ์ Username Roblox ให้ตรงเป๊ะ';
       const w = idWord(g.name);
+      if (w === 'User ID (Zone ID)') { document.getElementById('modalUidLabel').textContent = '2. กรอก User ID และ Zone ID'; document.getElementById('modalUidInput').placeholder = 'เช่น 12345678 (1234)'; }
       if (w === 'Discord Username' || w === 'LINE ID') { document.getElementById('modalUidLabel').textContent = '2. กรอก ' + w; document.getElementById('modalUidInput').placeholder = 'พิมพ์ ' + w + ' ให้ถูกต้อง'; }
       if (g.cat === 'line') {
         document.getElementById('modalGameThumb').innerHTML = '<img src="line-store.png" alt="" style="width:100%;height:100%;object-fit:contain;">';
@@ -1439,7 +1440,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
 
     // จัดแพ็กเกจจากฐานข้อมูลเป็นการ์ดเกม โดยใช้หน้าตาเดิม
-    const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : /discord|ดิสคอร์ด/i.test(game || '') ? 'Discord Username' : /ไลน์|\bline\b/i.test(game || '') ? 'LINE ID' : 'UID');
+    const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : /discord|ดิสคอร์ด/i.test(game || '') ? 'Discord Username' : /ไลน์|\bline\b/i.test(game || '') ? 'LINE ID' : /mobile legends|mlbb|โมบาย/i.test(game || '') ? 'User ID (Zone ID)' : 'UID');
     async function loadGames() {
       const rows = must(await db.from('packages').select('*').eq('active', true).order('id'));
       const key = (n) => n.toLowerCase().replace(/[^a-z]/g, '');
