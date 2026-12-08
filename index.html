@@ -1056,6 +1056,11 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         <input id="modalUidInput" type="text" class="field-input" placeholder="เช่น 1234567890" />
       </div>
 
+      <div style="margin-bottom:10px;">
+        <label for="refInput" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:4px;">3. โค้ดจากผู้แนะนำ (ถ้ามี)</label>
+        <input id="refInput" type="text" class="field-input" placeholder="ใส่โค้ดที่ได้รับ ถ้าไม่มีเว้นว่างได้ครับ" autocapitalize="characters" autocomplete="off" />
+      </div>
+
       <div style="padding-top:10px; border-top:1px dashed var(--border-col);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <small style="opacity:0.75;">ยอดชำระ</small>
@@ -1495,7 +1500,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         if (fresh.length) { showToast(`🛒 มีออเดอร์ใหม่ #${fresh[0].id} ${fresh[0].title}`); playChime(); }
       }
       $('orderCountBadge').textContent = orders.length;
-      $('ordersList').innerHTML = orders.length ? orders.map((o) => `
+      $('ordersList').innerHTML = (isAdminPage ? refStats() : '') + (orders.length ? orders.map((o) => `
         <div class="info-box">
           <div style="display:flex; justify-content:space-between; gap:8px;">
             <strong style="color:var(--accent-dark);">#${o.id}</strong>
@@ -1503,8 +1508,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           </div>
           <div><strong>${esc(o.title)}</strong> — ฿${o.total}</div>
           <div style="font-size:12px;">${idWord(o.game)}: ${esc(o.uid)}</div>
+          ${isAdminPage ? `<div style="font-size:12px;">👤 ลูกค้าจาก: <b>${o.ref ? esc(o.ref) : 'ไม่มีโค้ด'}</b></div>` : ''}
           <button type="button" data-oid="${o.id}" class="btn-soft" style="margin-top:8px;">💬 เปิดแชท</button>
-        </div>`).join('') : '<div class="info-box" style="text-align:center;">ยังไม่มีออเดอร์ครับ ♡</div>';
+        </div>`).join('') : '<div class="info-box" style="text-align:center;">ยังไม่มีออเดอร์ครับ ♡</div>');
     }
 
     const accountText = () => [config.bankNo && `${config.bankName} ${config.bankNo} (${config.bankHolder})`,
@@ -1552,7 +1558,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       if (!currentSlipOrder) return;
       const o = orders.find((x) => x.id === currentSlipOrder.id) || currentSlipOrder;
       currentSlipOrder = o;
-      $('slipRoomTitle').textContent = `แชท • ${o.game} (${o.status})`;
+      $('slipRoomTitle').textContent = `แชท • ${o.game} (${o.status})` + (isAdminPage && o.ref ? ` • จาก ${o.ref}` : '');
       $('slipRoomOrderId').textContent = '#' + o.id;
       $('sumGameTitle').textContent = o.title;
       $('sumAmount').textContent = '฿' + o.total;
@@ -1598,12 +1604,26 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
     const addMessage = async (order_id, body, image_path) => must(await db.from('messages').insert({ order_id, body, image_path }));
 
+    const refCodes = () => (Array.isArray(config.refCodes) && config.refCodes.length ? config.refCodes : [{ code: 'MAYA', name: 'เมญ่า' }, { code: 'MARC', name: 'มาร์ค' }]);
+    const refLookup = () => {
+      const v = ($('refInput') ? $('refInput').value : '').trim().toUpperCase();
+      if (!v) return { ok: true, name: null };
+      const f = refCodes().find((r) => String(r.code).toUpperCase() === v);
+      return f ? { ok: true, name: f.name } : { ok: false, name: null };
+    };
+    const refStats = () => {
+      const names = refCodes().map((r) => r.name);
+      const row = (label, list) => `<div style="display:flex;justify-content:space-between;gap:8px;margin:4px 0;"><span>${esc(label)}</span><b>${list.length} ออเดอร์ • สำเร็จ ฿${list.filter((o) => o.status === 'สำเร็จ').reduce((s, o) => s + Number(o.total || 0), 0)}</b></div>`;
+      return `<div class="info-box"><strong>🏆 ยอดแยกตามผู้แนะนำ</strong>${names.map((n) => row(n, orders.filter((o) => o.ref === n))).join('')}${row('ไม่มีโค้ด', orders.filter((o) => !o.ref))}</div>`;
+    };
     async function placeOrder() {
       const uid = $('modalUidInput').value.trim(), file = $('modalSlipInput').files[0];
       if (!uid || !file) return showToast(`กรอก ${idWord(selectedGame && selectedGame.name)} และแนบสลิปก่อนนะครับ`, true);
       if ((await hasQr(file)) === false) return showToast('ไม่พบ QR บนสลิป กรุณาแนบรูปสลิปโอนเงินที่เห็น QR ครบและชัดเจน', true);
       const path = await upload(file);
-      const o = must(await db.from('orders').insert({ package_id: selectedGame.packages[selectedPkgIdx].id, uid }).select().single());
+      const rf = refLookup(); if (!rf.ok) return showToast('โค้ดไม่ถูกต้อง กรุณาตรวจสอบหรือเว้นว่างครับ', true);
+      const o = must(await db.from('orders').insert({ package_id: selectedGame.packages[selectedPkgIdx].id, uid, ...(rf.name ? { ref: rf.name } : {}) }).select().single());
+      if ($('refInput')) $('refInput').value = '';
       await addMessage(o.id, `เกม: ${o.game}\nแพ็กเกจ: ${o.label}\n${idWord(o.game)}: ${o.uid}`, path);
       $('orderModal').classList.add('hidden');
       await loadOrders();
@@ -2173,6 +2193,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const p = selectedGame && selectedGame.packages[selectedPkgIdx];
         if (!p) return showToast('เลือกแพ็กเกจก่อนนะครับ', true);
         if (!uid) return showToast(`กรอก ${idWord(selectedGame.name)} ก่อนนะครับ`, true);
+        if (!refLookup().ok) return showToast('โค้ดไม่ถูกต้อง กรุณาตรวจสอบหรือเว้นว่างครับ', true);
         $('mpGame').textContent = selectedGame.name;
         $('mpUid').textContent = `${idWord(selectedGame.name)} ${uid}`;
         $('mpLabel').textContent = p.label;
