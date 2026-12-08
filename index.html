@@ -1880,7 +1880,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       renderStatusList();
       const card = (r) => `
         <div class="info-box" data-id="${r.id}">
-          <strong>${esc(r.label)}</strong> ${r.active ? '' : '(ปิดขาย)'}${r.cat === 'line' ? '' : ''}
+          ${r.active ? '' : '<small>(ปิดขาย)</small>'}
+          ${r.cat === 'line' ? '' : `<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px;">${/^(https?:|data:)/.test(r.icon || '') ? `<img src="${esc(r.icon)}" alt="" style="width:42px;height:42px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.06);">` : '<span style="font-size:28px">🖼️</span>'}<label style="font-size:12.5px;flex:1;">รูปของรายการนี้ (ลบพื้นหลังให้อัตโนมัติ)<input type="file" accept="image/*" class="field-input" data-picon="${r.id}" style="margin-top:4px;"></label></div>`}
           <input class="field-input p-label" value="${esc(r.label)}" style="margin:6px 0;">
           <input class="field-input p-price" type="number" min="1" value="${r.price}" style="margin-bottom:6px;">
           ${r.cat === 'line' ? (() => { const d = String(r.description || '').split('|').map((x) => x.trim()); const n = (d[3] || '').split(',').filter(Boolean).length; return `<div class="p-line" data-prev="${esc(d[3] || '')}">
@@ -1978,6 +1979,16 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       });
       $('admPackages').addEventListener('change', async (e) => {
         const el = e.target;
+        if (el.dataset && el.dataset.picon && el.files[0]) {
+          try {
+            showToast('กำลังอัปโหลด...');
+            const url = await uploadIconImage(el.files[0]);
+            must(await db.from('packages').update({ icon: url }).eq('id', Number(el.dataset.picon)));
+            await loadAdminPackages(); await loadGames();
+            showToast('เปลี่ยนรูปรายการนี้แล้วครับ ♡');
+          } catch (err) { fail(err); }
+          return;
+        }
         if (!el.dataset || !el.dataset.gicon || !el.files[0]) return;
         const game = el.dataset.game, grp = el.dataset.grp;
         try {
