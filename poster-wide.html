@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ป้ายราคา ZENPAI STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1b0b0b;color:#fff;font-family:Kanit,sans-serif;text-align:center;padding:16px}
+img#out{width:100%;max-width:1000px;border-radius:12px;display:block;margin:12px auto}
+button{font:600 16px Kanit;padding:10px 18px;border-radius:999px;border:0;background:#c0392b;color:#fff;margin:4px}
+p{opacity:.85;margin:6px 0}
+</style></head><body>
+<h3>ป้ายราคา ZENPAI STORE</h3>
+<p id="msg">กำลังสร้างป้ายจากราคาล่าสุดในร้าน…</p>
+<img id="out" alt="ป้ายราคา">
+<p>👆 กดค้างที่รูป แล้วเลือก "บันทึกไปยังรูปภาพ" (iPhone)</p>
+<button id="re">สร้างใหม่ (ดึงราคาล่าสุด)</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const W=1920,H=1080;
+const db=supabase.createClient('https://tmyexdkxmciqnemeikkh.supabase.co','sb_publishable_SJqLCA9VOcSeqD_r9ITWJg_LNJNYdbo');
+const ORDER=['Roblox','Free Fire','PUBG','ROV','Mobile Legends ไทย','Valorant','FC Mobile','Heartopia','Kuroko Street Rivals'];
+const ICON={'Roblox':'🟦','Free Fire':'🔥','PUBG':'🪖','ROV':'⚔️','Mobile Legends ไทย':'💎','Valorant':'🎯','FC Mobile':'⚽','Heartopia':'🌸','Kuroko Street Rivals':'🏀'};
+const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function pick(list){ // 4 แพ็กกระจายตามช่วงราคา
+  const s=[...new Map(list.map(p=>[p.label,p])).values()].sort((a,b)=>a.price-b.price);
+  if(s.length<=4)return s;
+  return [0,.33,.66,1].map(q=>s[Math.round(q*(s.length-1))]).filter((p,i,a)=>a.indexOf(p)===i);
+}
+async function draw(){
+  const {data}=await db.from('packages').select('game,label,price,cat').eq('active',true);
+  const by={};(data||[]).filter(p=>p.cat!=='line'&&p.cat!=='app').forEach(p=>(by[p.game]=by[p.game]||[]).push(p));
+  const names=[...ORDER.filter(n=>by[n]),...Object.keys(by).filter(n=>!ORDER.includes(n))].slice(0,9);
+  await document.fonts.load('800 40px Kanit');await document.fonts.load('600 30px Kanit');await document.fonts.load('400 24px Kanit');
+  const logo=await img('logo.jpg');
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2a0a0a');g.addColorStop(.55,'#5a1410');g.addColorStop(1,'#1a0707');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.globalAlpha=.07;c.fillStyle='#fff';for(let i=0;i<7;i++){c.beginPath();c.arc(150+i*300,H-40-(i%3)*90,150,0,7);c.fill()}c.globalAlpha=1;
+  // ซ้าย: โลโก้ + ชื่อร้าน
+  const cx=330,cy=330,R=230;
+  c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,R+14,0,7);c.fill();
+  c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();if(logo)c.drawImage(logo,cx-R,cy-R,R*2,R*2);c.restore();
+  c.strokeStyle='#e0452f';c.lineWidth=10;c.beginPath();c.arc(cx,cy,R+14,0,7);c.stroke();
+  c.textAlign='center';c.fillStyle='#fff';c.font='800 78px Kanit';c.fillText('ZENPAI STORE',cx,640);
+  c.fillStyle='#ffd5cc';c.font='600 38px Kanit';c.fillText('เติมเกม ราคาถูก เติมไว',cx,700);
+  rr(c,70,740,520,96,48);c.fillStyle='#ffd23f';c.fill();c.fillStyle='#4a0f0a';c.font='800 50px Kanit';c.fillText('🔥 เรทราคาโปรโมชั่น',cx,808);
+  c.fillStyle='#fff';c.font='400 30px Kanit';c.fillText('เปิดเติมเกม 8:00 - 23:00 น.',cx,890);
+  c.fillText('ออเดอร์ได้เลยที่ลิงก์ร้าน',cx,936);
+  c.fillStyle='#ffd5cc';c.font='600 30px Kanit';c.fillText('zenpai-store.github.io/mochitopup',cx,990);
+  // ขวา: การ์ดเกม 3x3
+  const gx=690,gy=50,cw=380,ch=300,gap=20;
+  names.forEach((n,i)=>{
+    const x=gx+(i%3)*(cw+gap),y=gy+Math.floor(i/3)*(ch+gap);
+    rr(c,x,y,cw,ch,26);c.fillStyle='rgba(255,255,255,.96)';c.fill();
+    rr(c,x,y,cw,62,26);c.fillStyle='#b3261e';c.fill();c.fillRect(x,y+40,cw,22);
+    c.textAlign='left';c.fillStyle='#fff';c.font='800 33px Kanit';
+    let t=(ICON[n]||'🎮')+' '+n;while(c.measureText(t).width>cw-30&&t.length>6)t=t.slice(0,-2);c.fillText(t,x+18,y+44);
+    pick(by[n]).forEach((p,k)=>{
+      const ry=y+104+k*50;
+      c.fillStyle='#2a1210';c.font='600 27px Kanit';c.textAlign='left';
+      let l=p.label;while(c.measureText(l).width>cw-170&&l.length>4)l=l.slice(0,-1);c.fillText(l,x+20,ry);
+      c.textAlign='right';c.fillStyle='#b3261e';c.font='800 32px Kanit';c.fillText('฿'+p.price,x+cw-20,ry);
+      if(k<3){c.strokeStyle='#e9cfcb';c.lineWidth=2;c.setLineDash([6,6]);c.beginPath();c.moveTo(x+20,ry+14);c.lineTo(x+cw-20,ry+14);c.stroke();c.setLineDash([])}
+    });
+  });
+  c.textAlign='center';c.fillStyle='#ffd5cc';c.font='400 26px Kanit';c.fillText('* ราคาตัวอย่างบางแพ็ก ดูราคาทั้งหมดได้ที่ร้านครับ',gx+(3*cw+2*gap)/2,1052);
+  document.getElementById('out').src=cv.toDataURL('image/png');
+  document.getElementById('msg').textContent='พร้อมแล้วครับ ('+names.length+' เกม)';
+}
+document.getElementById('re').onclick=()=>draw().catch(e=>document.getElementById('msg').textContent='ผิดพลาด: '+e.message);
+draw().catch(e=>document.getElementById('msg').textContent='ผิดพลาด: '+e.message);
+</script></body></html>
