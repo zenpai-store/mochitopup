@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZENPAI STORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =====================================================================
        1. DESIGN TOKENS & BUILT-IN RESPONSIVE STYLES (NO EXTERNAL CSS NEEDED)
@@ -764,6 +765,55 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     #promoModal .promo-card { position:relative; width:min(92vw,400px); text-align:center; }
     #promoModal .promo-img { cursor:pointer; display:block; width:100%; max-height:72vh; object-fit:contain; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.55); background:#111; }
     #promoModal .promo-x { position:absolute; top:-14px; right:-8px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.95); color:#4a0f0a; font-size:20px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+  
+    /* ===== calm professional theme (override layer) ===== */
+    #welcomeScreen { display:none !important; }
+    html, body { background:#f3f1ed !important; font-family:'Kanit','Prompt','Segoe UI',Tahoma,sans-serif !important; color:#1f2430; }
+    body.has-bg::before { display:none !important; }
+    html:has(body.dark-kuromi), body.dark-kuromi { background:#101318 !important; color:#e8eaed; }
+    .panel-card, .game-card, .modal-card, .topbar, .hero-card, .info-box, .slip-chat-box { background-image:none !important; border:1px solid #e6e1d9 !important; border-radius:16px !important; box-shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06) !important; }
+    .panel-card, .game-card, .modal-card, .topbar, .hero-card, .slip-chat-box { background-color:#fff !important; }
+    .info-box { background-color:#faf8f5 !important; }
+    body.dark-kuromi .panel-card, body.dark-kuromi .game-card, body.dark-kuromi .modal-card, body.dark-kuromi .topbar, body.dark-kuromi .hero-card, body.dark-kuromi .slip-chat-box { background-color:#1a1e25 !important; border-color:#2a2f38 !important; }
+    body.dark-kuromi .info-box { background-color:#20252d !important; border-color:#2a2f38 !important; }
+    .btn-primary { border-radius:12px !important; font-weight:600; letter-spacing:.2px; }
+    .btn-soft { border-radius:12px !important; border:1px solid #e0dbd2 !important; background:#fff !important; color:#374151 !important; box-shadow:none !important; }
+    body.dark-kuromi .btn-soft { background:#20252d !important; border-color:#2f3540 !important; color:#e5e7eb !important; }
+    .tab-btn { border:1px solid #e0dbd2 !important; border-radius:12px !important; box-shadow:none !important; }
+    .search-input, .field-input, .field-select { border-radius:12px !important; border:1px solid #ddd7ce !important; }
+    .game-card { transition: transform .15s ease, box-shadow .15s ease; }
+    .game-card:hover { transform: translateY(-2px); box-shadow:0 12px 28px rgba(16,24,40,.12) !important; }
+    /* compact header */
+    .hero-banner, .hero-desc { display:none !important; }
+    .hero-card { margin-bottom:12px !important; }
+    .hero-body { display:grid !important; grid-template-columns:56px 1fr; column-gap:14px; row-gap:2px; align-items:center; text-align:left !important; padding:14px 16px !important; }
+    .hero-avatar { width:56px !important; height:56px !important; margin:0 !important; font-size:26px !important; border-width:2px !important; grid-row:1 / span 2; }
+    .hero-title { margin:0 !important; font-size:20px !important; grid-column:2; grid-row:1; }
+    .hero-body .badge-pill { grid-column:2; grid-row:2; justify-self:start; font-size:12px !important; }
+    /* trust strip */
+    .trust-strip { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
+    .trust-item { display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #e6e1d9; border-radius:12px; padding:9px 10px; font-size:12.5px; font-weight:500; line-height:1.25; }
+    body.dark-kuromi .trust-item { background:#1a1e25; border-color:#2a2f38; }
+    .trust-item svg { flex:0 0 20px; width:20px; height:20px; color:var(--accent-dark); }
+    /* reviews */
+    .rv-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .rv-stars { color:#e8a317; letter-spacing:1px; font-size:15px; }
+    .rv-meta { font-size:12px; opacity:.65; margin:2px 0 6px; }
+    .rv-body { font-size:14px; }
+    /* compare */
+    #compareBox { margin-top:16px; }
+    #compareBox h3 { margin:0 0 4px; font-size:17px; }
+    .cmp-note { font-size:12px; opacity:.65; margin-bottom:8px; }
+    .cmp-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .cmp-table th { text-align:left; font-weight:600; font-size:12px; opacity:.7; padding:6px 4px; border-bottom:1px solid #e6e1d9; }
+    .cmp-table td { padding:9px 4px; border-bottom:1px solid #f0ece5; vertical-align:middle; }
+    .cmp-table td.num, .cmp-table th.num { text-align:right; white-space:nowrap; }
+    .cmp-ours { font-weight:700; color:var(--accent-dark); }
+    .cmp-theirs { opacity:.6; text-decoration:line-through; }
+    .cmp-save { display:inline-block; background:#e7f6ec; color:#17803d; font-weight:600; font-size:12px; padding:2px 8px; border-radius:999px; }
+    .cmp-same { font-size:12px; opacity:.55; }
+    .site-footer { text-align:center; font-size:12.5px; opacity:.8; padding:18px 8px 28px; line-height:1.7; }
+    .site-footer a { color:inherit; font-weight:600; }
   </style>
 <style id="stkCss">
 .stk-card{background:var(--soft-bg);border:2px solid var(--border-col);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
@@ -865,6 +915,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         </p></div>
     </section>
 
+<div class="trust-strip"><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>เติมผ่าน ID ไม่ต้องให้รหัสผ่าน</div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>ดำเนินการไว ทุกวัน 08:00-23:00</div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>ติดตามสถานะออเดอร์ได้ตลอด</div><div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>แชทกับร้านได้ในทุกออเดอร์</div></div>
+
     <form id="loginForm" class="panel-card hidden"><strong>🔐 เข้าสู่ระบบแอดมิน</strong><input id="admEmail" type="email" class="field-input" placeholder="อีเมล" style="margin:8px 0;"><input id="admPass" type="password" class="field-input" placeholder="รหัสผ่าน" style="margin-bottom:8px;"><button class="btn-primary">เข้าสู่ระบบ</button></form>
 
 <button id="openSettingsBtn" type="button" class="btn-primary hidden" style="margin-bottom:12px;">⚙️ ตั้งค่าร้าน / เกม</button>
@@ -881,6 +933,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <label style="display:block;margin-top:6px;">รูปโปรไฟล์ร้าน<input id="set_avatar" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <label style="display:block;margin-top:6px;">รูป QR รับเงิน<input id="set_qr" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <button class="btn-primary" style="margin-top:10px;">บันทึกข้อมูลร้าน</button></form>
+<div id="compareForm" class="info-box" style="margin-top:14px;"><strong>📊 ตารางเปรียบเทียบราคากับร้านอื่น</strong>
+  <div style="font-size:12.5px;opacity:.8;margin:6px 0;">ใส่เฉพาะราคาจริงที่เช็กมาแล้วเท่านั้น (ลูกค้าจะเห็นวันที่อัปเดตกำกับ) บรรทัดละ 1 แพ็ก รูปแบบ: เกม | ชื่อแพ็ก | ราคาร้านอื่น เช่น<br><code>Roblox | 80 Robux | 45</code></div>
+  <input id="cmp_name" class="field-input" placeholder="ชื่อร้านที่เทียบ เช่น ร้านอื่นทั่วไป">
+  <textarea id="cmp_rows" class="field-input" rows="6" style="margin-top:6px;" placeholder="Roblox | 80 Robux | 45"></textarea>
+  <button type="button" id="cmp_save" class="btn-soft" style="margin-top:6px;">บันทึกตารางเปรียบเทียบ</button>
+  <button type="button" id="cmp_clear" class="btn-soft" style="margin-top:6px;">ล้างตาราง</button>
+</div>
 <div id="flashForm" class="info-box" style="margin-top:14px;"><strong>⚡ Flash Sale + ป๊อปอัปโปรเปิดร้าน</strong><div id="flashAdmin"></div></div>
 <form id="lookForm" class="info-box" style="margin-top:14px;"><strong>🎨 แต่งร้าน</strong><label style="display:block;margin-top:6px;">ฟอนต์<select id="set_font" class="field-select"><option value="">แบบเดิม</option><option>Mali</option><option>Itim</option><option>Prompt</option><option>Kanit</option><option>Sarabun</option><option>Chakra Petch</option></select></label><label style="display:block;margin-top:6px;">รูปพื้นหลังเว็บ<input id="set_bg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">รูปแบนเนอร์ด้านบน<input id="set_banner" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">รูปพื้นหลังหน้าต้อนรับ<input id="set_welcomeBg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">เกมที่จะใส่รูป<select id="set_coverGame" class="field-select"></select></label><label style="display:block;margin-top:6px;">รูปเกม<input id="set_cover" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">หมวดของแพ็กเกจ (ใส่ไอคอนแยกตามหมวด เช่น เพชร / พาส)<select id="set_pkgGroup" class="field-select"></select></label><label style="display:block;margin-top:6px;">ไอคอนแพ็กเกจของเกมที่เลือก (เช่น รูปเพชร ใส่แล้วขึ้นหน้าแพ็กทุกแถว)<input id="set_pkgIcon" type="file" accept="image/png,image/webp,image/jpeg" class="field-input"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีในกรอบ<input id="set_cardColor" type="color" value="#ffffff" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีขอบกรอบ<input id="set_lineColor" type="color" value="#f9a8d4" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีปุ่ม<input id="set_btnColor" type="color" value="#ec4899" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีตัวหนังสือ<input id="set_textColor" type="color" value="#4a2538" style="width:64px;height:36px;"></label><label style="display:block;margin-top:6px;">รูปในกรอบ<input id="set_card" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">สติ๊กเกอร์ที่เด้งตอนกด (เลือกได้สูงสุด 4 รูป)<input id="set_stickers" type="file" multiple accept="image/png,image/webp,image/jpeg" class="field-input"></label><label style="display:block;margin-top:6px;">หรือใช้อีโมจิเอง (พิมพ์ต่อกันได้เลย)<input id="set_popEmojis" class="field-input" placeholder="เช่น 🔥💀⚡"></label><button class="btn-primary" style="margin-top:10px;">บันทึกการแต่งร้าน</button> <button type="button" id="resetBgBtn" class="btn-soft">ใช้พื้นหลังเดิม</button> <button type="button" id="resetCoverBtn" class="btn-soft">ลบรูปเกมที่เลือก</button> <button type="button" id="resetColorBtn" class="btn-soft">ใช้สีกรอบเดิม</button> <button type="button" id="resetStickerBtn" class="btn-soft">ใช้สติ๊กเกอร์เดิม</button></form>
 <div id="statusBox" class="info-box" style="margin-top:14px;"><label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🏪 สถานะร้าน</strong><span><input type="checkbox" id="shopOpenChk"> <b id="shopOpenTxt">ร้านเปิด</b></span></label><strong>🟢 ลำดับเกม + เปิด-ปิดรับเติม</strong><br><small style="opacity:0.75;">กด ▲▼ เพื่อเลื่อนเกมขึ้น-ลง เกมบนสุดจะอยู่หน้าแรกของร้าน</small><div id="statusList"></div></div><form id="addPackageForm" class="info-box" style="margin-top:14px;"><strong>➕ เพิ่มเกม / แพ็กเกจ</strong>
@@ -1032,7 +1091,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
          TAB 3: รีวิวลูกค้า
          =================================================================== -->
     <section id="tab-reviews" class="panel-card hidden">
-      <h3 style="margin:0 0 12px; font-size:17px;">💌 รีวิวจากลูกค้าจริง (Verified Orders)</h3>
+      <h3 style="margin:0 0 12px; font-size:17px;">รีวิวจากลูกค้า</h3>
       <div id="reviewSummary" style="margin-bottom:10px;"></div>
       <div class="info-box" style="font-size:12.5px;">🔒 ลูกค้ารีวิวได้หลังร้านกดยืนยันว่า "สำเร็จ" ในออเดอร์นั้นๆ เพื่อป้องกันรีวิวปลอม</div>
       <div id="reviewMine"></div>
@@ -1650,6 +1709,47 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       });
     }
 
+    // ===== เปรียบเทียบราคา + ท้ายเว็บ + หน้าเข้าเว็บทันที =====
+    (function () {
+      const shop = $('tab-shop'); if (shop && !$('compareBox')) { const d = document.createElement('div'); d.id = 'compareBox'; d.className = 'hidden'; shop.appendChild(d); }
+      const app2 = $('mainApp');
+      if (app2 && !isAdminPage && !$('siteFooter')) {
+        const f = document.createElement('div'); f.id = 'siteFooter'; f.className = 'site-footer';
+        f.innerHTML = '<b>ZENPAI STORE</b> ร้านเติมเกม<br>เปิดบริการทุกวัน 08:00 - 23:00 น.<br>ติดต่อร้าน: <a href="https://line.me/R/ti/p/%40zenpaistore" target="_blank" rel="noopener">LINE @ZENPAISTORE</a> • Facebook: Zenpai Store เติมเกมราคาถูก<br><span style="opacity:.7;">เติมผ่าน ID ผู้เล่นเท่านั้น ร้านไม่ขอรหัสผ่านเกมของลูกค้า</span>';
+        app2.appendChild(f);
+      }
+    })();
+    function renderCompare() {
+      const box = $('compareBox'); if (!box) return;
+      const c = config.compare;
+      if (!c || !Array.isArray(c.rows) || !c.rows.length || activeCat !== 'all') { box.classList.add('hidden'); return; }
+      const rows = c.rows.map((r) => {
+        const g = games.find((x) => x.name === r.game); const p = g && g.packages.find((x) => x.label === r.label);
+        return p ? { game: r.game, label: r.label, ours: p.price, theirs: Number(r.theirs) } : null;
+      }).filter(Boolean).filter((r) => r.theirs > 0);
+      if (!rows.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      const dt = c.date ? new Date(c.date).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      box.innerHTML = `<div class="info-box" style="padding:14px;"><h3>เทียบราคากับ${esc(c.name || 'ร้านอื่น')}</h3><div class="cmp-note">ราคาตรวจสอบเมื่อ ${esc(dt)} • ราคาของร้านอื่นอาจเปลี่ยนแปลงได้</div>
+        <table class="cmp-table"><thead><tr><th>แพ็กเกจ</th><th class="num">ZENPAI</th><th class="num">${esc(c.name || 'ร้านอื่น')}</th><th class="num">ประหยัด</th></tr></thead><tbody>` +
+        rows.map((r) => { const d = r.theirs - r.ours; return `<tr><td>${esc(r.game)}<br><small style="opacity:.7;">${esc(r.label)}</small></td><td class="num cmp-ours">฿${r.ours}</td><td class="num cmp-theirs">฿${r.theirs}</td><td class="num">${d > 0 ? `<span class="cmp-save">-฿${d} (${Math.round(d / r.theirs * 100)}%)</span>` : '<span class="cmp-same">เท่ากัน</span>'}</td></tr>`; }).join('') + '</tbody></table></div>';
+    }
+    const __renderGames2 = renderGames;
+    renderGames = function () { __renderGames2(); renderCompare(); };
+    function renderCompareAdmin() {
+      if (!$('cmp_save')) return;
+      const c = config.compare || {};
+      if (!$('cmp_name').dataset.filled) {
+        $('cmp_name').value = c.name || ''; $('cmp_rows').value = (c.rows || []).map((r) => `${r.game} | ${r.label} | ${r.theirs}`).join('\n'); $('cmp_name').dataset.filled = '1';
+        $('cmp_save').addEventListener('click', async () => {
+          const rows = $('cmp_rows').value.split('\n').map((l) => l.split(/[|\t]/).map((x) => x.trim())).filter((a) => a.length >= 3 && a[0] && a[1] && parseFloat(a[2]) > 0).map((a) => ({ game: a[0], label: a[1], theirs: parseFloat(a[2]) }));
+          if (!rows.length) return showToast('ไม่พบบรรทัดที่ถูกต้อง รูปแบบ: เกม | แพ็ก | ราคา', true);
+          try { await saveSettings({ compare: { name: $('cmp_name').value.trim() || 'ร้านอื่น', date: Date.now(), rows } }); showToast('บันทึกตารางเปรียบเทียบแล้วครับ (' + rows.length + ' แพ็ก)'); renderCompare(); } catch (e) { fail(e); }
+        });
+        $('cmp_clear').addEventListener('click', async () => { if (!confirm('ล้างตารางเปรียบเทียบใช่ไหมครับ')) return; try { await saveSettings({ compare: null }); $('cmp_rows').value = ''; renderCompare(); showToast('ล้างตารางแล้วครับ'); } catch (e) { fail(e); } });
+      }
+    }
+
     // จัดแพ็กเกจจากฐานข้อมูลเป็นการ์ดเกม โดยใช้หน้าตาเดิม
     const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : /discord|ดิสคอร์ด/i.test(game || '') ? 'Discord Username' : /ไลน์|\bline\b/i.test(game || '') ? 'LINE ID' : /mobile legends|mlbb|โมบาย/i.test(game || '') ? 'User ID (Zone ID)' : 'UID');
     async function loadGames() {
@@ -2123,6 +2223,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       admRows = rows; admCard = card;
       renderAdmPackages();
       renderFlashAdmin();
+      renderCompareAdmin();
     }
     let admRows = [], admCard = null, admTab = 'game'; const admOpen = new Set();
     function renderAdmPackages() {
@@ -2365,7 +2466,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
     function renderReviews() {
       const n = reviews.length;
-      $('reviewSummary').innerHTML = n ? `<span class="status-ready">⭐ ${(reviews.reduce((s, r) => s + r.stars, 0) / n).toFixed(1)} / 5.0 (${n} รีวิว)</span>` : '<div class="info-box" style="text-align:center;">ยังไม่มีรีวิว</div>';
+      $('reviewSummary').innerHTML = n ? `<span style="font-size:13px;opacity:.75;">${n >= 10 ? '⭐ ' + (reviews.reduce((s, r) => s + r.stars, 0) / n).toFixed(1) + ' / 5.0 • ' : ''}รีวิวจากออเดอร์ที่ร้านยืนยันแล้ว ${n} รายการ</span>` : '<div class="info-box" style="text-align:center;">ยังไม่มีรีวิว</div>';
       const done = new Set(reviews.map((r) => r.order_id));
       const mine = isAdminPage ? [] : orders.filter((o) => o.status === 'สำเร็จ' && !done.has(o.id));
       $('reviewMine').innerHTML = mine.map((o) => `<div class="info-box" data-oid="${o.id}"><strong>⭐ รีวิวออเดอร์ #${o.id} ${esc(o.game)} - ${esc(o.label)}</strong>
@@ -2379,10 +2480,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           showToast('ขอบคุณสำหรับรีวิวครับ ♡'); await loadReviews();
         } catch (e) { fail(e); }
       }));
-      $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box"><strong>${esc(r.name)}</strong> ${'⭐'.repeat(r.stars)}
-        <div style="margin:6px 0;"><span class="status-ready">ยืนยันการเติมจริง • ${esc(r.game)} - ${esc(r.label)}</span></div>
-        <div>${esc(r.body || '')}</div>
-        <small style="opacity:0.7;">บิล #${r.order_id} • ${new Date(r.created_at).toLocaleDateString('th-TH')}</small>
+      $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box"><div class="rv-top"><b>${esc(r.name)}</b><span class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(Math.max(0, 5 - r.stars))}</span></div>
+        <div class="rv-meta">เติม ${esc(r.game)} • ${esc(r.label)} • ${new Date(r.created_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })}</div>
+        ${r.body ? `<div class="rv-body">${esc(r.body)}</div>` : ''}
         ${isAdminPage ? `<button type="button" class="btn-soft rv-del" data-id="${r.id}" style="margin-left:8px;">ลบ</button>` : ''}</div>`).join('');
       $('reviewList').querySelectorAll('.rv-del').forEach((b) => b.addEventListener('click', async () => {
         if (!confirm('ลบรีวิวนี้?')) return;
@@ -2481,6 +2581,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
     async function startData() {
       await loadSettings();
+      $('welcomeScreen').classList.add('hidden'); $('mainApp').classList.remove('hidden');
       let session = must(await db.auth.getSession()).session;
       if (isAdminPage && !session) {
         $('loginForm').classList.remove('hidden');
@@ -2504,6 +2605,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         loadJsQR();
         bindAuth(session);
         await loadGames();
+        showPromo();
         bindPayStep();
         loadReviews().catch(() => {});
       }
