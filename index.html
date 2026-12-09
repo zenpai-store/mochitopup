@@ -866,10 +866,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       <span class="badge-pill">Game Top-Up & Digital Shop</span>
       <h1 id="welcomeStoreHeading" class="welcome-title">ZENPAI STORE</h1>
       <p id="welcomeSubtitleText" class="welcome-sub">
-        เติมเกมไม่ใช้รหัสผ่าน พร้อมห้องแชทส่งสลิปแยกตามเกมน่ารักๆ ♡
+        เติมเกมไม่ใช้รหัสผ่าน พร้อมห้องแชทส่งสลิปแยกตามเกมน่ารักๆ
       </p>
       <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
-        <button id="enterStoreBtn" type="button" class="btn-primary">Welcome! ♡</button>
+        <button id="enterStoreBtn" type="button" class="btn-primary">Welcome!</button>
         <button id="welcomeSoundToggleBtn" type="button" class="btn-soft">🔊 เสียง: เปิด</button>
       </div>
     </div>
@@ -930,6 +930,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <label style="display:block;margin-top:6px;">เลขที่บัญชี<input id="set_bankNo" class="field-input"></label>
 <label style="display:block;margin-top:6px;">ชื่อวอลเล็ต<input id="set_walletName" class="field-input"></label>
 <label style="display:block;margin-top:6px;">เบอร์วอลเล็ต<input id="set_walletNo" class="field-input"></label>
+<label style="display:block;margin-top:6px;">ข้อความติดต่อร้าน (ท้ายเว็บ) เช่น แจ้งปัญหา แอดไลน์ @xxx หรือทักเพจ xxx ปล่อยว่างถ้าไม่ต้องการแสดง<input id="set_contactText" class="field-input"></label>
+<label style="display:block;margin-top:6px;">ลิงก์ของข้อความติดต่อ (ไม่ใส่ก็ได้) เช่น https://line.me/ti/p/...<input id="set_contactUrl" class="field-input" placeholder="https://"></label>
 <label style="display:block;margin-top:6px;">พร้อมเพย์ (เบอร์มือถือ 10 หลัก หรือเลขบัตรประชาชน 13 หลัก) ใช้สร้าง QR ใส่ยอดให้ลูกค้า<input id="set_promptpayId" class="field-input" inputmode="numeric" placeholder="เช่น 0812345678"></label>
 <label style="display:block;margin-top:6px;">รูปโปรไฟล์ร้าน<input id="set_avatar" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <label style="display:block;margin-top:6px;">รูป QR รับเงิน<input id="set_qr" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
@@ -960,7 +962,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     <nav class="main-tabs">
       <button type="button" data-tab="shop" class="tab-btn active">🎮 เติมเกม</button>
       
-      <button type="button" data-tab="line" class="tab-btn">💬 สติ๊กเกอร์ไลน์</button>
+      
       <button type="button" data-tab="app" class="tab-btn">📱 แอปพรีเมียม</button>
       <button type="button" data-tab="reviews" class="tab-btn">💌 รีวิวลูกค้า</button>
       <button type="button" data-tab="orders" class="tab-btn">
@@ -1119,7 +1121,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
   <div id="promoModal" class="modal-backdrop hidden"><div class="promo-card">
   <button id="promoX" type="button" class="promo-x" aria-label="ปิด">✕</button>
   <img id="promoImg" class="promo-img" alt="โปรโมชั่น">
-  <button id="promoGo" type="button" class="btn-primary" style="width:100%;margin-top:12px;">ดูโปรเลย ♡</button>
+  <button id="promoGo" type="button" class="btn-primary" style="width:100%;margin-top:12px;">ดูโปรเลย</button>
 </div></div>
 <div id="orderModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -1378,8 +1380,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     function renderGames() {
       const q = document.getElementById('searchGameInput').value.trim().toLowerCase();
       const grid = document.getElementById('catalogGrid');
-      if (config.shopOpen === false && !isAdminPage) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;">🔒 ร้านยังไม่เปิดในตอนนี้ครับ<br><small>กลับมาใหม่ในเวลาเปิดร้านนะครับ ♡</small></div>'; return; }
-      if (activeCat === 'app') { grid.style.gridTemplateColumns = ''; grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;padding:26px 14px;"><div style="font-size:40px">📱</div><strong style="font-size:17px">แอปพรีเมียม</strong><div style="margin-top:6px">ยังไม่เปิดให้บริการในตอนนี้ครับ<br>เร็วๆ นี้นะครับ ♡</div></div>'; return; }
+      if (config.shopOpen === false && !isAdminPage) { grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;">🔒 ร้านยังไม่เปิดในตอนนี้ครับ<br><small>กลับมาใหม่ในเวลาเปิดร้านนะครับ</small></div>'; return; }
+      if (activeCat === 'app') { grid.style.gridTemplateColumns = ''; grid.innerHTML = '<div class="info-box" style="grid-column:1/-1;text-align:center;padding:26px 14px;"><div style="font-size:40px">📱</div><strong style="font-size:17px">แอปพรีเมียม</strong><div style="margin-top:6px">ยังไม่เปิดให้บริการในตอนนี้ครับ<br>เร็วๆ นี้นะครับ</div></div>'; return; }
       grid.style.gridTemplateColumns = activeCat === 'line' ? 'repeat(2,minmax(0,1fr))' : '';
       if (activeCat === 'line') {
         const SUBS = ['สติ๊กเกอร์', 'อิโมจิ', 'ธีม'];
@@ -1411,7 +1413,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       });
 
       if (list.length === 0) {
-        grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">ไม่พบเกมที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ ♡</div>`;
+        grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">ไม่พบเกมที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ</div>`;
         return;
       }
 
@@ -1427,10 +1429,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
             <div>
               <div class="game-top">
                 <div class="game-thumb">${thumbHtml}</div>
-                ${(config.closedGames || []).includes(g.name) ? '<span class="status-ready" style="background:#fde2e2;color:#c0392b;">ไม่พร้อมเติม</span>' : '<span class="status-ready">พร้อมเติม ♡</span>'}
+                ${(config.closedGames || []).includes(g.name) ? '<span class="status-ready" style="background:#fde2e2;color:#c0392b;">ไม่พร้อมเติม</span>' : '<span class="status-ready">พร้อมเติม</span>'}
               </div>
               <h4 class="game-title">${esc(g.name)}</h4>
-              <p class="game-desc">${esc(g.desc)}</p>
+              
             </div>
             <div class="game-footer">
               <div>
@@ -1438,7 +1440,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
                 <span class="price-start">฿${minPrice}</span>
               </div>
               <button type="button" data-gid="${esc(g.id)}" class="btn-primary pick-game-btn" style="padding:8px 14px; font-size:12px;">
-                เลือกแพ็กเกจ ♡
+                เลือกแพ็กเกจ
               </button>
             </div>
           </article>
@@ -1580,7 +1582,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           <div style="border-top:1.5px dashed #e0452f;margin:10px 0 8px;"></div>
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
             <div><div class="fl-g">เริ่มต้น</div><div class="fl-pr">฿${first.it.sale}${first.it.orig > first.it.sale ? `<s>฿${first.it.orig}</s>` : ''}</div></div>
-            <span class="btn-primary fl-btn">เลือกแพ็กเกจ ♡</span></div>
+            <span class="btn-primary fl-btn">เลือกแพ็กเกจ</span></div>
           <div class="fl-bot"><span>🔥 สิ้นสุดภายใน</span><span class="fl-cd">${flashCd(config.flash.end - Date.now())}</span></div></div>`;
       }).join('') + '</div>';
     }
@@ -1603,7 +1605,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const img = p.img === '' ? '' : (p.img || 'popup2.jpg');
       if (isAdminPage || p.on === false || !img) return;
       $('promoImg').src = img;
-      $('promoGo').textContent = flashOn() ? 'ดูโปรเลย ⚡' : 'เข้าร้านเลย ♡';
+      $('promoGo').textContent = flashOn() ? 'ดูโปรเลย ⚡' : 'เข้าร้านเลย';
       $('promoModal').classList.remove('hidden');
     }
     document.addEventListener('click', (e) => {
@@ -1722,7 +1724,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const app2 = $('mainApp');
       if (app2 && !isAdminPage && !$('siteFooter')) {
         const f = document.createElement('div'); f.id = 'siteFooter'; f.className = 'site-footer';
-        f.innerHTML = '<b>ZENPAI STORE</b> ร้านเติมเกม<br>เปิดบริการทุกวัน 08:00 - 23:00 น.<br>ติดต่อร้าน: <a href="https://line.me/R/ti/p/%40zenpaistore" target="_blank" rel="noopener">LINE @ZENPAISTORE</a> • Facebook: Zenpai Store เติมเกมราคาถูก<br><span style="opacity:.7;">เติมผ่าน ID ผู้เล่นเท่านั้น ร้านไม่ขอรหัสผ่านเกมของลูกค้า</span>';
+        f.innerHTML = '';
         app2.appendChild(f);
       }
     })();
@@ -1871,7 +1873,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           <div style="font-size:12px;">${idWord(o.game)}: ${esc(o.uid)}</div>
           ${isAdminPage ? `<div style="font-size:12px;">👤 ลูกค้าจาก: <b>${o.ref ? esc(o.ref) : 'ไม่มีโค้ด'}</b></div>` : ''}
           <button type="button" data-oid="${o.id}" class="btn-soft" style="margin-top:8px;">💬 เปิดแชท</button>
-        </div>`).join('') : '<div class="info-box" style="text-align:center;">ยังไม่มีออเดอร์ครับ ♡</div>');
+        </div>`).join('') : '<div class="info-box" style="text-align:center;">ยังไม่มีออเดอร์ครับ</div>');
     }
 
     const accountText = () => [config.bankNo && `${config.bankName} ${config.bankNo} (${config.bankHolder})`,
@@ -1897,7 +1899,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       let done = false;
       try { const r = must(await db.from('reviews').select('id').eq('order_id', o.id)); done = r.length > 0; } catch (e) {}
       if (done) {
-        box.innerHTML = `<div class="done-card">${head}<div style="margin-top:12px;font-weight:700;">⭐ ขอบคุณที่รีวิวนะครับ ♡</div></div>`;
+        box.innerHTML = `<div class="done-card">${head}<div style="margin-top:12px;font-weight:700;">⭐ ขอบคุณที่รีวิวนะครับ</div></div>`;
       } else {
         box.innerHTML = `<div class="done-card">${head}
           <div style="margin-top:14px;font-weight:800;">รีวิวร้านของเรา</div>
@@ -1908,7 +1910,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         $('doneRvSend').addEventListener('click', async () => {
           try {
             must(await insertReview({ order_id: o.id, stars: rvStars, body: $('doneRvText').value.trim() }));
-            showToast('ขอบคุณสำหรับรีวิวครับ ♡'); await loadReviews().catch(() => {}); await renderDoneCard(o);
+            showToast('ขอบคุณสำหรับรีวิวครับ'); await loadReviews().catch(() => {}); await renderDoneCard(o);
           } catch (e) { fail(e); }
         });
       }
@@ -2115,7 +2117,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         if ($('set_cover').files[0]) change.covers = { ...config.covers, [game]: await uploadShopImage($('set_cover').files[0]) };
         await saveSettings(change);
         $('set_pkgIcon').value = $('set_stickers').value = $('set_welcomeBg').value = $('set_card').value = $('set_bg').value = $('set_banner').value = $('set_cover').value = '';
-        showToast('บันทึกการแต่งร้านแล้วครับ ♡');
+        showToast('บันทึกการแต่งร้านแล้วครับ');
       });
       busy($('resetBgBtn'), 'click', () => saveSettings({ bgUrl: '', bannerUrl: '', welcomeBgUrl: '' }));
       Object.keys(COLORS).forEach((k) => $('set_' + k).addEventListener('input', (e) => { e.target.dataset.touched = '1'; }));
@@ -2136,7 +2138,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
 
     // ===== หลังบ้านแอดมิน =====
-    const FIELDS = ['storeName', 'tagline', 'welcomeMsg', 'bankName', 'bankHolder', 'bankNo', 'walletName', 'walletNo', 'promptpayId'];
+    const FIELDS = ['storeName', 'tagline', 'welcomeMsg', 'bankName', 'bankHolder', 'bankNo', 'walletName', 'walletNo', 'promptpayId', 'contactText', 'contactUrl'];
     function showImages() {
       $('brandIcon').innerHTML = config.avatarUrl ? `<img src="${esc(config.avatarUrl)}" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;">` : '🌸';
       ['headerAvatar', 'welcomeMascot'].forEach((id) => {
@@ -2146,11 +2148,18 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       $('defaultQrPlaceholder').classList.toggle('hidden', Boolean(config.qrUrl));
       if (config.qrUrl) $('customQrImg').src = config.qrUrl;
     }
+    function renderFooter() {
+      const f = $('siteFooter'); if (!f) return;
+      const t = String(config.contactText || '').trim(), u = String(config.contactUrl || '').trim();
+      const link = t ? (/^https?:\/\//i.test(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : esc(t)) : '';
+      f.innerHTML = '<b>' + esc(config.storeName || 'ZENPAI STORE') + '</b> ร้านเติมเกม<br>เปิดบริการทุกวัน 08:00 - 23:00 น.' + (link ? '<br>' + link : '') + '<br><span style="opacity:.7;">เติมผ่าน ID ผู้เล่นเท่านั้น ร้านไม่ขอรหัสผ่านเกมของลูกค้า</span>';
+    }
     async function loadSettings() {
       const { data, error } = await db.from('settings').select('data').eq('id', 1);
       if (error) { console.warn(error); window.__show && window.__show(); return; }
       config = { ...config, ...((data[0] || {}).data || {}) };
       applyStore();
+      renderFooter();
       window.__show && window.__show();
     }
     async function shrink(file) {
@@ -2336,7 +2345,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         config = next;
         applyStore();
         $('set_avatar').value = $('set_qr').value = '';
-        showToast('บันทึกข้อมูลร้านแล้วครับ ♡');
+        showToast('บันทึกข้อมูลร้านแล้วครับ');
       });
       bindLook();
       $('set_coverGame').addEventListener('change', fillGroupSelect);
@@ -2359,7 +2368,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         $('new_label').value = $('new_price').value = ''; $('new_img').value = ''; $('new_prev').value = '';
         admTab = $('new_cat').value;
         await loadAdminPackages();
-        showToast('เพิ่มแพ็กเกจแล้วครับ ♡');
+        showToast('เพิ่มแพ็กเกจแล้วครับ');
       });
       $('admPackages').addEventListener('change', async (e) => {
         const el = e.target;
@@ -2369,7 +2378,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
             const url = await uploadIconImage(el.files[0]);
             must(await db.from('packages').update({ icon: url }).eq('id', Number(el.dataset.picon)));
             await loadAdminPackages(); await loadGames();
-            showToast('เปลี่ยนรูปรายการนี้แล้วครับ ♡');
+            showToast('เปลี่ยนรูปรายการนี้แล้วครับ');
           } catch (err) { fail(err); }
           return;
         }
@@ -2381,7 +2390,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           if (grp) await saveSettings({ groupIcons: { ...config.groupIcons, [game]: { ...((config.groupIcons || {})[game]), [grp]: url } } });
           else await saveSettings({ pkgIcons: { ...config.pkgIcons, [game]: url } });
           renderAdmPackages(); await loadGames();
-          showToast('เปลี่ยนรูปไอคอนแล้วครับ ♡');
+          showToast('เปลี่ยนรูปไอคอนแล้วครับ');
         } catch (err) { fail(err); }
       });
       $('admPackages').addEventListener('click', async (e) => {
@@ -2400,7 +2409,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           }
           must(await db.from('packages').update(change).eq('id', Number(box.dataset.id)));
           await loadAdminPackages();
-          showToast('บันทึกแล้วครับ ♡');
+          showToast('บันทึกแล้วครับ');
         } catch (err) { fail(err); }
       });
     }
@@ -2468,10 +2477,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       busy($('statusSelect'), 'change', async () => {
         must(await db.from('orders').update({ status: $('statusSelect').value }).eq('id', currentSlipOrder.id));
         await loadOrders();
-        if ($('statusSelect').value === 'สำเร็จ') { const oo = orders.find((x) => x.id === currentSlipOrder.id); if (oo) copyString(formatBillText(oo), 'คัดลอกสรุปบิลอัตโนมัติแล้วครับ ♡'); }
+        if ($('statusSelect').value === 'สำเร็จ') { const oo = orders.find((x) => x.id === currentSlipOrder.id); if (oo) copyString(formatBillText(oo), 'คัดลอกสรุปบิลอัตโนมัติแล้วครับ'); }
         await refreshRoom();
       });
-      on('copyBillBtn', 'click', () => currentSlipOrder && copyString(formatBillText(currentSlipOrder), 'คัดลอกสรุปบิลแล้วครับ ♡'));
+      on('copyBillBtn', 'click', () => currentSlipOrder && copyString(formatBillText(currentSlipOrder), 'คัดลอกสรุปบิลแล้วครับ'));
       document.getElementById('downloadBillPngBtn').addEventListener('click', () => {
         if (!currentSlipOrder) return;
         const c = document.getElementById('billCanvas');
@@ -2499,13 +2508,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
         ctx.fillStyle = '#be185d';
         ctx.font = '17px sans-serif';
-        ctx.fillText('Thank you for ordering with us ♡', 40, 385);
+        ctx.fillText('Thank you for ordering with us', 40, 385);
 
         const a = document.createElement('a');
         a.download = `bill-${currentSlipOrder.id}.png`;
         a.href = c.toDataURL('image/png');
         a.click();
-        showToast(`ดาวน์โหลดการ์ด bill-${currentSlipOrder.id}.png แล้วครับ ♡`);
+        showToast(`ดาวน์โหลดการ์ด bill-${currentSlipOrder.id}.png แล้วครับ`);
       });
 
       on('copyBankBtn', 'click', () => config.bankNo && copyString(config.bankNo, 'คัดลอกแล้วครับ'));
@@ -2532,7 +2541,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         const box = b.closest('[data-oid]');
         try {
           must(await insertReview({ order_id: Number(box.dataset.oid), stars: Number(box.querySelector('.rv-stars').value), body: box.querySelector('.rv-text').value.trim() }));
-          showToast('ขอบคุณสำหรับรีวิวครับ ♡'); await loadReviews();
+          showToast('ขอบคุณสำหรับรีวิวครับ'); await loadReviews();
         } catch (e) { fail(e); }
       }));
       $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box"><div class="rv-top"><b>${esc(r.name)}</b><span class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(Math.max(0, 5 - r.stars))}</span></div>
@@ -2614,7 +2623,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         if (pw.length < 6) return showToast('รหัสผ่านใหม่ต้อง 6 ตัวขึ้นไปครับ', true);
         try {
           must(await db.auth.updateUser({ password: pw }));
-          showToast('เปลี่ยนรหัสผ่านแล้วครับ ♡'); history.replaceState(null, '', location.pathname); setTimeout(() => location.reload(), 800);
+          showToast('เปลี่ยนรหัสผ่านแล้วครับ'); history.replaceState(null, '', location.pathname); setTimeout(() => location.reload(), 800);
         } catch (e) { fail(e); }
       });
       $('authSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
