@@ -759,12 +759,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     .fl-cd { display:flex; align-items:center; gap:3px; }
     .fl-cd i { font-style:normal; background:#1b1b2b; color:#fff; border-radius:8px; padding:4px 6px; font-size:13px; min-width:20px; text-align:center; white-space:nowrap; }
     .fl-bot > span:first-child { white-space:nowrap; font-size:12.5px; }
-    #promoModal .promo-card { position:relative; width:min(92vw,380px); border-radius:26px; overflow:hidden; text-align:center; color:#fff; background: radial-gradient(circle at 50% 0%, #8a1c14 0%, #3a0b0b 70%); border:3px solid #ffd23f; box-shadow:0 20px 60px rgba(0,0,0,.5); padding:26px 20px 22px; }
-    #promoModal .promo-logo { width:150px; height:150px; border-radius:50%; object-fit:cover; border:5px solid #fff; background:#fff; margin:0 auto 10px; display:block; }
-    #promoModal h2 { margin:6px 0 4px; font-size:26px; font-weight:800; line-height:1.2; }
-    #promoModal .promo-t { font-size:15px; opacity:.92; margin:4px 0 10px; white-space:pre-line; }
-    #promoModal .promo-f { display:inline-block; background:#ffd23f; color:#4a0f0a; font-weight:800; padding:6px 14px; border-radius:999px; margin-bottom:12px; font-size:14px; }
-    #promoModal .promo-x { position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.9); color:#4a0f0a; font-size:20px; font-weight:800; cursor:pointer; }
+    #promoModal .promo-card { position:relative; width:min(92vw,400px); text-align:center; }
+    #promoModal .promo-img { display:block; width:100%; max-height:72vh; object-fit:contain; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.55); background:#111; }
+    #promoModal .promo-x { position:absolute; top:-14px; right:-8px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.95); color:#4a0f0a; font-size:20px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.35); }
   </style>
 <style id="stkCss">
 .stk-card{background:var(--soft-bg);border:2px solid var(--border-col);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
@@ -1059,11 +1056,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
        ===================================================================== -->
   <div id="promoModal" class="modal-backdrop hidden"><div class="promo-card">
   <button id="promoX" type="button" class="promo-x" aria-label="ปิด">✕</button>
-  <img id="promoLogo" class="promo-logo" src="logo.jpg" alt="ZENPAI STORE" onerror="this.style.display='none'">
-  <h2 id="promoTitle">🎉 โปรเปิดร้าน</h2>
-  <div id="promoText" class="promo-t"></div>
-  <div id="promoFlash" class="promo-f hidden">⚡ มี Flash Sale ลดราคาเฉพาะช่วงนี้!</div>
-  <button id="promoGo" type="button" class="btn-primary" style="width:100%;">ดูโปรเลย ♡</button>
+  <img id="promoImg" class="promo-img" alt="โปรโมชั่น">
+  <button id="promoGo" type="button" class="btn-primary" style="width:100%;margin-top:12px;">ดูโปรเลย ♡</button>
 </div></div>
 <div id="orderModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -1499,7 +1493,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       if (!items.length) return hide();
       box.classList.remove('hidden');
       box.innerHTML = `<div class="fl-head"><span class="fl-pill">⚡ FLASH SALE</span><span><b>${items.length}</b> รายการ</span></div><div class="fl-row">` + items.map(({ it, g, i, p }) => {
-        const im = [p.icon, (g.groupIcons || {})[p.grp], g.pkgIcon, g.cover, g.icon].find(isImgUrl);
+        const im = [(config.flashImgs || {})[g.name], g.cover, g.icon, p.icon].find(isImgUrl);
         const off = it.orig > p.price ? Math.round((1 - p.price / it.orig) * 100) : 0;
         return `<button type="button" class="fl-card" data-g="${esc(g.id)}" data-i="${i}">
           ${off ? `<span class="fl-off">-${off}%</span>` : ''}
@@ -1522,13 +1516,12 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
     function showPromo() {
       const p = config.promo || {};
-      if (isAdminPage || p.on === false) return;
-      try { if (sessionStorage.getItem('promoSeen')) return; } catch (e) {}
-      $('promoTitle').textContent = p.title || '🎉 โปรเปิดร้าน ZENPAI STORE';
-      $('promoText').textContent = p.text || 'ราคาพิเศษ เติมไว ได้ของชัวร์\nเปิดเติมเกม 8:00 - 23:00 น.';
-      $('promoFlash').classList.toggle('hidden', !flashOn());
+      if (isAdminPage || p.on === false || !p.img) return;
+      try { if (sessionStorage.getItem('promoSeen') === p.img) return; } catch (e) {}
+      $('promoImg').src = p.img;
+      $('promoGo').textContent = flashOn() ? 'ดูโปรเลย ⚡' : 'เข้าร้านเลย ♡';
       $('promoModal').classList.remove('hidden');
-      try { sessionStorage.setItem('promoSeen', '1'); } catch (e) {}
+      try { sessionStorage.setItem('promoSeen', p.img); } catch (e) {}
     }
     document.addEventListener('click', (e) => {
       if (e.target.id === 'promoX' || e.target.id === 'promoModal') $('promoModal').classList.add('hidden');
@@ -1549,18 +1542,41 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       let f = config.flash || {};
       if (f.on && f.end <= Date.now()) { try { await flEnd(true); } catch (e) { fail(e); } return; }
       const pr = config.promo || {};
-      const promoFields = `<label style="display:block;margin-top:8px;font-size:12.5px;">หัวข้อป๊อปอัป<input id="fl_title" class="field-input" value="${esc(pr.title || '🎉 โปรเปิดร้าน ZENPAI STORE')}"></label>
-        <label style="display:block;margin-top:6px;font-size:12.5px;">ข้อความป๊อปอัป<textarea id="fl_text" class="field-input" rows="2">${esc(pr.text || 'ราคาพิเศษ เติมไว ได้ของชัวร์\nเปิดเติมเกม 8:00 - 23:00 น.')}</textarea></label>
+      const gameNames = [...new Set(admRows.map((r) => r.game))];
+      const fi = config.flashImgs || {};
+      const promoFields = `<hr style="border:0;border-top:1px dashed #ccc;margin:10px 0;"><strong style="font-size:13px;">🖼 รูปป๊อปอัปตอนเข้าเว็บ</strong>
+        ${pr.img ? `<img src="${esc(pr.img)}" alt="" style="display:block;max-width:150px;border-radius:12px;margin:6px 0;">` : '<div style="font-size:12px;opacity:.7;margin:4px 0;">ยังไม่มีรูป (ไม่มีรูป = ไม่ขึ้นป๊อปอัป)</div>'}
+        <input id="fl_popimg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input">
         <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;"><input id="fl_popon" type="checkbox" ${pr.on === false ? '' : 'checked'}> แสดงป๊อปอัปตอนลูกค้าเข้าเว็บ</label>
-        <button type="button" id="fl_savepromo" class="btn-soft" style="margin-top:6px;">บันทึกป๊อปอัป</button>`;
-      const savePromo = async () => { try { await saveSettings({ promo: { on: $('fl_popon').checked, title: $('fl_title').value.trim(), text: $('fl_text').value.trim() } }); showToast('บันทึกป๊อปอัปแล้วครับ'); } catch (e) { fail(e); } };
+        <button type="button" id="fl_savepromo" class="btn-soft" style="margin-top:6px;">บันทึกป๊อปอัป</button>
+        ${pr.img ? '<button type="button" id="fl_delpop" class="btn-soft" style="margin-top:6px;">ลบรูปป๊อปอัป</button>' : ''}
+        <hr style="border:0;border-top:1px dashed #ccc;margin:10px 0;"><strong style="font-size:13px;">🎮 รูปเกมในการ์ด Flash Sale (แยกตามเกม)</strong>
+        <select id="fl_igame" class="field-select" style="margin-top:6px;"><option value="">— เลือกเกม —</option>${gameNames.map((g) => `<option>${esc(g)}${fi[g] ? ' ✓' : ''}</option>`).join('')}</select>
+        <input id="fl_iimg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input" style="margin-top:6px;">
+        <button type="button" id="fl_isave" class="btn-soft" style="margin-top:6px;">บันทึกรูปเกมนี้</button>`;
+      const bindPromo = () => {
+        $('fl_savepromo').addEventListener('click', async () => {
+          try {
+            const file = $('fl_popimg').files[0];
+            const img = file ? await uploadShopImage(file) : (pr.img || '');
+            await saveSettings({ promo: { ...pr, on: $('fl_popon').checked, img } });
+            showToast('บันทึกป๊อปอัปแล้วครับ'); renderFlashAdmin();
+          } catch (e) { fail(e); }
+        });
+        if ($('fl_delpop')) $('fl_delpop').addEventListener('click', async () => { try { await saveSettings({ promo: { ...pr, img: '' } }); renderFlashAdmin(); } catch (e) { fail(e); } });
+        $('fl_isave').addEventListener('click', async () => {
+          const g = $('fl_igame').value.replace(/ ✓$/, ''), file = $('fl_iimg').files[0];
+          if (!g || !file) return showToast('เลือกเกมและรูปก่อนครับ', true);
+          try { const url = await uploadShopImage(file); await saveSettings({ flashImgs: { ...fi, [g]: url } }); showToast('บันทึกรูปเกมแล้วครับ'); renderFlash(); renderFlashAdmin(); } catch (e) { fail(e); }
+        });
+      };
       if (f.on) {
         const left = Math.max(0, f.end - Date.now()), d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
         box.innerHTML = `<div class="info-box" style="margin-top:8px;background:#e8f7ec;">🟢 โปรกำลังทำงาน เหลือ ${d} วัน ${h} ชม.</div>` +
           f.items.map((it) => `<div style="display:flex;justify-content:space-between;margin:4px 0;font-size:13px;"><span>${esc(it.game)} • ${esc(it.label)}</span><b>฿${it.orig} → ฿${it.sale}</b></div>`).join('') +
           `<button type="button" id="fl_end" class="btn-primary" style="margin-top:8px;">■ จบโปร / คืนราคาเดิม</button>` + promoFields;
         $('fl_end').addEventListener('click', async () => { if (!confirm('จบโปรและคืนราคาเดิมใช่ไหมครับ')) return; try { await flEnd(false); } catch (e) { fail(e); } });
-        $('fl_savepromo').addEventListener('click', savePromo);
+        bindPromo();
         return;
       }
       const gamesList = [...new Set(admRows.filter((r) => r.active && (r.cat || 'game') === 'game').map((r) => r.game))];
@@ -1588,7 +1604,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       box.querySelectorAll('.fl-del').forEach((b) => b.addEventListener('click', async () => {
         try { await saveSettings({ flash: { ...f, on: false, items: items.filter((_, k) => k !== +b.dataset.k) } }); renderFlashAdmin(); } catch (e) { fail(e); }
       }));
-      $('fl_savepromo').addEventListener('click', savePromo);
+      bindPromo();
       $('fl_start').addEventListener('click', async () => {
         const days = parseFloat($('fl_days').value) || 5;
         const full = items.map((it) => ({ ...it, orig: (admRows.find((x) => x.id === it.id) || {}).price })).filter((it) => it.orig > it.sale);
@@ -1596,7 +1612,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         if (!confirm(`เริ่มโปร ${days} วัน ลดราคา ${full.length} แพ็กทันทีใช่ไหมครับ`)) return;
         try {
           await flSetPrices(full, 'sale');
-          await saveSettings({ flash: { on: true, end: Date.now() + days * 86400000, items: full }, promo: { on: $('fl_popon').checked, title: $('fl_title').value.trim(), text: $('fl_text').value.trim() } });
+          await saveSettings({ flash: { on: true, end: Date.now() + days * 86400000, items: full }, promo: { ...pr, on: $('fl_popon').checked } });
           await loadAdminPackages(); await loadGames(); showToast('เริ่มโปรแล้วครับ ⚡');
         } catch (e) { fail(e); }
       });
