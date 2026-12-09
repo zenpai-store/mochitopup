@@ -740,7 +740,32 @@ body.has-tone .hero-banner{background:linear-gradient(120deg,color-mix(in srgb,v
 .floating-heart img{width:38px;height:38px;object-fit:contain;display:block}
 .pkg-grid{grid-template-columns:1fr!important;max-height:42vh;overflow-y:auto}.pkg-option{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;font-size:14px}.pkg-ico{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}.pkg-ico img{width:100%;height:100%;object-fit:contain}.pkg-name{flex:1}.pkg-price{font-weight:800}.game-thumb:has(img){background:transparent;border-color:transparent}.game-thumb img{object-fit:contain}
 .pkg-head{font-weight:800;font-size:14px;margin:10px 2px 2px;display:flex;justify-content:space-between;color:var(--accent-dark)}.pkg-head small{font-weight:600;opacity:.7}.pkg-grid details summary{cursor:pointer;margin:8px 0}
-body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;--card-bg:rgba(24,18,30,0.96) !important;--soft-bg:#2b2233 !important;--input-bg:#1b1522 !important;--chip-bg:#2f2538 !important;--chip-text:#ffffff !important;--border-col:#b9322a !important}body.dark-kuromi .panel-card,body.dark-kuromi .info-box,body.dark-kuromi .game-card,body.dark-kuromi .hero-banner~*{background-image:none !important}body.dark-kuromi .brand-title,body.dark-kuromi h3,body.dark-kuromi h4,body.dark-kuromi strong,body.dark-kuromi .game-title,body.dark-kuromi .price-start,body.dark-kuromi .welcome-title{color:#ffffff !important}body.dark-kuromi #topBarStoreName,body.dark-kuromi .brand-mini{color:#ffffff !important}.main-tabs{grid-template-columns:repeat(3,1fr) !important}.main-tabs .tab-btn{padding-left:6px !important;padding-right:6px !important;font-size:13px !important}body.dark-kuromi .btn-soft,body.dark-kuromi .tab-btn:not(.active),body.dark-kuromi .cat-pill:not(.active){color:#ffffff !important}</style>
+body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;--card-bg:rgba(24,18,30,0.96) !important;--soft-bg:#2b2233 !important;--input-bg:#1b1522 !important;--chip-bg:#2f2538 !important;--chip-text:#ffffff !important;--border-col:#b9322a !important}body.dark-kuromi .panel-card,body.dark-kuromi .info-box,body.dark-kuromi .game-card,body.dark-kuromi .hero-banner~*{background-image:none !important}body.dark-kuromi .brand-title,body.dark-kuromi h3,body.dark-kuromi h4,body.dark-kuromi strong,body.dark-kuromi .game-title,body.dark-kuromi .price-start,body.dark-kuromi .welcome-title{color:#ffffff !important}body.dark-kuromi #topBarStoreName,body.dark-kuromi .brand-mini{color:#ffffff !important}.main-tabs{grid-template-columns:repeat(3,1fr) !important}.main-tabs .tab-btn{padding-left:6px !important;padding-right:6px !important;font-size:13px !important}body.dark-kuromi .btn-soft,body.dark-kuromi .tab-btn:not(.active),body.dark-kuromi .cat-pill:not(.active){color:#ffffff !important}
+    #flashBox { margin: 0 0 14px; }
+    .fl-head { display:flex; align-items:center; gap:10px; margin:2px 0 10px; font-size:15px; }
+    .fl-pill { background: linear-gradient(90deg,#d6336c,#f08c00); color:#fff; font-weight:800; padding:8px 16px; border-radius:999px; letter-spacing:.5px; box-shadow:0 6px 16px rgba(214,51,108,.28); }
+    .fl-row { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+    .fl-card { flex:0 0 82%; max-width:340px; scroll-snap-align:start; text-align:left; background:#fff; border:2px solid #e0452f; border-radius:20px; padding:12px; position:relative; cursor:pointer; font:inherit; color:#2a1210; box-shadow:0 8px 22px rgba(0,0,0,.14); }
+    .fl-top { display:flex; gap:12px; align-items:center; }
+    .fl-img { width:76px; height:76px; border-radius:16px; background:#fff3ef; border:1.5px solid #f3c9c0; display:flex; align-items:center; justify-content:center; font-size:34px; overflow:hidden; flex:0 0 76px; }
+    .fl-img img { width:100%; height:100%; object-fit:contain; }
+    .fl-info { min-width:0; flex:1; }
+    .fl-t { font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .fl-g { font-size:12.5px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .fl-pr { font-size:24px; font-weight:800; color:#c2255c; margin-top:2px; }
+    .fl-pr s { font-size:13px; font-weight:400; color:#888; margin-left:6px; }
+    .fl-off { position:absolute; top:8px; right:10px; background:#ffe066; color:#7a1f12; font-weight:800; font-size:13px; padding:3px 9px; border-radius:10px; }
+    .fl-bot { margin-top:10px; background:#fdecea; border-radius:12px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:#b3261e; gap:6px; }
+    .fl-cd { display:flex; align-items:center; gap:3px; }
+    .fl-cd i { font-style:normal; background:#1b1b2b; color:#fff; border-radius:8px; padding:4px 6px; font-size:13px; min-width:20px; text-align:center; white-space:nowrap; }
+    .fl-bot > span:first-child { white-space:nowrap; font-size:12.5px; }
+    #promoModal .promo-card { position:relative; width:min(92vw,380px); border-radius:26px; overflow:hidden; text-align:center; color:#fff; background: radial-gradient(circle at 50% 0%, #8a1c14 0%, #3a0b0b 70%); border:3px solid #ffd23f; box-shadow:0 20px 60px rgba(0,0,0,.5); padding:26px 20px 22px; }
+    #promoModal .promo-logo { width:150px; height:150px; border-radius:50%; object-fit:cover; border:5px solid #fff; background:#fff; margin:0 auto 10px; display:block; }
+    #promoModal h2 { margin:6px 0 4px; font-size:26px; font-weight:800; line-height:1.2; }
+    #promoModal .promo-t { font-size:15px; opacity:.92; margin:4px 0 10px; white-space:pre-line; }
+    #promoModal .promo-f { display:inline-block; background:#ffd23f; color:#4a0f0a; font-weight:800; padding:6px 14px; border-radius:999px; margin-bottom:12px; font-size:14px; }
+    #promoModal .promo-x { position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%; border:0; background:rgba(255,255,255,.9); color:#4a0f0a; font-size:20px; font-weight:800; cursor:pointer; }
+  </style>
 <style id="stkCss">
 .stk-card{background:var(--soft-bg);border:2px solid var(--border-col);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .stk-img{width:100%;aspect-ratio:1/1;border-radius:14px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px}
@@ -857,6 +882,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <label style="display:block;margin-top:6px;">รูปโปรไฟล์ร้าน<input id="set_avatar" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <label style="display:block;margin-top:6px;">รูป QR รับเงิน<input id="set_qr" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <button class="btn-primary" style="margin-top:10px;">บันทึกข้อมูลร้าน</button></form>
+<div id="flashForm" class="info-box" style="margin-top:14px;"><strong>⚡ Flash Sale + ป๊อปอัปโปรเปิดร้าน</strong><div id="flashAdmin"></div></div>
 <form id="lookForm" class="info-box" style="margin-top:14px;"><strong>🎨 แต่งร้าน</strong><label style="display:block;margin-top:6px;">ฟอนต์<select id="set_font" class="field-select"><option value="">แบบเดิม</option><option>Mali</option><option>Itim</option><option>Prompt</option><option>Kanit</option><option>Sarabun</option><option>Chakra Petch</option></select></label><label style="display:block;margin-top:6px;">รูปพื้นหลังเว็บ<input id="set_bg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">รูปแบนเนอร์ด้านบน<input id="set_banner" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">รูปพื้นหลังหน้าต้อนรับ<input id="set_welcomeBg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">เกมที่จะใส่รูป<select id="set_coverGame" class="field-select"></select></label><label style="display:block;margin-top:6px;">รูปเกม<input id="set_cover" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">หมวดของแพ็กเกจ (ใส่ไอคอนแยกตามหมวด เช่น เพชร / พาส)<select id="set_pkgGroup" class="field-select"></select></label><label style="display:block;margin-top:6px;">ไอคอนแพ็กเกจของเกมที่เลือก (เช่น รูปเพชร ใส่แล้วขึ้นหน้าแพ็กทุกแถว)<input id="set_pkgIcon" type="file" accept="image/png,image/webp,image/jpeg" class="field-input"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีในกรอบ<input id="set_cardColor" type="color" value="#ffffff" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีขอบกรอบ<input id="set_lineColor" type="color" value="#f9a8d4" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีปุ่ม<input id="set_btnColor" type="color" value="#ec4899" style="width:64px;height:36px;"></label><label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">สีตัวหนังสือ<input id="set_textColor" type="color" value="#4a2538" style="width:64px;height:36px;"></label><label style="display:block;margin-top:6px;">รูปในกรอบ<input id="set_card" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label><label style="display:block;margin-top:6px;">สติ๊กเกอร์ที่เด้งตอนกด (เลือกได้สูงสุด 4 รูป)<input id="set_stickers" type="file" multiple accept="image/png,image/webp,image/jpeg" class="field-input"></label><label style="display:block;margin-top:6px;">หรือใช้อีโมจิเอง (พิมพ์ต่อกันได้เลย)<input id="set_popEmojis" class="field-input" placeholder="เช่น 🔥💀⚡"></label><button class="btn-primary" style="margin-top:10px;">บันทึกการแต่งร้าน</button> <button type="button" id="resetBgBtn" class="btn-soft">ใช้พื้นหลังเดิม</button> <button type="button" id="resetCoverBtn" class="btn-soft">ลบรูปเกมที่เลือก</button> <button type="button" id="resetColorBtn" class="btn-soft">ใช้สีกรอบเดิม</button> <button type="button" id="resetStickerBtn" class="btn-soft">ใช้สติ๊กเกอร์เดิม</button></form>
 <div id="statusBox" class="info-box" style="margin-top:14px;"><label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🏪 สถานะร้าน</strong><span><input type="checkbox" id="shopOpenChk"> <b id="shopOpenTxt">ร้านเปิด</b></span></label><strong>🟢 ลำดับเกม + เปิด-ปิดรับเติม</strong><br><small style="opacity:0.75;">กด ▲▼ เพื่อเลื่อนเกมขึ้น-ลง เกมบนสุดจะอยู่หน้าแรกของร้าน</small><div id="statusList"></div></div><form id="addPackageForm" class="info-box" style="margin-top:14px;"><strong>➕ เพิ่มเกม / แพ็กเกจ</strong>
 <input id="new_game" class="field-input" placeholder="ชื่อเกม (ชื่อเดิม = เพิ่มแพ็กในเกมนั้น)" style="margin-top:6px;">
@@ -946,6 +972,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
          TAB 1: เติมเกม & สินค้า
          =================================================================== -->
     <section id="tab-shop" class="panel-card">
+      <div id="flashBox" class="hidden"></div>
       <div class="toolbar">
         <input id="searchGameInput" type="text" class="search-input" placeholder="🔍 ค้นหาเกม เช่น ROV, Roblox, Free Fire..." />
       </div>
@@ -1030,7 +1057,15 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
   <!-- =====================================================================
        MODAL 1: เลือกแพ็กเกจเกม & เปิดห้องแชทส่งสลิปของเกมนั้น
        ===================================================================== -->
-  <div id="orderModal" class="modal-backdrop hidden">
+  <div id="promoModal" class="modal-backdrop hidden"><div class="promo-card">
+  <button id="promoX" type="button" class="promo-x" aria-label="ปิด">✕</button>
+  <img id="promoLogo" class="promo-logo" src="logo.jpg" alt="ZENPAI STORE" onerror="this.style.display='none'">
+  <h2 id="promoTitle">🎉 โปรเปิดร้าน</h2>
+  <div id="promoText" class="promo-t"></div>
+  <div id="promoFlash" class="promo-f hidden">⚡ มี Flash Sale ลดราคาเฉพาะช่วงนี้!</div>
+  <button id="promoGo" type="button" class="btn-primary" style="width:100%;">ดูโปรเลย ♡</button>
+</div></div>
+<div id="orderModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
         <div style="display:flex; align-items:center; gap:10px;">
@@ -1441,6 +1476,129 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           selectedPkgIdx = Number(btn.dataset.pidx);
           renderPkgButtons();
         });
+      });
+    }
+
+    // ===== Flash Sale + ป๊อปอัปโปรเปิดร้าน =====
+    const flashOn = () => { const f = config.flash; return !!(f && f.on && f.end > Date.now() && (f.items || []).length); };
+    const isImgUrl = (u) => /^(https?:|data:)/.test(u || '');
+    function flashCd(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, z = (n) => String(n).padStart(2, '0');
+      return (d ? `<i>${d} วัน</i>` : '') + `<i>${z(h)}</i>:<i>${z(m)}</i>:<i>${z(x)}</i>`;
+    }
+    let flashTimer = null;
+    function renderFlash() {
+      const box = $('flashBox'); if (!box) return;
+      const hide = () => { box.classList.add('hidden'); box.innerHTML = ''; };
+      if (!flashOn() || activeCat !== 'all' || (config.shopOpen === false && !isAdminPage)) return hide();
+      const items = config.flash.items.map((it) => {
+        const g = games.find((x) => x.name === it.game); if (!g) return null;
+        const i = g.packages.findIndex((p) => p.id === it.id); if (i < 0) return null;
+        return { it, g, i, p: g.packages[i] };
+      }).filter(Boolean);
+      if (!items.length) return hide();
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="fl-head"><span class="fl-pill">⚡ FLASH SALE</span><span><b>${items.length}</b> รายการ</span></div><div class="fl-row">` + items.map(({ it, g, i, p }) => {
+        const im = [p.icon, (g.groupIcons || {})[p.grp], g.pkgIcon, g.cover, g.icon].find(isImgUrl);
+        const off = it.orig > p.price ? Math.round((1 - p.price / it.orig) * 100) : 0;
+        return `<button type="button" class="fl-card" data-g="${esc(g.id)}" data-i="${i}">
+          ${off ? `<span class="fl-off">-${off}%</span>` : ''}
+          <div class="fl-top"><div class="fl-img">${im ? `<img src="${esc(im)}" alt="">` : '🎮'}</div>
+          <div class="fl-info"><div class="fl-t">${esc(p.label)}</div><div class="fl-g">${esc(g.name)}</div>
+          <div class="fl-pr">฿${p.price}${it.orig > p.price ? `<s>฿${it.orig}</s>` : ''}</div></div></div>
+          <div class="fl-bot"><span>🔥 สิ้นสุดภายใน</span><span class="fl-cd">${flashCd(config.flash.end - Date.now())}</span></div></button>`;
+      }).join('') + '</div>';
+      if (!flashTimer) flashTimer = setInterval(() => {
+        if (!flashOn()) { renderFlash(); return; }
+        document.querySelectorAll('.fl-cd').forEach((el) => { el.innerHTML = flashCd(config.flash.end - Date.now()); });
+      }, 1000);
+    }
+    document.addEventListener('click', (e) => {
+      const c = e.target.closest && e.target.closest('.fl-card');
+      if (c) openOrderModal(c.dataset.g, +c.dataset.i);
+    });
+    const __renderGames = renderGames;
+    renderGames = function () { __renderGames(); renderFlash(); };
+
+    function showPromo() {
+      const p = config.promo || {};
+      if (isAdminPage || p.on === false) return;
+      try { if (sessionStorage.getItem('promoSeen')) return; } catch (e) {}
+      $('promoTitle').textContent = p.title || '🎉 โปรเปิดร้าน ZENPAI STORE';
+      $('promoText').textContent = p.text || 'ราคาพิเศษ เติมไว ได้ของชัวร์\nเปิดเติมเกม 8:00 - 23:00 น.';
+      $('promoFlash').classList.toggle('hidden', !flashOn());
+      $('promoModal').classList.remove('hidden');
+      try { sessionStorage.setItem('promoSeen', '1'); } catch (e) {}
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target.id === 'promoX' || e.target.id === 'promoModal') $('promoModal').classList.add('hidden');
+      if (e.target.id === 'promoGo') { $('promoModal').classList.add('hidden'); const b = $('flashBox'); if (b && !b.classList.contains('hidden')) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+
+    // --- แอดมิน ---
+    const flSetPrices = async (items, key) => { for (const it of items) must(await db.from('packages').update({ price: it[key] }).eq('id', it.id)); };
+    async function flEnd(auto) {
+      const f = config.flash || {};
+      await flSetPrices(f.items || [], 'orig');
+      await saveSettings({ flash: { ...f, on: false } });
+      await loadAdminPackages(); await loadGames();
+      showToast(auto ? 'โปรหมดเวลา คืนราคาเดิมแล้วครับ' : 'จบโปรและคืนราคาเดิมแล้วครับ');
+    }
+    async function renderFlashAdmin() {
+      const box = $('flashAdmin'); if (!box) return;
+      let f = config.flash || {};
+      if (f.on && f.end <= Date.now()) { try { await flEnd(true); } catch (e) { fail(e); } return; }
+      const pr = config.promo || {};
+      const promoFields = `<label style="display:block;margin-top:8px;font-size:12.5px;">หัวข้อป๊อปอัป<input id="fl_title" class="field-input" value="${esc(pr.title || '🎉 โปรเปิดร้าน ZENPAI STORE')}"></label>
+        <label style="display:block;margin-top:6px;font-size:12.5px;">ข้อความป๊อปอัป<textarea id="fl_text" class="field-input" rows="2">${esc(pr.text || 'ราคาพิเศษ เติมไว ได้ของชัวร์\nเปิดเติมเกม 8:00 - 23:00 น.')}</textarea></label>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;"><input id="fl_popon" type="checkbox" ${pr.on === false ? '' : 'checked'}> แสดงป๊อปอัปตอนลูกค้าเข้าเว็บ</label>
+        <button type="button" id="fl_savepromo" class="btn-soft" style="margin-top:6px;">บันทึกป๊อปอัป</button>`;
+      const savePromo = async () => { try { await saveSettings({ promo: { on: $('fl_popon').checked, title: $('fl_title').value.trim(), text: $('fl_text').value.trim() } }); showToast('บันทึกป๊อปอัปแล้วครับ'); } catch (e) { fail(e); } };
+      if (f.on) {
+        const left = Math.max(0, f.end - Date.now()), d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
+        box.innerHTML = `<div class="info-box" style="margin-top:8px;background:#e8f7ec;">🟢 โปรกำลังทำงาน เหลือ ${d} วัน ${h} ชม.</div>` +
+          f.items.map((it) => `<div style="display:flex;justify-content:space-between;margin:4px 0;font-size:13px;"><span>${esc(it.game)} • ${esc(it.label)}</span><b>฿${it.orig} → ฿${it.sale}</b></div>`).join('') +
+          `<button type="button" id="fl_end" class="btn-primary" style="margin-top:8px;">■ จบโปร / คืนราคาเดิม</button>` + promoFields;
+        $('fl_end').addEventListener('click', async () => { if (!confirm('จบโปรและคืนราคาเดิมใช่ไหมครับ')) return; try { await flEnd(false); } catch (e) { fail(e); } });
+        $('fl_savepromo').addEventListener('click', savePromo);
+        return;
+      }
+      const gamesList = [...new Set(admRows.filter((r) => r.active && (r.cat || 'game') === 'game').map((r) => r.game))];
+      const items = f.items || [];
+      box.innerHTML = `<div style="font-size:12.5px;opacity:.8;margin:6px 0;">เลือกแพ็กที่จะลดราคา ใส่ราคาโปร แล้วกด "เริ่มโปร" ระบบจะลดราคาจริงให้ทันที และคืนราคาเดิมเมื่อครบเวลา (ตอนคุณเปิดหน้าแอดมิน) หรือกดจบโปรเอง</div>
+        <select id="fl_game" class="field-select"><option value="">— เลือกเกม —</option>${gamesList.map((g) => `<option>${esc(g)}</option>`).join('')}</select>
+        <select id="fl_pack" class="field-select" style="margin-top:6px;"><option value="">— เลือกแพ็ก —</option></select>
+        <input id="fl_price" type="number" inputmode="numeric" class="field-input" placeholder="ราคาโปร (บาท)" style="margin-top:6px;">
+        <button type="button" id="fl_add" class="btn-soft" style="margin-top:6px;">+ เพิ่มเข้าโปร</button>
+        <div style="margin-top:8px;">${items.length ? items.map((it, k) => { const r = admRows.find((x) => x.id === it.id); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin:4px 0;font-size:13px;"><span>${esc(it.game)} • ${esc(it.label)} (฿${r ? r.price : '?'} → <b>฿${it.sale}</b>)</span><button type="button" class="btn-soft fl-del" data-k="${k}">ลบ</button></div>`; }).join('') : '<small>ยังไม่มีแพ็กในโปร</small>'}</div>
+        <label style="display:block;margin-top:8px;font-size:12.5px;">ระยะเวลาโปร (วัน)<input id="fl_days" type="number" inputmode="numeric" class="field-input" value="5"></label>
+        ${promoFields}
+        <button type="button" id="fl_start" class="btn-primary" style="margin-top:10px;width:100%;" ${items.length ? '' : 'disabled'}>▶ เริ่มโปร</button>`;
+      $('fl_game').addEventListener('change', () => {
+        const g = $('fl_game').value;
+        $('fl_pack').replaceChildren(new Option('— เลือกแพ็ก —', ''), ...admRows.filter((r) => r.active && r.game === g).map((r) => new Option(`${r.label} (฿${r.price})`, r.id)));
+      });
+      $('fl_add').addEventListener('click', async () => {
+        const id = +$('fl_pack').value, sale = parseInt($('fl_price').value, 10), r = admRows.find((x) => x.id === id);
+        if (!r) return showToast('เลือกเกมและแพ็กก่อนครับ', true);
+        if (!(sale > 0) || sale >= r.price) return showToast('ราคาโปรต้องน้อยกว่าราคาปัจจุบัน (฿' + r.price + ')', true);
+        if (items.some((x) => x.id === id)) return showToast('แพ็กนี้อยู่ในโปรแล้วครับ', true);
+        try { await saveSettings({ flash: { ...f, on: false, items: [...items, { id, game: r.game, label: r.label, sale }] } }); renderFlashAdmin(); } catch (e) { fail(e); }
+      });
+      box.querySelectorAll('.fl-del').forEach((b) => b.addEventListener('click', async () => {
+        try { await saveSettings({ flash: { ...f, on: false, items: items.filter((_, k) => k !== +b.dataset.k) } }); renderFlashAdmin(); } catch (e) { fail(e); }
+      }));
+      $('fl_savepromo').addEventListener('click', savePromo);
+      $('fl_start').addEventListener('click', async () => {
+        const days = parseFloat($('fl_days').value) || 5;
+        const full = items.map((it) => ({ ...it, orig: (admRows.find((x) => x.id === it.id) || {}).price })).filter((it) => it.orig > it.sale);
+        if (!full.length) return showToast('ไม่มีแพ็กที่ราคาโปรต่ำกว่าราคาปัจจุบันครับ', true);
+        if (!confirm(`เริ่มโปร ${days} วัน ลดราคา ${full.length} แพ็กทันทีใช่ไหมครับ`)) return;
+        try {
+          await flSetPrices(full, 'sale');
+          await saveSettings({ flash: { on: true, end: Date.now() + days * 86400000, items: full }, promo: { on: $('fl_popon').checked, title: $('fl_title').value.trim(), text: $('fl_text').value.trim() } });
+          await loadAdminPackages(); await loadGames(); showToast('เริ่มโปรแล้วครับ ⚡');
+        } catch (e) { fail(e); }
       });
     }
 
@@ -1916,6 +2074,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         </div>`;
       admRows = rows; admCard = card;
       renderAdmPackages();
+      renderFlashAdmin();
     }
     let admRows = [], admCard = null, admTab = 'game'; const admOpen = new Set();
     function renderAdmPackages() {
@@ -2058,7 +2217,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     function bindUi() {
       const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
       const enter = () => { $('welcomeScreen').classList.add('hidden'); $('mainApp').classList.remove('hidden'); };
-      on('enterStoreBtn', 'click', () => { enter(); spawnFloatingHearts(8); playChime(); });
+      on('enterStoreBtn', 'click', () => { enter(); spawnFloatingHearts(8); playChime(); showPromo(); });
       if (isAdminPage) enter();
       const toggleSound = () => {
         soundOn = !soundOn;
