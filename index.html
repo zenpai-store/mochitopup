@@ -1531,12 +1531,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
     function showPromo() {
       const p = config.promo || {};
-      if (isAdminPage || p.on === false || !p.img) return;
-      try { if (sessionStorage.getItem('promoSeen') === p.img) return; } catch (e) {}
-      $('promoImg').src = p.img;
+      const img = p.img === '' ? '' : (p.img || 'popup.jpg');
+      if (isAdminPage || p.on === false || !img) return;
+      try { if (sessionStorage.getItem('promoSeen') === img) return; } catch (e) {}
+      $('promoImg').src = img;
       $('promoGo').textContent = flashOn() ? 'ดูโปรเลย ⚡' : 'เข้าร้านเลย ♡';
       $('promoModal').classList.remove('hidden');
-      try { sessionStorage.setItem('promoSeen', p.img); } catch (e) {}
+      try { sessionStorage.setItem('promoSeen', img); } catch (e) {}
     }
     document.addEventListener('click', (e) => {
       if (e.target.id === 'promoX' || e.target.id === 'promoModal') $('promoModal').classList.add('hidden');
@@ -1559,7 +1560,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const gameNames = [...new Set(admRows.map((r) => r.game))];
       const fi = config.flashImgs || {};
       const promoFields = `<hr style="border:0;border-top:1px dashed #ccc;margin:10px 0;"><strong style="font-size:13px;">🖼 รูปป๊อปอัปตอนเข้าเว็บ</strong>
-        ${pr.img ? `<img src="${esc(pr.img)}" alt="" style="display:block;max-width:150px;border-radius:12px;margin:6px 0;">` : '<div style="font-size:12px;opacity:.7;margin:4px 0;">ยังไม่มีรูป (ไม่มีรูป = ไม่ขึ้นป๊อปอัป)</div>'}
+        ${pr.img ? `<img src="${esc(pr.img)}" alt="" style="display:block;max-width:150px;border-radius:12px;margin:6px 0;">` : '<div style="font-size:12px;opacity:.7;margin:4px 0;">ตอนนี้ใช้รูปเริ่มต้นของร้าน (ป้าย ZENPAI STORE) อัปโหลดรูปใหม่เพื่อเปลี่ยนได้</div>'}
         <input id="fl_popimg" type="file" accept="image/jpeg,image/png,image/webp" class="field-input">
         <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;"><input id="fl_popon" type="checkbox" ${pr.on === false ? '' : 'checked'}> แสดงป๊อปอัปตอนลูกค้าเข้าเว็บ</label>
         <button type="button" id="fl_savepromo" class="btn-soft" style="margin-top:6px;">บันทึกป๊อปอัป</button>
