@@ -1792,6 +1792,19 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
     window.ppPayload = ppPayload;
 
+    // ===== รีวิว: อีเมลเซนเซอร์ (โชว์ 2 ตัวแรก) =====
+    const maskEmail = (em) => { em = String(em || ''); return em.length > 2 ? em.slice(0, 2) + '*'.repeat(em.length - 2) : ''; };
+    async function insertReview(row) {
+      let mask = '';
+      try { mask = maskEmail(((await db.auth.getSession()).data.session || {}).user.email); } catch (e) {}
+      if (mask) {
+        const r = await db.from('reviews').insert({ ...row, email_mask: mask });
+        if (!r.error) return r;
+        if (!/email_mask/i.test(String(r.error.message || ''))) return r;
+      }
+      return db.from('reviews').insert(row);
+    }
+
     // จัดแพ็กเกจจากฐานข้อมูลเป็นการ์ดเกม โดยใช้หน้าตาเดิม
     const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : /discord|ดิสคอร์ด/i.test(game || '') ? 'Discord Username' : /ไลน์|\bline\b/i.test(game || '') ? 'LINE ID' : /mobile legends|mlbb|โมบาย/i.test(game || '') ? 'User ID (Zone ID)' : 'UID');
     async function loadGames() {
@@ -1894,7 +1907,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         box.querySelectorAll('.done-stars button').forEach((b) => b.addEventListener('click', () => { rvStars = Number(b.dataset.n); box.querySelectorAll('.done-stars button').forEach((x) => x.classList.toggle('on', Number(x.dataset.n) <= rvStars)); }));
         $('doneRvSend').addEventListener('click', async () => {
           try {
-            must(await db.from('reviews').insert({ order_id: o.id, stars: rvStars, body: $('doneRvText').value.trim() }));
+            must(await insertReview({ order_id: o.id, stars: rvStars, body: $('doneRvText').value.trim() }));
             showToast('ขอบคุณสำหรับรีวิวครับ ♡'); await loadReviews().catch(() => {}); await renderDoneCard(o);
           } catch (e) { fail(e); }
         });
@@ -2518,11 +2531,12 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       $('reviewMine').querySelectorAll('.rv-send').forEach((b) => b.addEventListener('click', async () => {
         const box = b.closest('[data-oid]');
         try {
-          must(await db.from('reviews').insert({ order_id: Number(box.dataset.oid), stars: Number(box.querySelector('.rv-stars').value), body: box.querySelector('.rv-text').value.trim() }));
+          must(await insertReview({ order_id: Number(box.dataset.oid), stars: Number(box.querySelector('.rv-stars').value), body: box.querySelector('.rv-text').value.trim() }));
           showToast('ขอบคุณสำหรับรีวิวครับ ♡'); await loadReviews();
         } catch (e) { fail(e); }
       }));
       $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box"><div class="rv-top"><b>${esc(r.name)}</b><span class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(Math.max(0, 5 - r.stars))}</span></div>
+        ${r.email_mask ? `<div class="rv-meta" style="margin:0 0 2px;font-family:monospace;">${esc(r.email_mask)}</div>` : ''}
         <div class="rv-meta">เติม ${esc(r.game)} • ${esc(r.label)} • ${new Date(r.created_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })}</div>
         ${r.body ? `<div class="rv-body">${esc(r.body)}</div>` : ''}
         ${isAdminPage ? `<button type="button" class="btn-soft rv-del" data-id="${r.id}" style="margin-left:8px;">ลบ</button>` : ''}</div>`).join('');
