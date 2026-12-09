@@ -930,6 +930,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <label style="display:block;margin-top:6px;">เลขที่บัญชี<input id="set_bankNo" class="field-input"></label>
 <label style="display:block;margin-top:6px;">ชื่อวอลเล็ต<input id="set_walletName" class="field-input"></label>
 <label style="display:block;margin-top:6px;">เบอร์วอลเล็ต<input id="set_walletNo" class="field-input"></label>
+<label style="display:block;margin-top:6px;">พร้อมเพย์ (เบอร์มือถือ 10 หลัก หรือเลขบัตรประชาชน 13 หลัก) ใช้สร้าง QR ใส่ยอดให้ลูกค้า<input id="set_promptpayId" class="field-input" inputmode="numeric" placeholder="เช่น 0812345678"></label>
 <label style="display:block;margin-top:6px;">รูปโปรไฟล์ร้าน<input id="set_avatar" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <label style="display:block;margin-top:6px;">รูป QR รับเงิน<input id="set_qr" type="file" accept="image/jpeg,image/png,image/webp" class="field-input"></label>
 <button class="btn-primary" style="margin-top:10px;">บันทึกข้อมูลร้าน</button></form>
@@ -1174,6 +1175,12 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 
         <strong style="font-size:12.5px;">โอนเงินตามยอด แล้วแนบสลิป</strong>
         <div class="info-box" style="margin-top:6px;">
+          <div id="ppBox" class="hidden" style="text-align:center;margin-bottom:10px;">
+            <div id="ppQr" style="display:inline-block;background:#fff;padding:10px;border-radius:14px;border:1px solid var(--border-col);"></div>
+            <div style="font-size:14px;margin-top:8px;">สแกนด้วยแอปธนาคาร • ยอดโอน <b id="ppAmt" style="color:var(--accent-dark);"></b></div>
+            <div style="font-size:11.5px;opacity:.7;margin:2px 0 6px;">ยอดถูกใส่ให้อัตโนมัติ กรุณาโอนตามยอดนี้ แล้วแนบสลิปด้านล่าง</div>
+            <button id="ppSave" type="button" class="btn-soft">บันทึกรูป QR</button>
+          </div>
           <div style="text-align:center;">
             <img id="mpQr" src="" alt="QR Code" class="hidden" style="width:100%; max-width:190px; border-radius:14px; border:2px solid var(--border-col);" />
           </div>
@@ -1750,6 +1757,41 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       }
     }
 
+    // ===== PromptPay QR ใส่ยอด =====
+    const ppCrc = (str) => { let c = 0xFFFF; for (let i = 0; i < str.length; i++) { c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
+    const ppField = (tag, val) => tag + String(val.length).padStart(2, '0') + val;
+    function ppPayload(id, amount) {
+      id = String(id).replace(/\D/g, '');
+      const type = id.length >= 15 ? '03' : id.length === 13 ? '02' : '01';
+      const target = type === '01' ? '0066' + id.replace(/^0/, '') : id;
+      const merchant = ppField('00', 'A000000677010111') + ppField(type, target);
+      let p = ppField('00', '01') + ppField('01', amount ? '12' : '11') + ppField('29', merchant) + ppField('53', '764');
+      if (amount) p += ppField('54', Number(amount).toFixed(2));
+      p += ppField('58', 'TH') + '6304';
+      return p + ppCrc(p);
+    }
+    let qrLibP = null;
+    const loadQrLib = () => qrLibP || (qrLibP = new Promise((res, rej) => {
+      if (window.QRCode) return res();
+      const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+      s.onload = res; s.onerror = () => { qrLibP = null; rej(new Error('qr')); }; document.head.appendChild(s);
+    }));
+    async function showPromptPay(amount) {
+      const box = $('ppBox'); if (!box) return;
+      const id = String(config.promptpayId || '').replace(/\D/g, '');
+      if (![10, 13, 15].includes(id.length) || !(Number(amount) > 0)) { box.classList.add('hidden'); return; }
+      try { await loadQrLib(); } catch (e) { box.classList.add('hidden'); return; }
+      const el = $('ppQr'); el.innerHTML = '';
+      new QRCode(el, { text: ppPayload(id, amount), width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+      $('ppAmt').textContent = '฿' + Number(amount).toFixed(2);
+      box.classList.remove('hidden'); $('mpQr').classList.add('hidden');
+      $('ppSave').onclick = () => {
+        const cv = el.querySelector('canvas'), im = el.querySelector('img');
+        const a = document.createElement('a'); a.download = 'promptpay-qr.png'; a.href = cv ? cv.toDataURL('image/png') : (im ? im.src : ''); a.click();
+      };
+    }
+    window.ppPayload = ppPayload;
+
     // จัดแพ็กเกจจากฐานข้อมูลเป็นการ์ดเกม โดยใช้หน้าตาเดิม
     const idWord = (game) => (/roblox/i.test(game || '') ? 'Username' : /discord|ดิสคอร์ด/i.test(game || '') ? 'Discord Username' : /ไลน์|\bline\b/i.test(game || '') ? 'LINE ID' : /mobile legends|mlbb|โมบาย/i.test(game || '') ? 'User ID (Zone ID)' : 'UID');
     async function loadGames() {
@@ -2081,7 +2123,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
 
     // ===== หลังบ้านแอดมิน =====
-    const FIELDS = ['storeName', 'tagline', 'welcomeMsg', 'bankName', 'bankHolder', 'bankNo', 'walletName', 'walletNo'];
+    const FIELDS = ['storeName', 'tagline', 'welcomeMsg', 'bankName', 'bankHolder', 'bankNo', 'walletName', 'walletNo', 'promptpayId'];
     function showImages() {
       $('brandIcon').innerHTML = config.avatarUrl ? `<img src="${esc(config.avatarUrl)}" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;">` : '🌸';
       ['headerAvatar', 'welcomeMascot'].forEach((id) => {
@@ -2507,6 +2549,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         $('mpPrice').textContent = '฿' + p.price;
         $('payStep1').classList.add('hidden');
         $('payStep').classList.remove('hidden');
+        showPromptPay(p.price);
       });
       $('payBackBtn').addEventListener('click', () => { $('payStep').classList.add('hidden'); $('payStep1').classList.remove('hidden'); });
       $('mpCopyBtn').addEventListener('click', () => { try { navigator.clipboard.writeText(config.walletNo || ''); showToast('คัดลอกเบอร์วอลเล็ตแล้ว'); } catch (e) {} });
