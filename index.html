@@ -745,16 +745,18 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     .fl-head { display:flex; align-items:center; gap:10px; margin:2px 0 10px; font-size:15px; }
     .fl-pill { background: linear-gradient(90deg,#d6336c,#f08c00); color:#fff; font-weight:800; padding:8px 16px; border-radius:999px; letter-spacing:.5px; box-shadow:0 6px 16px rgba(214,51,108,.28); }
     .fl-row { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
-    .fl-card { flex:0 0 82%; max-width:340px; scroll-snap-align:start; text-align:left; background:#fff; border:2px solid #e0452f; border-radius:20px; padding:12px; position:relative; cursor:pointer; font:inherit; color:#2a1210; box-shadow:0 8px 22px rgba(0,0,0,.14); }
+    .fl-card { flex:0 0 78%; max-width:330px; scroll-snap-align:start; text-align:left; background:#fff; border:2px solid #e0452f; border-radius:20px; padding:12px; position:relative; cursor:pointer; font:inherit; color:#2a1210; box-shadow:0 8px 22px rgba(0,0,0,.14); }
     .fl-top { display:flex; gap:12px; align-items:center; }
-    .fl-img { width:76px; height:76px; border-radius:16px; background:#fff3ef; border:1.5px solid #f3c9c0; display:flex; align-items:center; justify-content:center; font-size:34px; overflow:hidden; flex:0 0 76px; }
+    .fl-img { width:84px; height:84px; border-radius:18px; background:#fff3ef; border:1.5px solid #f3c9c0; display:flex; align-items:center; justify-content:center; font-size:38px; overflow:hidden; }
     .fl-img img { width:100%; height:100%; object-fit:contain; }
     .fl-info { min-width:0; flex:1; }
     .fl-t { font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .fl-g { font-size:12.5px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .fl-btn { padding:10px 16px; border-radius:999px; font-size:14px; white-space:nowrap; }
+    .fl-img.big{}
     .fl-pr { font-size:24px; font-weight:800; color:#c2255c; margin-top:2px; }
     .fl-pr s { font-size:13px; font-weight:400; color:#888; margin-left:6px; }
-    .fl-off { position:absolute; top:8px; right:10px; background:#ffe066; color:#7a1f12; font-weight:800; font-size:13px; padding:3px 9px; border-radius:10px; }
+    .fl-off { position:absolute; top:10px; right:10px; background:#ffe066; color:#7a1f12; font-weight:800; font-size:13px; padding:3px 9px; border-radius:10px; }
     .fl-bot { margin-top:10px; background:#fdecea; border-radius:12px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:#b3261e; gap:6px; }
     .fl-cd { display:flex; align-items:center; gap:3px; }
     .fl-cd i { font-style:normal; background:#1b1b2b; color:#fff; border-radius:8px; padding:4px 6px; font-size:13px; min-width:20px; text-align:center; white-space:nowrap; }
@@ -1485,24 +1487,34 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const box = $('flashBox'); if (!box) return;
       const hide = () => { box.classList.add('hidden'); box.innerHTML = ''; };
       if (!flashOn() || activeCat !== 'all' || (config.shopOpen === false && !isAdminPage)) return hide();
-      const items = config.flash.items.map((it) => {
-        const g = games.find((x) => x.name === it.game); if (!g) return null;
-        const src = g.packages.find((p) => p.id === (it.src || it.id)) || g.packages.find((p) => p.label === it.label); if (!src) return null;
-        const fg = { ...g, id: g.id + '::flash::' + it.id, packages: [{ ...src, id: it.id, price: it.sale }] };
-        return { it, g, fg, p: fg.packages[0], src };
-      }).filter(Boolean);
-      window.__flashGames = items.map((x) => x.fg);
-      if (!items.length) return hide();
+      const groups = [];
+      config.flash.items.forEach((it) => {
+        const g = games.find((x) => x.name === it.game); if (!g) return;
+        const src = g.packages.find((p) => p.id === (it.src || it.id)) || g.packages.find((p) => p.label === it.label); if (!src) return;
+        let gr = groups.find((x) => x.g === g); if (!gr) groups.push(gr = { g, rows: [] });
+        gr.rows.push({ it, src, pack: { ...src, id: it.id, price: it.sale } });
+      });
+      groups.forEach((gr) => {
+        gr.rows.sort((a, b) => a.it.sale - b.it.sale);
+        gr.fg = { ...gr.g, id: gr.g.id + '::flash', packages: gr.rows.map((r) => r.pack) };
+      });
+      window.__flashGames = groups.map((x) => x.fg);
+      if (!groups.length) return hide();
       box.classList.remove('hidden');
-      box.innerHTML = `<div class="fl-head"><span class="fl-pill">⚡ FLASH SALE</span><span><b>${items.length}</b> รายการ</span></div><div class="fl-row">` + items.map(({ it, g, fg, p, src }) => {
-        const im = [(config.flashImgs || {})[g.name], g.cover, g.icon, src.icon].find(isImgUrl);
-        const off = it.orig > p.price ? Math.round((1 - p.price / it.orig) * 100) : 0;
-        return `<button type="button" class="fl-card" data-g="${esc(fg.id)}" data-i="0">
-          <span class="fl-off">SALE${off ? ' -' + off + '%' : ''}</span>
-          <div class="fl-top"><div class="fl-img">${im ? `<img src="${esc(im)}" alt="">` : '🎮'}</div>
-          <div class="fl-info"><div class="fl-t">${esc(p.label)}</div><div class="fl-g">${esc(g.name)}</div>
-          <div class="fl-pr">฿${p.price}${it.orig > p.price ? `<s>฿${it.orig}</s>` : ''}</div></div></div>
-          <div class="fl-bot"><span>🔥 สิ้นสุดภายใน</span><span class="fl-cd">${flashCd(config.flash.end - Date.now())}</span></div></button>`;
+      box.innerHTML = `<div class="fl-head"><span class="fl-pill">⚡ FLASH SALE</span><span><b>${groups.length}</b> เกม</span></div><div class="fl-row">` + groups.map((gr) => {
+        const { g, fg } = gr, first = gr.rows[0];
+        const im = [(config.flashImgs || {})[g.name], g.cover, g.icon].find(isImgUrl);
+        const off = Math.max(...gr.rows.map((r) => (r.it.orig > r.it.sale ? Math.round((1 - r.it.sale / r.it.orig) * 100) : 0)));
+        return `<div class="fl-card" role="button" tabindex="0" data-g="${esc(fg.id)}" data-i="0">
+          <span class="fl-off">SALE${off ? ' ลดสูงสุด -' + off + '%' : ''}</span>
+          <div class="fl-img">${im ? `<img src="${esc(im)}" alt="">` : '🎮'}</div>
+          <div class="fl-t" style="margin-top:8px;font-size:19px;">${esc(g.name)}</div>
+          <div class="fl-g">${gr.rows.length} แพ็กลดราคา</div>
+          <div style="border-top:1.5px dashed #e0452f;margin:10px 0 8px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
+            <div><div class="fl-g">เริ่มต้น</div><div class="fl-pr">฿${first.it.sale}${first.it.orig > first.it.sale ? `<s>฿${first.it.orig}</s>` : ''}</div></div>
+            <span class="btn-primary fl-btn">เลือกแพ็กเกจ ♡</span></div>
+          <div class="fl-bot"><span>🔥 สิ้นสุดภายใน</span><span class="fl-cd">${flashCd(config.flash.end - Date.now())}</span></div></div>`;
       }).join('') + '</div>';
       if (!flashTimer) flashTimer = setInterval(() => {
         if (!flashOn()) { renderFlash(); return; }
