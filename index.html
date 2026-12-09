@@ -1533,11 +1533,9 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       const p = config.promo || {};
       const img = p.img === '' ? '' : (p.img || 'popup.jpg');
       if (isAdminPage || p.on === false || !img) return;
-      try { if (sessionStorage.getItem('promoSeen') === img) return; } catch (e) {}
       $('promoImg').src = img;
       $('promoGo').textContent = flashOn() ? 'ดูโปรเลย ⚡' : 'เข้าร้านเลย ♡';
       $('promoModal').classList.remove('hidden');
-      try { sessionStorage.setItem('promoSeen', img); } catch (e) {}
     }
     document.addEventListener('click', (e) => {
       if (e.target.id === 'promoX' || e.target.id === 'promoModal') $('promoModal').classList.add('hidden');
