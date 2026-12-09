@@ -1476,7 +1476,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
 
     // ===== Flash Sale + ป๊อปอัปโปรเปิดร้าน =====
-    const flashOn = () => { const f = config.flash; return !!(f && f.on && f.end > Date.now() && (f.items || []).length); };
+    const flashOn = () => { const f = config.flash; return !!(f && f.on && !f.paused && (f.start || 0) <= Date.now() && f.end > Date.now() && (f.items || []).length); };
+    const flFmt = (ms) => new Date(ms).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
     const isImgUrl = (u) => /^(https?:|data:)/.test(u || '');
     function flashCd(ms) {
       const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, z = (n) => String(n).padStart(2, '0');
@@ -1516,11 +1517,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
             <span class="btn-primary fl-btn">เลือกแพ็กเกจ ♡</span></div>
           <div class="fl-bot"><span>🔥 สิ้นสุดภายใน</span><span class="fl-cd">${flashCd(config.flash.end - Date.now())}</span></div></div>`;
       }).join('') + '</div>';
-      if (!flashTimer) flashTimer = setInterval(() => {
-        if (!flashOn()) { renderFlash(); return; }
-        document.querySelectorAll('.fl-cd').forEach((el) => { el.innerHTML = flashCd(config.flash.end - Date.now()); });
-      }, 1000);
     }
+    let __flashState = null;
+    setInterval(() => {
+      const on = flashOn();
+      if (on !== __flashState) { __flashState = on; try { renderFlash(); } catch (e) {} return; }
+      if (on) document.querySelectorAll('.fl-cd').forEach((el) => { el.innerHTML = flashCd(config.flash.end - Date.now()); });
+    }, 1000);
     document.addEventListener('click', (e) => {
       const c = e.target.closest && e.target.closest('.fl-card');
       if (c) openOrderModal(c.dataset.g, +c.dataset.i);
@@ -1588,10 +1591,14 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         });
       };
       if (f.on) {
-        const left = Math.max(0, f.end - Date.now()), d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
-        box.innerHTML = `<div class="info-box" style="margin-top:8px;background:#e8f7ec;">🟢 โปรกำลังทำงาน เหลือ ${d} วัน ${h} ชม.</div>` +
+        const now = Date.now(), start = f.start || 0;
+        const status = f.paused ? `<div class="info-box" style="margin-top:8px;background:#fff3cd;">⏸ ปิดโปรชั่วคราว (ลูกค้าไม่เห็น) • กำหนดสิ้นสุด ${flFmt(f.end)}</div>`
+          : start > now ? `<div class="info-box" style="margin-top:8px;background:#e7f1ff;">🕒 ตั้งเวลาไว้ เริ่ม ${flFmt(start)} • สิ้นสุด ${flFmt(f.end)}</div>`
+          : `<div class="info-box" style="margin-top:8px;background:#e8f7ec;">🟢 โปรกำลังทำงาน สิ้นสุด ${flFmt(f.end)}</div>`;
+        box.innerHTML = status +
           f.items.map((it) => `<div style="display:flex;justify-content:space-between;margin:4px 0;font-size:13px;"><span>${esc(it.game)} • ${esc(it.label)}</span><b>฿${it.orig} → ฿${it.sale}</b></div>`).join('') +
-          `<button type="button" id="fl_end" class="btn-primary" style="margin-top:8px;">■ จบโปร</button>` + promoFields;
+          `<button type="button" id="fl_pause" class="btn-soft" style="margin-top:8px;">${f.paused ? '▶ เปิดโปรต่อ' : '⏸ ปิดโปรชั่วคราว'}</button> <button type="button" id="fl_end" class="btn-primary" style="margin-top:8px;">■ จบโปร</button>` + promoFields;
+        $('fl_pause').addEventListener('click', async () => { try { await saveSettings({ flash: { ...f, paused: !f.paused } }); renderFlash(); renderFlashAdmin(); showToast(f.paused ? 'เปิดโปรต่อแล้วครับ' : 'ปิดโปรชั่วคราวแล้วครับ'); } catch (e) { fail(e); } });
         $('fl_end').addEventListener('click', async () => { if (!confirm('จบโปรใช่ไหมครับ')) return; try { await flEnd(false); } catch (e) { fail(e); } });
         bindPromo();
         return;
@@ -1604,9 +1611,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
         <input id="fl_price" type="number" inputmode="numeric" class="field-input" placeholder="ราคาโปร (บาท)" style="margin-top:6px;">
         <button type="button" id="fl_add" class="btn-soft" style="margin-top:6px;">+ เพิ่มเข้าโปร</button>
         <div style="margin-top:8px;">${items.length ? items.map((it, k) => { const r = admRows.find((x) => x.id === it.id); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin:4px 0;font-size:13px;"><span>${esc(it.game)} • ${esc(it.label)} (฿${r ? r.price : '?'} → <b>฿${it.sale}</b>)</span><button type="button" class="btn-soft fl-del" data-k="${k}">ลบ</button></div>`; }).join('') : '<small>ยังไม่มีแพ็กในโปร</small>'}</div>
-        <label style="display:block;margin-top:8px;font-size:12.5px;">ระยะเวลาโปร (วัน)<input id="fl_days" type="number" inputmode="numeric" class="field-input" value="5"></label>
+        <label style="display:block;margin-top:8px;font-size:12.5px;">เวลาเริ่มโปร (เว้นว่าง = เริ่มทันที)<input id="fl_from" type="datetime-local" class="field-input"></label>
+        <label style="display:block;margin-top:8px;font-size:12.5px;">ระยะเวลาโปร (วัน)<input id="fl_days" type="number" inputmode="decimal" class="field-input" value="5"></label>
         ${promoFields}
-        <button type="button" id="fl_start" class="btn-primary" style="margin-top:10px;width:100%;" ${items.length ? '' : 'disabled'}>▶ เริ่มโปร</button>`;
+        <button type="button" id="fl_start" class="btn-primary" style="margin-top:10px;width:100%;" ${items.length ? '' : 'disabled'}>▶ เริ่ม / ตั้งเวลาโปร</button>`;
       $('fl_game').addEventListener('change', () => {
         const g = $('fl_game').value;
         $('fl_pack').replaceChildren(new Option('— เลือกแพ็ก —', ''), ...admRows.filter((r) => r.active && r.game === g).map((r) => new Option(`${r.label} (฿${r.price})`, r.id)));
@@ -1624,9 +1632,11 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       bindPromo();
       $('fl_start').addEventListener('click', async () => {
         const days = parseFloat($('fl_days').value) || 5;
+        const startAt = $('fl_from').value ? new Date($('fl_from').value).getTime() : Date.now();
+        if (!(startAt > 0)) return showToast('เวลาเริ่มไม่ถูกต้องครับ', true);
         const full = items.map((it) => ({ ...it, orig: (admRows.find((x) => x.id === it.id) || {}).price })).filter((it) => it.orig > it.sale);
         if (!full.length) return showToast('ไม่มีแพ็กที่ราคาโปรต่ำกว่าราคาปัจจุบันครับ', true);
-        if (!confirm(`เริ่มโปร ${days} วัน (${full.length} แพ็ก) ใช่ไหมครับ ราคาปกติในร้านจะไม่เปลี่ยน ลูกค้าได้ราคาโปรเฉพาะที่กดจากช่อง Flash Sale`)) return;
+        if (!confirm(`${$('fl_from').value ? 'ตั้งเวลาเริ่มโปร ' + flFmt(startAt) : 'เริ่มโปรทันที'} นาน ${days} วัน (${full.length} แพ็ก) ใช่ไหมครับ ราคาปกติในร้านจะไม่เปลี่ยน ลูกค้าได้ราคาโปรเฉพาะที่กดจากช่อง Flash Sale`)) return;
         try {
           const made = [];
           for (const it of full) {
@@ -1634,8 +1644,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
             const row = must(await db.from('packages').insert({ game: it.game, label: it.label, price: it.sale, cat: r.cat || 'game', grp: '__flash', active: true }).select().single());
             made.push({ ...it, src: it.id, id: row.id });
           }
-          await saveSettings({ flash: { on: true, end: Date.now() + days * 86400000, items: made }, promo: { ...pr, on: $('fl_popon').checked } });
-          await loadAdminPackages(); await loadGames(); showToast('เริ่มโปรแล้วครับ ⚡');
+          await saveSettings({ flash: { on: true, start: startAt, end: startAt + days * 86400000, items: made }, promo: { ...pr, on: $('fl_popon').checked } });
+          await loadAdminPackages(); await loadGames(); showToast($('fl_from').value ? 'ตั้งเวลาโปรแล้วครับ 🕒' : 'เริ่มโปรแล้วครับ ⚡');
         } catch (e) { fail(e); }
       });
     }
