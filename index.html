@@ -1730,6 +1730,7 @@ body.cust span.status-ready:not([style])::before{content:'✦  ✧  ✦';positio
       await loadAdminPackages(); await loadGames();
       showToast(auto ? 'โปรหมดเวลาแล้ว ปิดโปรให้เรียบร้อยครับ' : 'จบโปรเรียบร้อยครับ');
     }
+    const flLocal = (ms) => new Date(ms - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     async function renderFlashAdmin() {
       const box = $('flashAdmin'); if (!box) return;
       let f = config.flash || {};
@@ -1770,8 +1771,20 @@ body.cust span.status-ready:not([style])::before{content:'✦  ✧  ✦';positio
           : `<div class="info-box" style="margin-top:8px;background:#e8f7ec;">🟢 โปรกำลังทำงาน สิ้นสุด ${flFmt(f.end)}</div>`;
         box.innerHTML = status +
           f.items.map((it) => `<div style="display:flex;justify-content:space-between;margin:4px 0;font-size:13px;"><span>${esc(it.game)} • ${esc(it.label)}</span><b>฿${it.orig} → ฿${it.sale}</b></div>`).join('') +
+          `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.04);"><strong style="font-size:13px;">🕒 ตั้งเวลาเอง</strong>${start > now ? `<label style="display:block;margin-top:6px;font-size:12.5px;">เวลาเริ่มโปร<input id="fl_startat" type="datetime-local" class="field-input" value="${flLocal(start)}"></label>` : ''}<label style="display:block;margin-top:6px;font-size:12.5px;">เวลาสิ้นสุดโปร<input id="fl_endat" type="datetime-local" class="field-input" value="${flLocal(f.end)}"></label><button type="button" id="fl_settime" class="btn-soft" style="margin-top:6px;">บันทึกเวลา</button></div>` +
           `<button type="button" id="fl_pause" class="btn-soft" style="margin-top:8px;">${f.paused ? '▶ เปิดโปรต่อ' : '⏸ ปิดโปรชั่วคราว'}</button> <button type="button" id="fl_end" class="btn-primary" style="margin-top:8px;">■ จบโปร</button>` + promoFields;
         $('fl_pause').addEventListener('click', async () => { try { await saveSettings({ flash: { ...f, paused: !f.paused } }); renderFlash(); renderFlashAdmin(); showToast(f.paused ? 'เปิดโปรต่อแล้วครับ' : 'ปิดโปรชั่วคราวแล้วครับ'); } catch (e) { fail(e); } });
+        $('fl_settime').addEventListener('click', async () => {
+          try {
+            const nEnd = new Date($('fl_endat').value).getTime();
+            const nStart = $('fl_startat') && $('fl_startat').value ? new Date($('fl_startat').value).getTime() : (f.start || 0);
+            if (!nEnd || isNaN(nEnd)) return showToast('เลือกเวลาสิ้นสุดก่อนครับ', true);
+            if (nStart && nEnd <= nStart) return showToast('เวลาสิ้นสุดต้องหลังเวลาเริ่มครับ', true);
+            if (nEnd <= Date.now()) { if (!confirm('เวลานี้ผ่านมาแล้ว โปรจะจบทันที ตกลงไหมครับ')) return; await flEnd(false); return; }
+            await saveSettings({ flash: { ...f, end: nEnd, start: nStart } });
+            renderFlash(); renderFlashAdmin(); showToast('บันทึกเวลาแล้วครับ');
+          } catch (e) { fail(e); }
+        });
         $('fl_end').addEventListener('click', async () => { if (!confirm('จบโปรใช่ไหมครับ')) return; try { await flEnd(false); } catch (e) { fail(e); } });
         bindPromo();
         return;
