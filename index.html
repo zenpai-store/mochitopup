@@ -898,15 +898,15 @@ body.has-bnav{padding-bottom:96px}
 .hero-card{display:none!important}
 .topbar{position:sticky!important;top:8px;z-index:55;display:flex!important;align-items:center;justify-content:space-between;padding:6px 12px!important}
 .tb-logo{display:block;line-height:0}.tb-logo img{height:58px;width:auto}
-body.dark-kuromi .tb-logo img{filter:invert(1)}
+body.dark-kuromi .tb-logo img{content:url(logo-wide3-w.png)}
 .tb-menu{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid #fff;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);overflow:hidden}
 .tb-menu img{width:100%;height:100%;object-fit:cover;display:block}
 .menu-panel{position:absolute;right:10px;top:calc(100% + 8px);min-width:230px;padding:14px;border-radius:18px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(0,0,0,.18)}
 body.dark-kuromi .menu-panel{background:rgba(30,35,44,.9);border-color:rgba(255,255,255,.1)}
-.tb-menu:has(img[src$="fox2.png"]){background:transparent;border-color:transparent;box-shadow:none}
-img[src$="fox2.png"]{background:transparent!important;object-fit:contain;padding:2px}
-.rv-av[src$="fox2.png"],.tk-av[src$="fox2.png"],.acc-av[src$="fox2.png"]{border-color:transparent;box-shadow:none}
-body.dark-kuromi img[src$="fox2.png"]{filter:invert(1)}
+.tb-menu:has(img[src$="fox3.png"]){background:transparent;border-color:transparent;box-shadow:none}
+img[src$="fox3.png"]{background:transparent!important;object-fit:contain;padding:2px}
+.rv-av[src$="fox3.png"],.tk-av[src$="fox3.png"],.acc-av[src$="fox3.png"]{border-color:transparent;box-shadow:none}
+body.dark-kuromi img[src$="fox3.png"]{content:url(fox3-w.png)}
 </style>
 <style>
 .acc-card{padding:20px 16px;margin-bottom:14px}
@@ -960,9 +960,9 @@ body.cust .tab-btn.active::after,body.cust .cat-pill.active::after{content:'';po
 body.cust .tab-btn.active::before,body.cust .cat-pill.active::before{content:'✦   ✧   ✦';position:absolute;left:0;right:0;top:1px;text-align:center;font-size:10px;line-height:1;color:#fff;text-shadow:0 0 6px #fff;opacity:0;animation:twinkle 2.4s ease-out infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){body.cust .btn-primary,body.cust .btn-primary *{animation:none!important}}
 </style>
-<link rel="icon" type="image/png" href="fav-light.png?v=2">
-<link rel="icon" type="image/png" href="fav-dark.png?v=2" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="fav-light.png?v=3">
+<link rel="icon" type="image/png" href="fav-dark.png?v=3" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta property="og:image" content="https://zenpai-store.github.io/mochitopup/apple-touch-icon.png">
 <style id="perf">
 .panel-card,.game-card,.hero-card,.info-box,.slip-chat-box,.trust-item,.btn-soft,.tab-btn:not(.active),.glass,.rv-card,.tk-card,#tickerBox,body.cust .btn-primary,body.cust .tab-btn.active,body.cust .cat-pill.active,body.cust .pick-game-btn,body.cust .fl-btn,body.cust span.status-ready:not([style]){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1030,9 +1030,9 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
   <div id="mainApp" class="container hidden">
     <!-- แถบควบคุมด้านบน -->
     <header class="topbar">
-      <a class="tb-logo" href="./" aria-label="ZENPAI STORE"><img src="logo-wide2.png" alt="ZENPAI STORE"></a>
+      <a class="tb-logo" href="./" aria-label="ZENPAI STORE"><img src="logo-wide3.png" alt="ZENPAI STORE"></a>
       <span id="topBarStoreName" class="hidden"></span><span id="brandIcon" class="hidden"></span>
-      <button id="menuBtn" type="button" class="tb-menu" aria-label="เมนู"><img id="tbAvatar" src="fox2.png" alt=""></button>
+      <button id="menuBtn" type="button" class="tb-menu" aria-label="เมนู"><img id="tbAvatar" src="fox3.png" alt=""></button>
       <div id="menuPanel" class="menu-panel hidden">
         <div id="acctInfo" style="font-size:12.5px;opacity:.85;margin-bottom:10px;"></div>
         <div class="topbar-actions" style="display:flex;flex-direction:column;gap:8px;">
@@ -2911,7 +2911,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
       setTimeout(poll, 5000);
     }
 
-    const LOGO_URL = 'fox2.png';
+    const LOGO_URL = 'fox3.png';
     const timeAgo = (t) => { const s = Math.max(1, Math.floor((Date.now() - new Date(t).getTime()) / 1000)); if (s < 60) return 'เมื่อสักครู่'; const m = Math.floor(s / 60); if (m < 60) return m + ' นาทีที่แล้ว'; const h = Math.floor(m / 60); if (h < 24) return h + ' ชั่วโมงที่แล้ว'; return Math.floor(h / 24) + ' วันที่แล้ว'; };
     let tkRows = [], tkI = 0;
     function renderTicker() {
