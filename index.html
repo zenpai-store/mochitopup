@@ -1958,7 +1958,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
     }));
     async function showPromptPay(amount) {
       const box = $('ppBox'); if (!box) return;
-      const id = String(config.promptpayId || '').replace(/\D/g, '');
+      const id = String(window.__ppId || config.promptpayId || '').replace(/\D/g, '');
       if (![10, 13, 15].includes(id.length) || !(Number(amount) > 0)) { box.classList.add('hidden'); return; }
       try { await loadQrLib(); } catch (e) { box.classList.add('hidden'); return; }
       const el = $('ppQr'); el.innerHTML = '';
@@ -2786,7 +2786,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
         const o = $('cfOrig'); if (orig > Number(p.price)) { o.textContent = '฿' + orig.toFixed(2); o.classList.remove('hidden'); } else o.classList.add('hidden');
         const ms = [];
         if (ppOk()) ms.push({ k: 'qr', ic: 'PromptPay', t: 'QR พร้อมเพย์', s: 'สแกนผ่านแอปธนาคาร' });
-        if (config.walletNo || !ms.length) ms.push({ k: 'wallet', ic: 'True', t: 'TrueMoney Wallet', s: 'โอนเข้าวอลเล็ตตามยอด' });
+        if (config.walletNo || config.walletPpId || !ms.length) ms.push({ k: 'wallet', ic: 'True', t: 'TrueMoney Wallet', s: 'โอนเข้าวอลเล็ตตามยอด' });
         if (!ms.some((m) => m.k === cfMethod)) cfMethod = ms[0].k;
         const box = $('cfMethods'); box.innerHTML = '';
         const upd = () => { const m = ms.find((x) => x.k === cfMethod); $('cfPay').textContent = 'ชำระ ฿' + Number(p.price).toFixed(2) + ' ผ่าน ' + m.t; box.querySelectorAll('.cf-m').forEach((el) => el.classList.toggle('on', el.dataset.k === cfMethod)); };
@@ -2803,6 +2803,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
       $('cfPay').addEventListener('click', () => {
         $('confirmStep').classList.add('hidden');
         $('payStep').classList.remove('m-qr', 'm-wallet'); $('payStep').classList.add(cfMethod === 'qr' ? 'm-qr' : 'm-wallet');
+        window.__ppId = (cfMethod === 'wallet' && config.walletPpId) ? config.walletPpId : '';
         window.__cf = true; $('payNowBtn').click();
       });
     }
