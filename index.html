@@ -935,6 +935,7 @@ body.dark-kuromi .menu-panel{background:rgba(30,35,44,.9);border-color:rgba(255,
         <div class="topbar-actions" style="display:flex;flex-direction:column;gap:8px;">
           <button id="soundBtn" type="button" class="btn-soft">🔊 เสียง</button>
           <button id="themeBtn" type="button" class="btn-soft">🌙 โหมดมืด</button>
+          <button id="avBtn" type="button" class="btn-soft hidden">🖼️ เปลี่ยนรูปโปรไฟล์</button><input id="avFile" type="file" accept="image/*" class="hidden">
           <button id="acctBtn" type="button" class="btn-soft">👤 เข้าสู่ระบบ / สมัคร</button>
         </div>
       </div>
@@ -1503,7 +1504,6 @@ body.dark-kuromi .menu-panel{background:rgba(30,35,44,.9);border-color:rgba(255,
       const g = __findGame(gameId);
       if (!g) return;
       if (config.shopOpen === false && !isAdminPage) { showToast('ร้านยังไม่เปิดครับ'); return; }
-      if (isGuest && !isAdminPage) { showToast('กรุณาเข้าสู่ระบบก่อนเติมเกมนะครับ'); window.__openAuth && window.__openAuth('login'); return; }
       if ((config.closedGames || []).includes(g.name)) { showToast('เกมนี้ปิดรับเติมชั่วคราวนะครับ'); return; }
       selectedGame = g;
       selectedPkgIdx = Number(pkgIdx) || 0;
@@ -2618,6 +2618,7 @@ body.dark-kuromi .menu-panel{background:rgba(30,35,44,.9);border-color:rgba(255,
         const p = selectedGame && selectedGame.packages[selectedPkgIdx];
         if (!p) return showToast('เลือกแพ็กเกจก่อนนะครับ', true);
         if (!uid) return showToast(`กรอก ${idWord(selectedGame.name)} ก่อนนะครับ`, true);
+        if (isGuest && !isAdminPage) { showToast('เข้าสู่ระบบก่อนถึงจะสั่งซื้อได้ครับ'); window.__openAuth && window.__openAuth('login'); return; }
         if (!refLookup().ok) return showToast('โค้ดไม่ถูกต้อง กรุณาตรวจสอบหรือเว้นว่างครับ', true);
         $('mpGame').textContent = selectedGame.name;
         $('mpUid').textContent = `${idWord(selectedGame.name)} ${uid}`;
@@ -2758,7 +2759,27 @@ body.dark-kuromi .menu-panel{background:rgba(30,35,44,.9);border-color:rgba(255,
     }
     function initHeaderMenu() {
       const b = $('menuBtn'), p = $('menuPanel'); if (!b || !p) return;
-      const av = async () => { try { const u = (await db.auth.getSession()).data.session.user; const m = u.user_metadata || {}; $('tbAvatar').src = m.avatar_url || m.picture || LOGO_URL; } catch (e) {} };
+      const avShow = () => { const ab = $('avBtn'); if (ab) ab.classList.toggle('hidden', isGuest); };
+      if ($('avBtn')) {
+        $('avBtn').addEventListener('click', () => $('avFile').click());
+        $('avFile').addEventListener('change', async (e) => {
+          const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+          try {
+            showToast('กำลังอัปโหลดรูป...');
+            const bmp = await createImageBitmap(f); const s = Math.min(bmp.width, bmp.height);
+            const c = document.createElement('canvas'); c.width = c.height = 256;
+            c.getContext('2d').drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, 256, 256);
+            const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.88));
+            const u = (await db.auth.getSession()).data.session.user;
+            const path = 'avatars/' + u.id + '/' + Date.now() + '.jpg';
+            must(await db.storage.from('shop').upload(path, blob, { contentType: 'image/jpeg' }));
+            const url = db.storage.from('shop').getPublicUrl(path).data.publicUrl;
+            must(await db.auth.updateUser({ data: { avatar_url: url } }));
+            $('tbAvatar').src = url; showToast('เปลี่ยนรูปโปรไฟล์แล้วครับ');
+          } catch (err) { showToast('เปลี่ยนรูปไม่สำเร็จ: ' + (err.message || err), true); }
+        });
+      }
+      const av = async () => { avShow(); try { const u = (await db.auth.getSession()).data.session.user; const m = u.user_metadata || {}; $('tbAvatar').src = m.avatar_url || m.picture || LOGO_URL; } catch (e) {} };
       b.addEventListener('click', (e) => { e.stopPropagation(); p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) av(); });
       document.addEventListener('click', (e) => { if (!p.contains(e.target) && e.target !== b) p.classList.add('hidden'); });
       av();
@@ -2780,7 +2801,7 @@ body.dark-kuromi .menu-panel{background:rgba(30,35,44,.9);border-color:rgba(255,
     function renderSocial() {
       const row = $('socialRow'); if (!row) return;
       const on = Array.isArray(config.oauth) ? config.oauth : [];
-      const defs = { google: ['G', 'linear-gradient(135deg,#ea4335,#fbbc05)'], facebook: ['f', '#1877f2'] };
+      const defs = { google: ['G', 'linear-gradient(135deg,#ea4335,#fbbc05)'], facebook: ['f', '#1877f2'], discord: ['D', '#5865f2'] };
       const list = on.filter((p) => defs[p]);
       row.classList.toggle('hidden', !list.length);
       row.innerHTML = list.map((p) => `<button type="button" data-p="${p}" title="${p}" style="background:${defs[p][1]};">${defs[p][0]}</button>`).join('');
