@@ -854,7 +854,34 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 .main-tabs .tab-btn{grid-column:span 2!important;padding-left:6px!important;padding-right:6px!important;font-size:13px!important}
 .main-tabs .tab-btn[data-tab="reviews"],.main-tabs .tab-btn[data-tab="orders"]{grid-column:span 3!important}
 @media (min-width:640px){.main-tabs{grid-template-columns:repeat(5,1fr)!important}.main-tabs .tab-btn,.main-tabs .tab-btn[data-tab="reviews"],.main-tabs .tab-btn[data-tab="orders"]{grid-column:span 1!important}}
-</style></head>
+</style><style>
+body:not(.dark-kuromi){background-image:radial-gradient(900px 520px at 8% -4%,rgba(255,120,110,.20),transparent 60%),radial-gradient(800px 520px at 100% 18%,rgba(255,196,120,.24),transparent 60%),radial-gradient(760px 620px at 0% 82%,rgba(140,165,255,.18),transparent 60%)!important;background-attachment:fixed!important}
+.glass,.rv-card,.tk-card,.bnav{background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 28px rgba(110,40,40,.10)}
+body.dark-kuromi .glass,body.dark-kuromi .rv-card,body.dark-kuromi .tk-card,body.dark-kuromi .bnav{background:rgba(40,46,56,.55)!important;border:1px solid rgba(255,255,255,.10)!important}
+#tickerBox{margin:0 0 14px;padding:10px 10px 12px;border-radius:22px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.dark-kuromi #tickerBox{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+.tk-head{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:13px}
+.tk-head b{color:var(--accent-dark,#7a1a10)}.tk-head small{opacity:.65}
+.tk-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:tkp 1.8s infinite}
+@keyframes tkp{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.tk-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tk-track::-webkit-scrollbar{display:none}
+.tk-card{flex:0 0 88%;scroll-snap-align:center;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;min-width:0}
+.tk-av{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.tk-mid{flex:1;min-width:0;line-height:1.35}.tk-mid b{color:var(--accent-dark,#7a1a10)}
+.tk-mid div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk-mid .tk-sub{font-size:13px;opacity:.75}
+.tk-end{text-align:right;flex:none}.tk-price{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(122,26,16,.10);color:var(--accent-dark,#7a1a10);font-weight:800}
+.tk-end small{display:block;font-size:11.5px;opacity:.65;margin-top:3px}
+.rv-card{border-radius:18px!important}.rv-row{display:flex;gap:12px;align-items:flex-start}.rv-main{flex:1;min-width:0}
+.rv-av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#fff}
+.bnav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;border-radius:24px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px;max-width:560px;margin:0 auto}
+.bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font:inherit;font-size:11.5px;color:inherit;opacity:.6;cursor:pointer;border-radius:16px}
+.bnav button svg{width:22px;height:22px}.bnav button.on{opacity:1;color:var(--accent-dark,#7a1a10);font-weight:700}
+body.has-bnav{padding-bottom:96px}
+.social-row{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.social-row button{width:54px;height:54px;border-radius:16px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+</style>
+</head>
 <body>
 <style id="holdStyle">html{background:#222}body{visibility:hidden}</style><script>try{var __h=JSON.parse(localStorage.getItem("zp_hold")||"null");if(__h){var __s=document.createElement("style");__s.textContent="html{background-color:"+__h.c+";background-image:"+(__h.i&&__h.i!=="none"?__h.i:"none")+";background-size:cover;background-position:center}";document.head.appendChild(__s);}}catch(e){}window.__show=function(){var s=document.getElementById("holdStyle");if(s)s.remove();};setTimeout(window.__show,3500);</script>
   <!-- =====================================================================
@@ -901,7 +928,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 <input id="rsPass" type="password" class="field-input" placeholder="รหัสผ่านใหม่ (6 ตัวขึ้นไป)" autocomplete="new-password">
 <button id="rsDone" type="button" class="btn-primary" style="width:100%;margin-top:8px;">ตั้งรหัสผ่านใหม่</button></div>
 <button id="rsClose" type="button" class="btn-soft" style="width:100%;margin-top:8px;">ปิด</button></div></div>
-<div id="authModal" class="modal-backdrop hidden"><div class="modal-card" style="max-width:360px;"><h3 id="authTitle" style="margin:0 0 10px;">เข้าสู่ระบบ</h3><input id="authName" type="text" maxlength="30" class="field-input hidden" placeholder="ชื่อที่จะแสดง (เช่น น้องมินท์)" style="margin-bottom:8px;"><input id="authEmail" type="email" class="field-input" placeholder="อีเมล" autocomplete="email"><input id="authPass" type="password" class="field-input" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" autocomplete="current-password" style="margin-top:8px;"><button id="authSubmit" type="button" class="btn-primary" style="width:100%;margin-top:12px;">เข้าสู่ระบบ</button><div style="display:flex;gap:8px;margin-top:8px;"><button id="authSwitch" type="button" class="btn-soft" style="flex:1;">ยังไม่มีบัญชี? สมัครสมาชิก</button><div style="margin-top:8px;"><a id="authForgot" href="#" style="font-size:12.5px;">ลืมรหัสผ่าน?</a></div><button id="authClose" type="button" class="btn-soft">ปิด</button></div></div></div>
+<div id="authModal" class="modal-backdrop hidden"><div class="modal-card" style="max-width:360px;"><h3 id="authTitle" style="margin:0 0 10px;">เข้าสู่ระบบ</h3><input id="authName" type="text" maxlength="30" class="field-input hidden" placeholder="ชื่อที่จะแสดง (เช่น น้องมินท์)" style="margin-bottom:8px;"><input id="authEmail" type="email" class="field-input" placeholder="อีเมล" autocomplete="email"><input id="authPass" type="password" class="field-input" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" autocomplete="current-password" style="margin-top:8px;"><button id="authSubmit" type="button" class="btn-primary" style="width:100%;margin-top:12px;">เข้าสู่ระบบ</button><div id="socialRow" class="social-row hidden"></div><div style="display:flex;gap:8px;margin-top:8px;"><button id="authSwitch" type="button" class="btn-soft" style="flex:1;">ยังไม่มีบัญชี? สมัครสมาชิก</button><div style="margin-top:8px;"><a id="authForgot" href="#" style="font-size:12.5px;">ลืมรหัสผ่าน?</a></div><button id="authClose" type="button" class="btn-soft">ปิด</button></div></div></div>
 
     <!-- การ์ดโปรไฟล์ร้านและแบนเนอร์ -->
     <section class="hero-card">
@@ -1797,14 +1824,18 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     // ===== รีวิว: อีเมลเซนเซอร์ (โชว์ 2 ตัวแรก) =====
     const maskEmail = (em) => { em = String(em || ''); return em.length > 2 ? em.slice(0, 2) + '*'.repeat(em.length - 2) : ''; };
     async function insertReview(row) {
-      let mask = '';
-      try { mask = maskEmail(((await db.auth.getSession()).data.session || {}).user.email); } catch (e) {}
-      if (mask) {
-        const r = await db.from('reviews').insert({ ...row, email_mask: mask });
+      let mask = '', av = '';
+      try { const u = (await db.auth.getSession()).data.session.user; const m = u.user_metadata || {}; av = m.avatar_url || m.picture || ''; mask = maskEmail(u.email); } catch (e) {}
+      const tries = [{ ...row, ...(mask ? { email_mask: mask } : {}), ...(av ? { avatar_url: av } : {}) }];
+      if (av) tries.push({ ...row, ...(mask ? { email_mask: mask } : {}) });
+      tries.push(row);
+      let r;
+      for (const t of tries) {
+        r = await db.from('reviews').insert(t);
         if (!r.error) return r;
-        if (!/email_mask/i.test(String(r.error.message || ''))) return r;
+        if (!/email_mask|avatar_url/i.test(String(r.error.message || ''))) return r;
       }
-      return db.from('reviews').insert(row);
+      return r;
     }
 
     // จัดแพ็กเกจจากฐานข้อมูลเป็นการ์ดเกม โดยใช้หน้าตาเดิม
@@ -1996,6 +2027,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     }
 
     function switchTab(tabName) {
+      window.__bnSync && window.__bnSync(tabName);
       const shopLike = ['shop', 'line', 'app'].includes(tabName);
       const view = shopLike ? 'shop' : tabName;
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
@@ -2160,6 +2192,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       config = { ...config, ...((data[0] || {}).data || {}) };
       applyStore();
       renderFooter();
+      renderSocial();
       window.__show && window.__show();
     }
     async function shrink(file) {
@@ -2544,10 +2577,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
           showToast('ขอบคุณสำหรับรีวิวครับ'); await loadReviews();
         } catch (e) { fail(e); }
       }));
-      $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box"><div class="rv-top"><b>${esc(r.name)}</b><span class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(Math.max(0, 5 - r.stars))}</span></div>
+      $('reviewList').innerHTML = reviews.map((r) => `<div class="info-box rv-card"><div class="rv-row"><img class="rv-av" src="${esc(r.avatar_url || LOGO_URL)}" onerror="this.onerror=null;this.src=LOGO_URL" alt=""><div class="rv-main"><div class="rv-top"><b>${esc(r.name)}</b><span class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(Math.max(0, 5 - r.stars))}</span></div>
         ${r.email_mask ? `<div class="rv-meta" style="margin:0 0 2px;font-family:monospace;">${esc(r.email_mask)}</div>` : ''}
         <div class="rv-meta">เติม ${esc(r.game)} • ${esc(r.label)} • ${new Date(r.created_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })}</div>
-        ${r.body ? `<div class="rv-body">${esc(r.body)}</div>` : ''}
+        ${r.body ? `<div class="rv-body">${esc(r.body)}</div>` : ''}</div></div>
         ${isAdminPage ? `<button type="button" class="btn-soft rv-del" data-id="${r.id}" style="margin-left:8px;">ลบ</button>` : ''}</div>`).join('');
       $('reviewList').querySelectorAll('.rv-del').forEach((b) => b.addEventListener('click', async () => {
         if (!confirm('ลบรีวิวนี้?')) return;
@@ -2683,6 +2716,53 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       setTimeout(poll, 5000);
     }
 
+    const LOGO_URL = 'logo.jpg';
+    const timeAgo = (t) => { const s = Math.max(1, Math.floor((Date.now() - new Date(t).getTime()) / 1000)); if (s < 60) return 'เมื่อสักครู่'; const m = Math.floor(s / 60); if (m < 60) return m + ' นาทีที่แล้ว'; const h = Math.floor(m / 60); if (h < 24) return h + ' ชั่วโมงที่แล้ว'; return Math.floor(h / 24) + ' วันที่แล้ว'; };
+    let tkRows = [], tkI = 0;
+    function renderTicker() {
+      const box = $('tickerBox'); if (!box) return;
+      if (!tkRows.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      box.innerHTML = '<div class="tk-head"><span class="tk-dot"></span><b>⚡ เติมล่าสุด</b><small>อัปเดตแบบเรียลไทม์</small></div><div class="tk-track">' + tkRows.map((r) => `<div class="tk-card"><img class="tk-av" src="${esc(r.avatar || LOGO_URL)}" onerror="this.onerror=null;this.src=LOGO_URL" alt=""><div class="tk-mid"><div><b>${esc(r.mask || 'ลูกค้า')}</b> เติม</div><div class="tk-sub">${esc(r.game)} • ${esc(r.label)}</div></div><div class="tk-end"><span class="tk-price">฿${Number(r.price).toLocaleString('th-TH')}</span><small>${esc(timeAgo(r.at))}</small></div></div>`).join('') + '</div>';
+    }
+    async function loadTicker() {
+      try { const { data, error } = await db.rpc('recent_topups'); tkRows = (!error && Array.isArray(data)) ? data : []; } catch (e) { tkRows = []; }
+      renderTicker();
+    }
+    function initTicker() {
+      if (isAdminPage) return;
+      const shop = $('tab-shop'); if (!shop || $('tickerBox')) return;
+      const b = document.createElement('div'); b.id = 'tickerBox'; b.className = 'hidden';
+      const fb = $('flashBox'); if (fb && fb.parentNode === shop) shop.insertBefore(b, fb.nextSibling); else shop.insertBefore(b, shop.firstChild);
+      loadTicker(); setInterval(loadTicker, 30000);
+      setInterval(() => { const tr = b.querySelector('.tk-track'); if (!tr || tr.children.length < 2) return; tkI = (tkI + 1) % tr.children.length; tr.scrollTo({ left: tr.children[tkI].offsetLeft - tr.children[0].offsetLeft, behavior: 'smooth' }); }, 3800);
+    }
+    function initBottomNav() {
+      if (isAdminPage || $('bnav')) return;
+      const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+      const items = [['shop', 'หน้าแรก', ic('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>')], ['reviews', 'รีวิว', ic('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>')], ['orders', 'ออเดอร์', ic('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')], ['acct', 'บัญชี', ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')]];
+      const n = document.createElement('nav'); n.id = 'bnav'; n.className = 'bnav';
+      n.innerHTML = items.map(([k, t, svg]) => `<button type="button" data-k="${k}" class="${k === 'shop' ? 'on' : ''}">${svg}<span>${t}</span></button>`).join('');
+      document.body.appendChild(n); document.body.classList.add('has-bnav');
+      n.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.k === 'acct') { const a = $('acctBtn'); if (a) a.click(); return; }
+        switchTab(b.dataset.k); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      window.__bnSync = (t) => { const k = ['shop', 'line', 'app'].includes(t) ? 'shop' : t; n.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)); };
+    }
+    function renderSocial() {
+      const row = $('socialRow'); if (!row) return;
+      const on = Array.isArray(config.oauth) ? config.oauth : [];
+      const defs = { google: ['G', 'linear-gradient(135deg,#ea4335,#fbbc05)'], facebook: ['f', '#1877f2'] };
+      const list = on.filter((p) => defs[p]);
+      row.classList.toggle('hidden', !list.length);
+      row.innerHTML = list.map((p) => `<button type="button" data-p="${p}" title="${p}" style="background:${defs[p][1]};">${defs[p][0]}</button>`).join('');
+      row.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+        const r = await db.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: location.origin + location.pathname } });
+        if (r.error) showToast('เข้าสู่ระบบด้วยบัญชีนี้ไม่สำเร็จ: ' + r.error.message, true);
+      }));
+    }
     applyStore();
     bindUi();
     db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: isAdminPage ? 'mochi-admin' : 'mochi-customer' } });
@@ -2692,6 +2772,7 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
     });
     startData().catch(fail);
+    initTicker(); initBottomNav();
   </script>
 </body>
 </html>
