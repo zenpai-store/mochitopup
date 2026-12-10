@@ -855,9 +855,10 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
 .main-tabs .tab-btn[data-tab="reviews"],.main-tabs .tab-btn[data-tab="orders"]{grid-column:span 3!important}
 @media (min-width:640px){.main-tabs{grid-template-columns:repeat(5,1fr)!important}.main-tabs .tab-btn,.main-tabs .tab-btn[data-tab="reviews"],.main-tabs .tab-btn[data-tab="orders"]{grid-column:span 1!important}}
 </style><style>
-body:not(.dark-kuromi){background-image:radial-gradient(900px 520px at 8% -4%,rgba(255,120,110,.20),transparent 60%),radial-gradient(800px 520px at 100% 18%,rgba(255,196,120,.24),transparent 60%),radial-gradient(760px 620px at 0% 82%,rgba(140,165,255,.18),transparent 60%)!important;background-attachment:fixed!important}
-.glass,.rv-card,.tk-card,.bnav{background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 28px rgba(110,40,40,.10)}
-body.dark-kuromi .glass,body.dark-kuromi .rv-card,body.dark-kuromi .tk-card,body.dark-kuromi .bnav{background:rgba(40,46,56,.55)!important;border:1px solid rgba(255,255,255,.10)!important}
+body:not(.dark-kuromi){background-image:radial-gradient(900px 520px at 8% -4%,rgba(255,110,100,.34),transparent 60%),radial-gradient(800px 520px at 100% 18%,rgba(255,190,100,.38),transparent 60%),radial-gradient(760px 620px at 0% 82%,rgba(120,150,255,.32),transparent 60%)!important;background-attachment:fixed!important}
+.panel-card,.game-card,.topbar,.hero-card,.info-box,.slip-chat-box,.trust-item,.btn-soft,.tab-btn:not(.active),.glass,.rv-card,.tk-card,.bnav{background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 28px rgba(110,40,40,.10)}
+body.dark-kuromi :is(.panel-card,.game-card,.topbar,.hero-card,.info-box,.slip-chat-box,.trust-item,.btn-soft,.tab-btn:not(.active),.glass,.rv-card,.tk-card,.bnav){background:rgba(40,46,56,.55)!important;border:1px solid rgba(255,255,255,.10)!important}
+body:not(.dark-kuromi) .modal-card{background:rgba(255,255,255,.80)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 #tickerBox{margin:0 0 14px;padding:10px 10px 12px;border-radius:22px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 body.dark-kuromi #tickerBox{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
 .tk-head{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-size:13px}
