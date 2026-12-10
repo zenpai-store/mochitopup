@@ -2614,6 +2614,10 @@ body.dark-kuromi .acc-row,body.dark-kuromi .acc-stat,body.dark-kuromi .acc-id{ba
     let reviews = [];
     async function loadReviews() {
       reviews = must(await db.from('reviews').select('*').order('id', { ascending: false }));
+      try {
+        const ra = await db.rpc('review_avatars');
+        if (!ra.error && Array.isArray(ra.data)) { const mp = {}; ra.data.forEach((x) => { if (x.avatar) mp[x.order_id] = x.avatar; }); reviews = reviews.map((r) => (mp[r.order_id] ? { ...r, avatar_url: mp[r.order_id] } : r)); }
+      } catch (e) {}
       renderReviews();
     }
     function renderReviews() {
