@@ -934,6 +934,27 @@ body.dark-kuromi img[src$="fox2.png"]{filter:invert(1)}
 .acc-st.ok{background:#e1f7e8;color:#17803d}.acc-st.bad{background:#fde2e2;color:#c0392b}
 body.dark-kuromi .acc-row,body.dark-kuromi .acc-stat,body.dark-kuromi .acc-id{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 </style>
+<style>
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn){--c1:rgba(255,120,128,.9);--c2:rgba(212,70,112,.86);--glow:235,90,115;position:relative;overflow:hidden;color:#fff!important;border:1.5px solid rgba(255,255,255,.75)!important;text-shadow:0 2px 6px rgba(120,30,70,.35);
+ background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0)) 50% 6%/84% 46% no-repeat,linear-gradient(135deg,var(--c1),var(--c2))!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+ box-shadow:0 12px 26px -8px rgba(var(--glow),.6),inset 0 2px 6px rgba(255,255,255,.75),inset 0 -7px 14px rgba(150,40,90,.3)!important;
+ transition:transform .5s cubic-bezier(.34,1.9,.5,1),box-shadow .3s ease,filter .3s ease;-webkit-tap-highlight-color:transparent}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn)::after{content:'';position:absolute;top:-20%;bottom:-20%;width:34%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);pointer-events:none}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn)::before{content:'✦      ✧      ✦';position:absolute;left:0;right:0;top:2px;text-align:center;white-space:nowrap;font-size:12px;line-height:1;letter-spacing:2px;color:#fff;text-shadow:0 0 8px rgba(255,255,255,.95);opacity:0;pointer-events:none}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn):active{transform:scale(.94,.9) translateY(2px);transition:transform .12s ease-out;box-shadow:0 4px 10px -4px rgba(var(--glow),.7),inset 0 3px 10px rgba(150,40,90,.35)!important}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn).jel{animation:jelly .6s cubic-bezier(.3,1.5,.5,1);filter:brightness(1.06) saturate(1.1)}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn).jel::after{animation:sweep .8s ease .05s}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn).jel::before{animation:twinkle 1s ease-out}
+body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn):disabled{filter:saturate(.6);opacity:.65}
+@keyframes jelly{0%{transform:scale(1,1)}30%{transform:scale(1.12,.88)}52%{transform:scale(.95,1.07)}72%{transform:scale(1.04,.97)}100%{transform:scale(1,1)}}
+@keyframes sweep{to{left:130%}}
+@keyframes twinkle{0%{opacity:0;transform:translateY(6px) scale(.4)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px) scale(1.15)}}
+body.cust .btn-soft,body.cust .tab-btn,body.cust .bnav button,body.cust .tb-menu{transition:transform .45s cubic-bezier(.34,1.9,.5,1)}
+body.cust .btn-soft:active,body.cust .tab-btn:active,body.cust .bnav button:active,body.cust .tb-menu:active{transform:scale(.93,.9)}
+body.cust .pick-game-btn.jel,body.cust .fl-btn.jel{animation:jelly .6s cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-reduced-motion:reduce){body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn),body.cust .btn-primary:not(.pick-game-btn):not(.fl-btn) *{animation:none!important}}
+</style>
 </head>
 <body>
 <style id="holdStyle">html{background:#222}body{visibility:hidden}</style><script>try{var __h=JSON.parse(localStorage.getItem("zp_hold")||"null");if(__h){var __s=document.createElement("style");__s.textContent="html{background-color:"+__h.c+";background-image:"+(__h.i&&__h.i!=="none"?__h.i:"none")+";background-size:cover;background-position:center}";document.head.appendChild(__s);}}catch(e){}window.__show=function(){var s=document.getElementById("holdStyle");if(s)s.remove();};setTimeout(window.__show,3500);</script>
@@ -2857,6 +2878,16 @@ body.dark-kuromi .acc-row,body.dark-kuromi .acc-stat,body.dark-kuromi .acc-id{ba
       document.addEventListener('click', (e) => { if (!p.contains(e.target) && e.target !== b) p.classList.add('hidden'); });
       av();
     }
+    function initJelly() {
+      if (isAdminPage) return;
+      document.body.classList.add('cust');
+      document.addEventListener('pointerdown', (e) => {
+        const b = e.target.closest && e.target.closest('.btn-primary,.pick-game-btn,.fl-btn');
+        if (!b || b.disabled) return;
+        b.classList.remove('jel'); void b.offsetWidth; b.classList.add('jel');
+        setTimeout(() => b.classList.remove('jel'), 1100);
+      }, { passive: true });
+    }
     function initBottomNav() {
       if (isAdminPage || $('bnav')) return;
       const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -2892,7 +2923,7 @@ body.dark-kuromi .acc-row,body.dark-kuromi .acc-stat,body.dark-kuromi .acc-id{ba
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
     });
     startData().catch(fail);
-    initTicker(); initBottomNav(); initHeaderMenu(); initAccount();
+    initTicker(); initBottomNav(); initHeaderMenu(); initAccount(); initJelly();
   </script>
 </body>
 </html>
