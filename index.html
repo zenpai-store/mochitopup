@@ -992,7 +992,7 @@ body.dark-kuromi .cf-card{background:rgba(40,46,56,.6)}
 .cf-m{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:8px;border:1.5px solid var(--border-col);border-radius:16px;cursor:pointer;background:rgba(255,255,255,.5)}
 body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
 .cf-m.on{border-color:var(--accent-dark);box-shadow:0 0 0 2px rgba(200,60,70,.15)}
-.cf-ic{width:50px;height:36px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 50px;color:#12315f;border:1px solid rgba(0,0,0,.08)}
+.cf-ic{width:64px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 64px;border:1px solid rgba(0,0,0,.08);padding:4px;overflow:hidden}.cf-ic img{max-width:100%;max-height:100%;object-fit:contain}
 .cf-mt{flex:1;min-width:0}
 .cf-mt b{display:block;font-size:14px}
 .cf-mt small{font-size:11.5px;opacity:.65}
@@ -2785,8 +2785,8 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
         try { const it = ((config.flash && config.flash.items) || []).find((x) => Number(x.id) === Number(p.id)); if (it) orig = Number(it.orig); } catch (e) {}
         const o = $('cfOrig'); if (orig > Number(p.price)) { o.textContent = '฿' + orig.toFixed(2); o.classList.remove('hidden'); } else o.classList.add('hidden');
         const ms = [];
-        if (ppOk()) ms.push({ k: 'qr', ic: 'PromptPay', t: 'QR พร้อมเพย์', s: 'สแกนผ่านแอปธนาคาร' });
-        if (config.walletNo || config.walletPpId || !ms.length) ms.push({ k: 'wallet', ic: 'True', t: 'TrueMoney Wallet', s: 'โอนเข้าวอลเล็ตตามยอด' });
+        if (ppOk()) ms.push({ k: 'qr', ic: '<img src="pay-pp.png" alt="PromptPay">', t: 'QR พร้อมเพย์', s: 'สแกนผ่านแอปธนาคาร' });
+        if (config.walletNo || config.walletPpId || !ms.length) ms.push({ k: 'wallet', ic: '<img src="pay-tm.png" alt="TrueMoney">', t: 'TrueMoney Wallet', s: 'โอนเข้าวอลเล็ตตามยอด' });
         if (!ms.some((m) => m.k === cfMethod)) cfMethod = ms[0].k;
         const box = $('cfMethods'); box.innerHTML = '';
         const upd = () => { const m = ms.find((x) => x.k === cfMethod); $('cfPay').textContent = 'ชำระ ฿' + Number(p.price).toFixed(2) + ' ผ่าน ' + m.t; box.querySelectorAll('.cf-m').forEach((el) => el.classList.toggle('on', el.dataset.k === cfMethod)); };
