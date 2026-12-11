@@ -2163,6 +2163,27 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
       const row = (label, list) => `<div style="display:flex;justify-content:space-between;gap:8px;margin:4px 0;"><span>${esc(label)}</span><b>${list.length} ออเดอร์ • สำเร็จ ฿${list.filter((o) => o.status === 'สำเร็จ').reduce((s, o) => s + Number(o.total || 0), 0)}</b></div>`;
       return `<div class="info-box"><strong>🏆 ยอดแยกตามผู้แนะนำ</strong>${names.map((n) => row(n, orders.filter((o) => o.ref === n))).join('')}${row('ไม่มีโค้ด', orders.filter((o) => !o.ref))}</div>`;
     };
+    async function autoVerify(orderId) {
+      if (!config.verifyUrl) return;
+      try {
+        const sess = (await db.auth.getSession()).data.session;
+        if (!sess) return;
+        showToast('กำลังตรวจสลิปอัตโนมัติ...');
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), 30000);
+        const r = await fetch(String(config.verifyUrl).replace(/\/$/, '') + '/verify', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + sess.access_token },
+          body: JSON.stringify({ order_id: orderId }), signal: ctl.signal,
+        });
+        clearTimeout(to);
+        const j = await r.json().catch(() => ({}));
+        await loadOrders();
+        const o2 = orders.find((x) => x.id === orderId);
+        if (o2) await openSlipChatRoom(o2);
+        if (j && j.verified) { showToast('ตรวจสลิปผ่านแล้ว ร้านกำลังเติมให้ครับ'); playChime(); }
+      } catch (e) { /* ถ้าตรวจอัตโนมัติไม่สำเร็จ ร้านยังตรวจสลิปเองได้ตามปกติ */ }
+    }
+
     async function placeOrder() {
       const uid = $('modalUidInput').value.trim(), file = $('modalSlipInput').files[0];
       if (!uid || !file) return showToast(`กรอก ${idWord(selectedGame && selectedGame.name)} และแนบสลิปก่อนนะครับ`, true);
@@ -2173,6 +2194,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
       if ($('refInput')) $('refInput').value = '';
       await addMessage(o.id, `เกม: ${o.game}\nแพ็กเกจ: ${o.label}\n${idWord(o.game)}: ${o.uid}`, path);
       $('orderModal').classList.add('hidden');
+      autoVerify(o.id);
       await loadOrders();
       await openSlipChatRoom(orders.find((x) => x.id === o.id));
       spawnFloatingHearts(6);
