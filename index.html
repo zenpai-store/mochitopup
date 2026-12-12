@@ -814,7 +814,13 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     .cmp-same { font-size:12px; opacity:.55; }
     .site-footer { text-align:center; font-size:12.5px; opacity:.8; padding:18px 8px 28px; line-height:1.7; }
     .site-footer a { color:inherit; font-weight:600; }
-  </style>
+  .game-card{position:relative}
+.hot-badge{position:absolute;top:10px;left:-6px;z-index:3;padding:3px 12px 3px 10px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#ff5a3c,#ff2f6d);border-radius:0 8px 8px 0;box-shadow:0 3px 8px rgba(255,60,80,.35)}
+.hot-badge:before{content:'';position:absolute;left:0;bottom:-5px;border-top:5px solid #b3142f;border-left:6px solid transparent}
+.hot-badge{animation:hotPulse 2.2s ease-in-out infinite}
+@keyframes hotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.hot-badge{animation:none}}
+</style>
 <style id="stkCss">
 .stk-card{background:var(--soft-bg);border:2px solid var(--border-col);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .stk-img{width:100%;aspect-ratio:1/1;border-radius:14px;background:#f1f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:42px}
@@ -1592,6 +1598,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
 
         return `
           <article class="game-card">
+            ${hotGames.has(g.name) ? '<span class="hot-badge">🔥 HOT</span>' : ''}
             <div>
               <div class="game-top">
                 <div class="game-thumb">${thumbHtml}</div>
@@ -2895,6 +2902,15 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
         }
       });
     }
+    let hotGames = new Set();
+    async function loadHot() {
+      try {
+        const { data, error } = await db.rpc('hot_games');
+        if (error || !Array.isArray(data)) return;
+        hotGames = new Set(data.map((r) => r.game));
+        renderGames();
+      } catch (e) {}
+    }
     async function startData() {
       await loadSettings();
       $('welcomeScreen').classList.add('hidden'); $('mainApp').classList.remove('hidden');
@@ -3059,7 +3075,7 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
     });
     startData().catch(fail);
-    initTicker(); initBottomNav(); initHeaderMenu(); initAccount(); initJelly();
+    initTicker(); initBottomNav(); loadHot(); initHeaderMenu(); initAccount(); initJelly();
   </script>
 </body>
 </html>
