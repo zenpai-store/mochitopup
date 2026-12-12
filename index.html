@@ -815,10 +815,8 @@ body.dark-kuromi{--text-main:#ffffff !important;--text-muted:#e9e2f0 !important;
     .site-footer { text-align:center; font-size:12.5px; opacity:.8; padding:18px 8px 28px; line-height:1.7; }
     .site-footer a { color:inherit; font-weight:600; }
   .game-card{position:relative}
-.hot-badge{position:absolute;top:10px;left:-6px;z-index:3;padding:3px 12px 3px 10px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#ff5a3c,#ff2f6d);border-radius:0 8px 8px 0;box-shadow:0 3px 8px rgba(255,60,80,.35)}
-.hot-badge:before{content:'';position:absolute;left:0;bottom:-5px;border-top:5px solid #b3142f;border-left:6px solid transparent}
-.hot-badge{animation:hotPulse 2.2s ease-in-out infinite}
-@keyframes hotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hot-badge{position:absolute;top:0;right:0;z-index:3;padding:3px 12px;font-size:11px;font-weight:800;letter-spacing:.6px;color:#fff;background:linear-gradient(135deg,#ff5a3c,#ff2f6d);border-radius:0 16px 0 10px;box-shadow:0 3px 8px rgba(255,60,80,.3)}
+.game-card.hot .status-ready{margin-top:20px}
 @media (prefers-reduced-motion:reduce){.hot-badge{animation:none}}
 </style>
 <style id="stkCss">
@@ -1597,8 +1595,8 @@ body.dark-kuromi .cf-m{background:rgba(40,46,56,.6)}
           : esc(g.icon || '🎮');
 
         return `
-          <article class="game-card">
-            ${hotGames.has(g.name) ? '<span class="hot-badge">🔥 HOT</span>' : ''}
+          <article class="game-card${hotGames.has(g.name) ? ' hot' : ''}">
+            ${hotGames.has(g.name) ? '<span class="hot-badge">HOT</span>' : ''}
             <div>
               <div class="game-top">
                 <div class="game-thumb">${thumbHtml}</div>
